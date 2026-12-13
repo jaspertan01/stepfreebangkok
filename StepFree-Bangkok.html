@@ -292,6 +292,16 @@ textarea{min-height:6rem;resize:vertical}
 // ===== text =====
 const T={
 en:{skip:"Skip to content",
+stepOf:"Step {i} of {n}",back2:"Back",cont:"Continue",
+catQSelf:"What best describes you?",catQHelp:"What best describes the person you're helping?",
+catWheel:"Wheelchair user",catWheelD:"Manual or power wheelchair, or a mobility scooter",catWalk:"Difficulty walking",catWalkD:"Walking stick, crutches, a walker, or tiring quickly",catVision:"Blind or low vision",catVisionD:"White cane, guide dog, sighted guide, or some useful sight",
+subQWheel:"Which kind of wheelchair?",subQ:"What helps with getting around?",
+stick:"Walking stick or crutches",stickD:"Steps and uneven ground are the main problem",walker:"Walker or rollator",walkerD:"Needs smooth, level paths with room to turn",short:"No aid, but tires quickly",shortD:"Short distances only, needs places to rest",
+cane:"White cane",caneD:"Tactile paving and kerb edges matter most",dog:"Guide dog",dogD:"Clear paths, and places the dog can rest",guide:"A sighted guide",guideD:"Someone walks alongside and describes the way",sight:"Some useful sight",sightD:"Reads large print or high-contrast screens",
+readQ:"How would you like to use the app?",readHint:"Choose any, then continue. You can change these any time in Display Options.",
+optAuto:"Read pages aloud for me",optAutoD:"Each page starts reading when it opens",optBig:"Larger text",optBigD:"Text at 150%",optNoPh:"Hide photos",optNoPhD:"Text only, easier with a screen reader",
+compQSelf:"Do you usually travel with someone who can help?",compQHelp:"Will you be there to help on the trip?",yesHelp:"Yes",noSelf:"No, usually on my own",noHelp:"No, they'll go on their own",
+sAutoRead:"Read pages aloud automatically",optionN:"Option {i}: {t}.",
 roleContrib:"I want to help as a community contributor",roleContribD:"No disability needed. Check places when you visit, confirm what others report, and fill in the gaps.",contrib:"Contributor",profQ:"How do you get around?",
 heroC:"Thank you for helping keep this information accurate.",heroCP:"You don't need a disability to make a real difference. Check places when you visit, confirm what other people report, and help from home by checking photos.",
 missionsH:"Ways you can help",mGapH:"Fill a gap",mGapD:"Nobody has checked this yet.",mFirst:"Not scouted yet. Be the first to report.",mConfH:"Confirm on site",mPhotoH:"Help from home",
@@ -349,6 +359,16 @@ sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smalle
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
 th:{skip:"ข้ามไปยังเนื้อหา",
+stepOf:"ขั้นที่ {i} จาก {n}",back2:"ย้อนกลับ",cont:"ต่อไป",
+catQSelf:"ข้อใดตรงกับคุณที่สุด",catQHelp:"ข้อใดตรงกับผู้ที่คุณช่วยดูแลที่สุด",
+catWheel:"ผู้ใช้รถเข็นวีลแชร์",catWheelD:"วีลแชร์แบบใช้มือ วีลแชร์ไฟฟ้า หรือสกูตเตอร์",catWalk:"เดินลำบาก",catWalkD:"ใช้ไม้เท้า ไม้ค้ำยัน วอล์กเกอร์ หรือเหนื่อยง่าย",catVision:"ตาบอดหรือสายตาเลือนราง",catVisionD:"ไม้เท้าขาว สุนัขนำทาง ผู้นำทาง หรือยังพอมองเห็นได้บ้าง",
+subQWheel:"ใช้วีลแชร์แบบไหน",subQ:"อะไรช่วยในการเดินทาง",
+stick:"ไม้เท้าหรือไม้ค้ำยัน",stickD:"ขั้นบันไดและพื้นไม่เรียบเป็นปัญหาหลัก",walker:"วอล์กเกอร์หรือโรลเลเตอร์",walkerD:"ต้องการทางเรียบ ระดับเดียวกัน และมีที่ให้หมุนตัว",short:"ไม่ใช้อุปกรณ์ แต่เหนื่อยง่าย",shortD:"เดินได้ระยะสั้น ต้องการที่นั่งพัก",
+cane:"ไม้เท้าขาว",caneD:"แผ่นนำทางและขอบทางสำคัญที่สุด",dog:"สุนัขนำทาง",dogD:"ทางเดินโล่ง และมีที่ให้สุนัขพัก",guide:"มีผู้นำทางที่มองเห็น",guideD:"มีคนเดินไปด้วยและบอกทาง",sight:"ยังพอมองเห็นได้บ้าง",sightD:"อ่านตัวอักษรใหญ่หรือหน้าจอที่มีความคมชัดสูงได้",
+readQ:"คุณอยากใช้แอปแบบไหน",readHint:"เลือกได้หลายข้อ แล้วกดต่อไป เปลี่ยนได้ตลอดเวลาในตัวเลือกการแสดงผล",
+optAuto:"อ่านหน้าให้ฟัง",optAutoD:"เริ่มอ่านทันทีเมื่อเปิดแต่ละหน้า",optBig:"ตัวอักษรใหญ่ขึ้น",optBigD:"ตัวอักษรขนาด 150%",optNoPh:"ซ่อนรูปภาพ",optNoPhD:"แสดงเฉพาะข้อความ ใช้กับโปรแกรมอ่านหน้าจอได้ง่ายกว่า",
+compQSelf:"ปกติคุณเดินทางกับคนที่ช่วยเหลือได้ไหม",compQHelp:"คุณจะไปช่วยระหว่างการเดินทางด้วยไหม",yesHelp:"ใช่",noSelf:"ไม่ ส่วนใหญ่เดินทางคนเดียว",noHelp:"ไม่ เขาจะไปเอง",
+sAutoRead:"อ่านหน้าออกเสียงโดยอัตโนมัติ",optionN:"ตัวเลือกที่ {i}: {t}",
 roleContrib:"ฉันอยากช่วยในฐานะผู้ร่วมให้ข้อมูลจากชุมชน",roleContribD:"ไม่จำเป็นต้องเป็นผู้พิการ ช่วยตรวจสถานที่เมื่อไปเยือน ยืนยันสิ่งที่ผู้อื่นรายงาน และเติมข้อมูลที่ยังขาด",contrib:"ผู้ร่วมให้ข้อมูล",profQ:"คุณเดินทางอย่างไร",
 heroC:"ขอบคุณที่ช่วยให้ข้อมูลนี้ถูกต้องอยู่เสมอ",heroCP:"คุณไม่จำเป็นต้องเป็นผู้พิการก็สร้างความเปลี่ยนแปลงได้ ช่วยตรวจสถานที่เมื่อไปเยือน ยืนยันสิ่งที่ผู้อื่นรายงาน และช่วยจากที่บ้านด้วยการตรวจรูปภาพ",
 missionsH:"สิ่งที่คุณช่วยได้",mGapH:"เติมข้อมูลที่ขาด",mGapD:"ยังไม่มีใครตรวจส่วนนี้",mFirst:"ยังไม่ได้สำรวจ เป็นคนแรกที่รายงาน",mConfH:"ยืนยันที่หน้างาน",mPhotoH:"ช่วยจากที่บ้าน",
@@ -519,7 +539,7 @@ joddfairs:()=>SV("#1a2142",`<rect y="132" width="320" height="48" fill="#2e3345"
 const $=s=>document.querySelector(s);
 const main=$("#main"),root=document.documentElement;
 const SIZES=[.9,1,1.15,1.3,1.5,1.75];
-const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,open:{}};
+const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,cat:null,sub:null,autoRead:false,open:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("sfb2")||"{}"));const o=JSON.parse(localStorage.getItem("sfb")||"null");if(o&&!S.profile&&PI[o.profile]!=null){S.profile=o.profile;S.comp=!!o.comp}}catch(e){}
 if(PI[S.profile]==null)S.profile=null;S.open={};
 const save=()=>{try{const {open,...rest}=S;localStorage.setItem("sfb2",JSON.stringify(rest))}catch(e){}};
@@ -544,7 +564,7 @@ function applyDisplay(){
  $("#skip").textContent=t("skip");$("#disp-l").textContent=t("display");$("#disp-btn").setAttribute("aria-label",t("dispFull"));
  $("#lang-btn").textContent=S.lang==="th"?"English":"ไทย";$("#lang-btn").lang=S.lang==="th"?"en":"th";
  $("#lang-btn").setAttribute("aria-label",S.lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย");
- $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?tx(prof().s):t("setup");
+ $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?(S.sub&&S.cat!=="wheel"&&T.en[S.sub]?t(S.sub):tx(prof().s)):t("setup");
  $("#pchip").setAttribute("aria-label",t("sProfile")+(S.profile?": "+tx(prof().n):""));
  $("#home-link").setAttribute("aria-label","StepFree Bangkok, "+t("back"));
 }
@@ -599,21 +619,62 @@ const repsFor=id=>REPORTS.filter(r=>r.place===id&&(canMod||(VER[r.id]||{}).statu
 const isOfficial=r=>r.as==="venue"&&(VER[r.id]||{}).status==="verified";
 
 // ===== views =====
+// ===== setup: one question per step, branching by need =====
+const IC={
+ wheel:PROFILES[0].ic,manual:PROFILES[0].ic,power:PROFILES[1].ic,walk:PROFILES[2].ic,vision:PROFILES[3].ic,
+ person:'<circle cx="17" cy="6" r="4" fill="currentColor"/><path d="M17 11v11M10 32l7-10 7 10M9 16h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ helper:'<circle cx="11" cy="6" r="3.4" fill="currentColor"/><circle cx="24" cy="6" r="3.4" fill="currentColor"/><path d="M11 11v10M24 11v10M11 21l-3 11M24 21l3 11M11 15h13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ contrib:'<path d="M17 30s-12-7-12-16a6.5 6.5 0 0 1 12-3.5A6.5 6.5 0 0 1 29 14c0 9-12 16-12 16z" fill="currentColor"/>',
+ stick:'<circle cx="13" cy="5" r="3" fill="currentColor"/><path d="M13 9l-1 10 3 5v8M12 19l-4 13M15 12l7 4v16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ walker:'<circle cx="11" cy="5" r="3" fill="currentColor"/><path d="M11 9l-1 10 3 5v8M10 19l-3 13M13 13h14M18 13l-3 19M26 13l3 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ short:'<circle cx="11" cy="5" r="3" fill="currentColor"/><path d="M11 9v10l5 4v9M11 19l-4 13M20 22h11M22 22v10M29 22v10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ cane:'<circle cx="11" cy="5" r="3" fill="currentColor"/><path d="M11 9l-1 10 3 5v8M10 19l-3 13M13 12l6 5 12 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ dog:'<path d="M4 19h15l4-6h4l2 3-3 2v10h-3v-6H11v6H8v-6l-4-3z" fill="currentColor"/><path d="M8 19l-3-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ guide:'<circle cx="11" cy="6" r="3.4" fill="currentColor"/><circle cx="24" cy="6" r="3.4" fill="currentColor"/><path d="M11 11v10M24 11v10M11 21l-2 11M24 21l2 11M11 15l13 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ sight:'<path d="M3 17s5-8 14-8 14 8 14 8-5 8-14 8S3 17 3 17z" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="17" cy="17" r="4" fill="currentColor"/>',
+ auto:'<path d="M5 13h6l7-6v20l-7-6H5z" fill="currentColor"/><path d="M23 11a8 8 0 0 1 0 12M26 7a13 13 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ big:'<path d="M3 28L11 6h2l8 22M6 20h12M22 28l5-13h1l5 13M24 24h7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ noph:'<rect x="4" y="7" width="26" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M4 31L30 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ yes:'<path d="M6 18l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',no:IC_NO()};
+function IC_NO(){return '<circle cx="17" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="17" cy="13" r="3.4" fill="currentColor"/><path d="M11 25c1-4 11-4 12 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'}
+const SUBS={wheel:[["manual","manual"],["power","power"]],walk:[["stick","aid"],["walker","aid"],["short","aid"]],vision:[["cane","vision"],["dog","vision"],["guide","vision"],["sight","vision"]]};
+const catOf=prof=>prof==="manual"||prof==="power"?"wheel":prof==="aid"?"walk":prof==="vision"?"vision":null;
+let W={step:"role",cat:null,opts:null};
+function wizPath(){const P=["role"];if(S.role==="contrib")return P;P.push("cat","sub");if(W.cat==="vision"&&S.role==="self")P.push("read");P.push("comp");return P}
+function wizStep(){
+ const helper=S.role==="helper",cat=W.cat||S.cat||catOf(S.profile);
+ const o=(key,val,icon,title,desc,pressed)=>({key,val,icon,title,desc,pressed});
+ if(W.step==="role")return {q:t("roleQ"),hint:t("setupLede"),opts:[o("role","self",IC.person,t("roleSelf"),t("roleSelfD"),S.role==="self"),o("role","helper",IC.helper,t("roleHelp"),t("roleHelpD"),S.role==="helper"),o("role","contrib",IC.contrib,t("roleContrib"),t("roleContribD"),S.role==="contrib")]};
+ if(W.step==="cat")return {q:helper?t("catQHelp"):t("catQSelf"),opts:[o("cat","wheel",IC.wheel,t("catWheel"),t("catWheelD"),cat==="wheel"),o("cat","walk",IC.walk,t("catWalk"),t("catWalkD"),cat==="walk"),o("cat","vision",IC.vision,t("catVision"),t("catVisionD"),cat==="vision")]};
+ if(W.step==="sub")return {q:W.cat==="wheel"?t("subQWheel"):t("subQ"),opts:SUBS[W.cat].map(([id,pr])=>{const P=PROFILES[PI[pr]];return W.cat==="wheel"?o("sub",id,IC[id],tx(P.n),tx(P.d),S.sub===id||(!S.sub&&S.profile===id)):o("sub",id,IC[id],t(id),t(id+"D"),S.sub===id)})};
+ if(W.step==="read"){const R=W.opts;return {q:t("readQ"),hint:t("readHint"),multi:true,opts:[o("ro","auto",IC.auto,t("optAuto"),t("optAutoD"),R.auto),o("ro","big",IC.big,t("optBig"),t("optBigD"),R.big),o("ro","noph",IC.noph,t("optNoPh"),t("optNoPhD"),R.noph)]}}
+ return {q:helper?t("compQHelp"):t("compQSelf"),opts:[o("comp","yes",IC.yes,t("yesHelp"),"",S.comp),o("comp","no",IC.no,helper?t("noHelp"):t("noSelf"),"",!S.comp)]};
+}
 function setup(){
  document.title="StepFree Bangkok";
+ const P=wizPath(),i=P.indexOf(W.step)+1,n=P.length,st=wizStep();
  main.innerHTML=`<section class="setup"><div class="wrap">
- <div><h1 tabindex="-1" id="h1">${esc(t("roleQ"))}</h1><p>${esc(t("setupLede"))}</p></div>
- <div class="opts" role="group" aria-label="${esc(t("roleQ"))}">
-  <button type="button" class="opt" data-role="self" aria-pressed="${S.role==="self"}"><div><b>${esc(t("roleSelf"))}</b><span>${esc(t("roleSelfD"))}</span></div></button>
-  <button type="button" class="opt" data-role="helper" aria-pressed="${S.role==="helper"}"><div><b>${esc(t("roleHelp"))}</b><span>${esc(t("roleHelpD"))}</span></div></button>
-  <button type="button" class="opt" data-role="contrib" aria-pressed="${S.role==="contrib"}"><div><b>${esc(t("roleContrib"))}</b><span>${esc(t("roleContribD"))}</span></div></button></div>
- <div id="prof-sec" ${isC()?"hidden":""}><h2>${esc(t("profQ"))}</h2>
- <div class="opts" role="group" aria-label="${esc(t("profQ"))}">${PROFILES.map(p=>`<button type="button" class="opt" data-pick="${p.id}" aria-pressed="${S.profile===p.id}"><svg viewBox="0 0 34 34" aria-hidden="true">${p.ic}</svg><div><b>${esc(tx(p.n))}</b><span>${esc(tx(p.d))}</span></div></button>`).join("")}</div>
- <label class="tog" style="margin-top:12px"><input type="checkbox" id="comp" ${S.comp?"checked":""}> ${esc(t("comp"))}</label></div>
- <div><button class="btn y" type="button" id="go" ${ready()?"":"disabled"}>${esc(t("go"))}</button></div>
+ <div class="row" style="justify-content:space-between"><span class="hint" aria-hidden="true">${esc(t("stepOf",{i,n:Math.max(n,i)}))}</span>${W.step!=="role"?`<button class="btn ghost sm" type="button" data-wz="back:1">← ${esc(t("back2"))}</button>`:""}</div>
+ <div><h1 tabindex="-1" id="h1"><span class="sr">${esc(t("stepOf",{i,n:Math.max(n,i)}))}. </span>${esc(st.q)}</h1>${st.hint?`<p>${esc(st.hint)}</p>`:""}</div>
+ <div class="opts" role="group" aria-labelledby="h1">${st.opts.map(x=>`<button type="button" class="opt" data-wz="${x.key}:${x.val}" aria-pressed="${!!x.pressed}"><svg viewBox="0 0 34 34" aria-hidden="true">${x.icon}</svg><div><b>${esc(x.title)}</b>${x.desc?`<span>${esc(x.desc)}</span>`:""}</div></button>`).join("")}</div>
+ <div class="row">${st.multi?`<button class="btn y" type="button" data-wz="next:1">${esc(t("cont"))} →</button>`:""}${readBtn()}</div>
  </div></section>`;
 }
-
+function wizLines(){const st=wizStep();return [st.q,...(st.hint?[st.hint]:[]),...st.opts.map((x,j)=>t("optionN",{i:j+1,t:x.title+(x.desc?". "+x.desc:"")}))]}
+function wizGo(step){W.step=step;setup();const h1=$("#h1");h1&&h1.focus({preventScroll:true});window.scrollTo(0,0);if(W.cat==="vision"||S.autoRead){if(speaking)toggleRead();setTimeout(()=>{if(!speaking)toggleRead()},150)}}
+function wizDone(){if(W.opts){S.autoRead=!!W.opts.auto;if(W.opts.big)S.size=Math.max(S.size,4);S.photos=W.opts.noph?false:true}else S.photos=null;
+ W={step:"role",cat:null,opts:null};save();location.hash="";route()}
+function wizClick(b){const [k,v]=b.dataset.wz.split(":"),P=wizPath(),next=()=>P[P.indexOf(W.step)+1];
+ if(k==="back"){const prev=P[P.indexOf(W.step)-1];if(prev)wizGo(prev);return}
+ if(k==="role"){S.role=v;save();if(v==="contrib"){wizDone();return}W.cat=S.cat||catOf(S.profile);wizGo("cat");return}
+ if(k==="cat"){W.cat=v;wizGo("sub");return}
+ if(k==="sub"){const pr=(SUBS[W.cat].find(x=>x[0]===v)||[])[1];S.sub=v;S.cat=W.cat;S.profile=pr;save();
+  if(W.cat==="vision"&&S.role==="self")W.opts=W.opts||{auto:S.autoRead||false,big:S.size>=4,noph:S.photos!==true};else W.opts=null;
+  wizGo(wizPath()[wizPath().indexOf("sub")+1]);return}
+ if(k==="ro"){W.opts[v]=!W.opts[v];b.setAttribute("aria-pressed",W.opts[v]);if(v==="big"){S.size=W.opts.big?4:1;applyDisplay()}return}
+ if(k==="next"){wizGo(next());return}
+ if(k==="comp"){S.comp=v==="yes";wizDone();return}
+}
 function home(){
  document.title="StepFree Bangkok";
  const nRep=REPORTS.filter(r=>(VER[r.id]||{}).status!=="hidden").length,ph=showPhotos();
@@ -790,6 +851,7 @@ function readBtn(){return `<button class="btn ghost sm" type="button" data-read 
 function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAttribute("aria-pressed",speaking);b.textContent=speaking?"■ "+t("stop"):"▶ "+t("read")})}
 function speechLines(){
  const h=location.hash.slice(1),p=byId(h),L=[];
+ if(h==="setup"||!ready())return wizLines();
  if(!p){L.push(isC()?t("heroC"):t("heroH"),isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
  L.push(tx(p.n)+". "+(p.it?verdict(p)[1]:t("noRating"))+".");
  if(!p.it){L.push(t("soonV"),t("checks")+": "+p.ch.map(tx).join(". ")+".",t("disc"));return L}
@@ -814,10 +876,10 @@ function route(){
  applyDisplay();
  if(speaking)toggleRead();
  const h=location.hash.slice(1);
- if(h==="setup"||!ready()){setup();fab(null)}
+ if(h==="setup"||!ready()){setup();$("#fab").innerHTML=""}
  else{const p=byId(h);if(p){place(p);fab(p)}else{home();fab(null)}}
  window.scrollTo(0,0);
- if(!first){const h1=$("#h1");h1&&h1.focus({preventScroll:true})}first=false;
+ if(!first){const h1=$("#h1");h1&&h1.focus({preventScroll:true});if(S.autoRead&&ready()&&h!=="setup")setTimeout(()=>{if(!speaking)toggleRead()},250)}first=false;
 }
 function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const p=byId(h);if(p)place(p);else home();window.scrollTo(0,y)}
 
@@ -833,17 +895,18 @@ function drawSettings(){
   <fieldset><legend>${esc(t("sTheme"))}</legend>${seg("mode",[["auto",t("sAuto")],["light",t("sLight")],["dark",t("sDark")]],S.mode)}</fieldset>
   <fieldset><legend>${esc(t("sBg"))}</legend>${seg("bg",Object.keys(swc).map(k=>[k,t("bgs")[k],`<i class="sw" style="background:${swc[k]}"></i>`]),S.bg)}</fieldset>
   <label class="tog"><input type="checkbox" name="inv" ${S.inv?"checked":""}> ${esc(t("sInv"))}</label>
+  <label class="tog"><input type="checkbox" name="autoRead" ${S.autoRead?"checked":""}> ${esc(t("sAutoRead"))}</label>
   <div><label class="tog"><input type="checkbox" name="photos" ${showPhotos()?"checked":""}> ${esc(t("sPhotos"))}</label><p class="hint">${esc(t("sPhotosH"))}</p></div>
   <fieldset><legend>${esc(t("sRate"))}</legend>${seg("rate",[[.8,t("slow")],[1,t("normal")],[1.25,t("fast")]],S.rate)}</fieldset>
   <div class="row"><button class="btn y" type="button" data-close>${esc(t("done"))}</button><button class="btn ghost" type="button" id="s-prof">${esc(t("sProfile"))}</button><button class="btn ghost sm" type="button" id="s-reset">${esc(t("reset"))}</button></div>
  </form>`;
 }
 sd.addEventListener("change",e=>{const f=e.target;
- if(f.name==="lang")S.lang=f.value;if(f.name==="mode")S.mode=f.value;if(f.name==="bg")S.bg=f.value;if(f.name==="inv")S.inv=f.checked;if(f.name==="photos")S.photos=f.checked;if(f.name==="rate")S.rate=+f.value;
+ if(f.name==="lang")S.lang=f.value;if(f.name==="mode")S.mode=f.value;if(f.name==="bg")S.bg=f.value;if(f.name==="inv")S.inv=f.checked;if(f.name==="autoRead")S.autoRead=f.checked;if(f.name==="photos")S.photos=f.checked;if(f.name==="rate")S.rate=+f.value;
  save();applyDisplay();rerender();if(f.name==="lang"){drawSettings();sd.querySelector("[name=lang]:checked")?.focus()}});
 sd.addEventListener("click",e=>{const b=e.target.closest("[data-size],#s-prof,#s-reset");if(!b)return;
  if(b.dataset.size){S.size=Math.max(0,Math.min(SIZES.length-1,S.size+ +b.dataset.size));$("#szo").textContent=Math.round(SIZES[S.size]*100)+"%";save();applyDisplay()}
- if(b.id==="s-prof"){sd.close();location.hash="setup";if(location.hash==="#setup")route()}
+ if(b.id==="s-prof"){sd.close();W={step:"role",cat:null,opts:null};location.hash="setup";if(location.hash==="#setup")route()}
  if(b.id==="s-reset"){Object.assign(S,{size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1});save();applyDisplay();rerender();drawSettings()}});
 
 // ===== lightbox =====
@@ -948,12 +1011,13 @@ async function onSubmit(e){
 
 // ===== events =====
 document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-go],[data-pc],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
+ const b=e.target.closest("[data-wz],[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-go],[data-pc],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
  if(b.matches("[data-close]")){b.closest("dialog").close();return}
- if(b.id==="pchip"){location.hash="setup";if(location.hash==="#setup")route();return}
+ if(b.id==="pchip"){W={step:"role",cat:null,opts:null};location.hash="setup";if(location.hash==="#setup")route();return}
  if(b.id==="disp-btn"){drawSettings();sd.showModal();return}
  if(b.id==="lang-btn"){S.lang=S.lang==="th"?"en":"th";save();applyDisplay();if(!S.profile||location.hash==="#setup")setup();else rerender();fab(byId(location.hash.slice(1)));return}
  if(b.id==="show-ph"){S.photos=true;save();applyDisplay();rerender();return}
+ if(b.dataset.wz){wizClick(b);return}
  if(b.dataset.pick){S.profile=b.dataset.pick;document.querySelectorAll("[data-pick]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#go").disabled=!ready();return}
  if(b.dataset.role){S.role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#prof-sec").hidden=isC();$("#go").disabled=!ready();return}
  if(b.id==="go"){S.comp=!!($("#comp")&&$("#comp").checked);S.photos=null;save();location.hash="";route();return}

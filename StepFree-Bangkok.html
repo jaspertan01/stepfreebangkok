@@ -165,6 +165,16 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .more{margin-top:1rem;border:1.5px solid var(--line);border-radius:16px;padding:2px 16px}
 .more>summary{cursor:pointer;font-weight:800;min-height:3.2rem;display:flex;align-items:center}
 .cap{font-size:.85rem;margin-top:5px;line-height:1.35}
+.ev{font-size:.88rem;color:var(--mute)}
+.flag{margin:0;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:10px}
+.flag.possible{background:var(--helpb);color:var(--help)}.flag.likely{background:var(--barb);color:var(--bar)}
+.vote{display:flex;flex-direction:column;gap:6px}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mopt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:56px}
+.mopt:has(input:checked){border-color:var(--ink);background:var(--card)}
+.mopt input{width:1.3rem;height:1.3rem;flex:none;accent-color:#16140f}
+.mopt img{width:3.4rem;height:3.4rem;object-fit:cover;border-radius:8px;flex:none}
+.mopt span{display:flex;flex-direction:column}.mopt small{color:var(--mute)}
 </style>
 
 <style>
@@ -269,7 +279,12 @@ textarea{min-height:6rem;resize:vertical}
 {
 // ===== text =====
 const T={
-en:{skip:"Skip to content",for:"For",setup:"Set up",display:"Display Options",dispFull:"Display options and reading",
+en:{skip:"Skip to content",
+matchH:"Already reported here?",matchHint:"We found these at the same spot. If yours is one of them, your photo is added to it, so there's no duplicate.",matchNew:"Something new",matchPct:"Likely match {n}%",matchNone:"Nothing has been reported at this stage yet.",
+photosN:"{n} photos",photo1:"1 photo",lastConf:"Last confirmed {d}",confBy:"Confirmed by {n} visitor(s)",clearest:"Clearest photo",voteQ:"Been here recently? Is it still like this?",still:"Still like this",notAny:"Not anymore",
+possChange:"Possible change: {n} visitor(s) say this is different now. Waiting for others to confirm.",likelyChange:"Likely changed: most recent visitors say this is different now. Our team will re-check.",
+attachedNote:"{n} visitor update(s) were added to the matching obstacles above, so they don't appear twice.",updatesN:"{n} update(s) from visitors",doneAttached:"Your report was added to the existing obstacle, so there's no duplicate.",doneClearest:"Your photo is now the clearest one for this obstacle.",
+qualityNote:"Photos are ranked by sharpness and size. The rating always follows the newest evidence, not the nicest photo.",for:"For",setup:"Set up",display:"Display Options",dispFull:"Display options and reading",
 discH:"Before you go",disc:"Conditions on the day may differ from what you see here. Crowds, weather, roadworks and street stalls can change from hour to hour, so a path that was clear when we visited might be busier, wetter or blocked when you arrive. Please treat this guide as a helpful starting point, give yourself a little extra time, and if things have changed, share what you find so the next visitor knows too.",
 setupTitle:"How do you get around?",setupLede:"We'll tailor every place to you. Your choices stay on this device and you can change them any time.",
 roleQ:"Who is using the app?",roleSelf:"I'm the person with this need",roleSelfD:"Text first, built for screen readers and read-aloud if you have low vision",roleHelp:"I'm helping or travelling with them",roleHelpD:"Photos of each challenge, so you can plan the route together",
@@ -310,7 +325,12 @@ close:"Close",of:"{i} of {n}",prev:"Previous",next:"Next",photo:"Photo",
 sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smaller text",sLarger:"Larger text",sTheme:"Theme",sAuto:"Match device",sLight:"Light",sDark:"Dark",sBg:"Background colour",bgs:{white:"White",yellow:"Soft yellow",blue:"Soft blue",green:"Soft green",grey:"Grey"},sInv:"Invert colours",sPhotos:"Show photos",sPhotosH:"Off by default if you have low vision and use the app yourself.",sRate:"Reading speed",slow:"Slow",normal:"Normal",fast:"Fast",sProfile:"Change how you get around",done:"Done",reset:"Reset display",
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
-th:{skip:"ข้ามไปยังเนื้อหา",for:"สำหรับ",setup:"ตั้งค่า",display:"ตัวเลือกการแสดงผล",dispFull:"ตัวเลือกการแสดงผลและการอ่าน",
+th:{skip:"ข้ามไปยังเนื้อหา",
+matchH:"มีคนรายงานจุดนี้แล้วหรือยัง",matchHint:"เราพบรายการเหล่านี้ในจุดเดียวกัน หากตรงกับสิ่งที่คุณพบ รูปของคุณจะถูกเพิ่มเข้าไปในรายการเดิม จึงไม่มีรายการซ้ำ",matchNew:"เป็นสิ่งใหม่",matchPct:"น่าจะตรงกัน {n}%",matchNone:"ยังไม่มีรายงานในช่วงนี้",
+photosN:"{n} รูป",photo1:"1 รูป",lastConf:"ยืนยันล่าสุด {d}",confBy:"ผู้มาเยือนยืนยันแล้ว {n} คน",clearest:"รูปที่ชัดที่สุด",voteQ:"เพิ่งไปมาหรือเปล่า ตอนนี้ยังเป็นแบบนี้อยู่ไหม",still:"ยังเป็นแบบนี้",notAny:"ไม่เป็นแบบนี้แล้ว",
+possChange:"อาจมีการเปลี่ยนแปลง: ผู้มาเยือน {n} คนบอกว่าตอนนี้ไม่เหมือนเดิม กำลังรอผู้อื่นยืนยัน",likelyChange:"น่าจะเปลี่ยนไปแล้ว: ผู้มาเยือนล่าสุดส่วนใหญ่บอกว่าไม่เหมือนเดิม ทีมงานจะตรวจสอบอีกครั้ง",
+attachedNote:"มีข้อมูลอัปเดตจากผู้มาเยือน {n} รายการ ที่เพิ่มเข้าไปในรายการด้านบนแล้ว จึงไม่แสดงซ้ำ",updatesN:"ข้อมูลอัปเดตจากผู้มาเยือน {n} รายการ",doneAttached:"รายงานของคุณถูกเพิ่มเข้าไปในรายการเดิมแล้ว จึงไม่มีรายการซ้ำ",doneClearest:"รูปของคุณเป็นรูปที่ชัดที่สุดของจุดนี้แล้ว",
+qualityNote:"รูปเรียงตามความคมชัดและขนาด แต่การประเมินจะยึดหลักฐานล่าสุดเสมอ ไม่ใช่รูปที่สวยที่สุด",for:"สำหรับ",setup:"ตั้งค่า",display:"ตัวเลือกการแสดงผล",dispFull:"ตัวเลือกการแสดงผลและการอ่าน",
 discH:"ก่อนออกเดินทาง",disc:"สภาพในวันที่คุณไปอาจแตกต่างจากข้อมูลในแอปนี้ ฝูงชน สภาพอากาศ งานซ่อมถนน และแผงร้านค้าริมทางเปลี่ยนแปลงได้ตลอดวัน ทางที่โล่งในวันที่เราสำรวจอาจแออัด เปียก หรือถูกกีดขวางในวันที่คุณไปถึง โปรดใช้คู่มือนี้เป็นจุดเริ่มต้น เผื่อเวลาไว้สักหน่อย และหากพบว่ามีอะไรเปลี่ยนไป ช่วยแบ่งปันให้ผู้มาเยือนคนต่อไปได้รู้ด้วย",
 setupTitle:"คุณเดินทางอย่างไร",setupLede:"เราจะปรับข้อมูลทุกสถานที่ให้เหมาะกับคุณ ตัวเลือกจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น และเปลี่ยนได้ตลอดเวลา",
 roleQ:"ใครเป็นผู้ใช้แอปนี้",roleSelf:"ฉันเป็นผู้ที่มีความต้องการนี้เอง",roleSelfD:"เน้นข้อความ รองรับโปรแกรมอ่านหน้าจอและการอ่านออกเสียงสำหรับผู้มีปัญหาการมองเห็น",roleHelp:"ฉันเป็นผู้ช่วยหรือผู้ร่วมเดินทาง",roleHelpD:"แสดงรูปของแต่ละอุปสรรค เพื่อวางแผนเส้นทางร่วมกัน",
@@ -440,6 +460,11 @@ const SOON=[
 ];
 const ALL=[...PLACES,...SOON];
 const byId=id=>ALL.find(p=>p.id===id);
+// Barrier type of each team item (index into T.*.types), used to suggest matches for new reports.
+const TY={yaowarat:[2,8,8,2,8,2,7,3,0,0,4],songwat:[1,4,2,0,2,4,8,5,1,0],chatuchak:[3,0,1,8,3,0,8,6,6],centralworld:[4,8]};
+PLACES.forEach(p=>p.it.forEach((it,i)=>{it.ty=(TY[p.id]||[])[i]??8}));
+// Sharpness + size score (0-100) for each team photo, same formula the report form uses for new uploads.
+const Q={"c-broken":49,"c-drain":48,"c-gate18":53,"c-lane":48,"c-rails":45,"c-road":48,"c-step":43,"c-toiletramp":40,"c-toilets":60,"cw-ramp1":40,"cw-ramp2":41,"s-cable":39,"s-clutter":60,"s-crossing":84,"s-gravel":70,"s-highkerb":63,"s-lift":75,"s-liftramp":42,"s-potholes":65,"s-ramp-hydrant":71,"s-ramp-tactile":59,"s-shopstep":51,"s-stroller":46,"s-terrace":65,"s-threshold":38,"y-busstop":64,"y-grate":61,"y-pinch":70,"y-pole":57,"y-shopramp":44,"y-stalls":82,"y-treepit":47};
 
 // ===== illustrations (decorative) =====
 const SV=(bg,body)=>`<span class="ill" aria-hidden="true"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/>${body}</svg></span>`;
@@ -499,6 +524,39 @@ const pill=(s,label)=>`<span class="pill ${s}">${esc(label||t(s))}</span>`;
 
 // ===== community data =====
 let db=null,assets=null,canMod=false,REPORTS=[],VER={},netState="wait";
+let VOTES=[],myId=null;
+try{myId=localStorage.getItem("sfb-dev");if(!myId){myId="d"+Math.random().toString(36).slice(2,12);localStorage.setItem("sfb-dev",myId)}}catch(e){myId="d"+Math.random().toString(36).slice(2,12)}
+const seg=s=>String(s).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_").slice(0,150);
+const isoOf=ms=>{const d=new Date(ms||0);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const visible=r=>(VER[r.id]||{}).status!=="hidden";
+const oidOf=(p,i)=>p.id+":"+i;
+const attachedTo=target=>REPORTS.filter(r=>r.obstacle===target&&visible(r));
+// One obstacle, many pieces of evidence: each person counts once (their latest word), and the original reporter re-uploading doesn't count as a confirmation.
+function evidence(target,baseGood,baseDate,ownerBy){
+ const per=new Map();
+ const add=(by,good,date,at)=>{if(!by||by===ownerBy)return;const c=per.get(by);if(!c||at>c.at)per.set(by,{good,date,at})};
+ attachedTo(target).forEach(r=>add(r.by||r.id,r.now==="G",r.seen,r.createdAt||0));
+ VOTES.filter(v=>v.target===target).forEach(v=>add(v.by,v.v==="yes"?baseGood:!baseGood,isoOf(v.at),v.at||0));
+ let same=0,diff=0,last=baseDate||"";
+ per.forEach(e=>{if(e.good===baseGood){same++;if(e.date&&e.date>last)last=e.date}else diff++});
+ return {same,diff,last,flag:diff>0?(diff>=2&&diff>same?"likely":"possible"):""};
+}
+// All photos of one obstacle, clearest first. Team photos plus any photos visitors attached.
+function obPhotos(target){
+ const L=[],[pid,idx]=target.split(":"),p=byId(pid),it=p&&p.it&&idx!=null?p.it[+idx]:null;
+ if(it)it.m.forEach(k=>L.push({src:photo(k),th:thumb(k),q:Q[k]||50,date:p.date,team:true,title:tx(it.t),cap:tx(it.d)}));
+ const root=!it?REPORTS.find(r=>r.id===target):null;
+ [...(root?[root]:[]),...attachedTo(target)].forEach(r=>(r.photos||[]).forEach(ph=>{const u=safeUrl(ph);if(u)L.push({src:u,th:u,q:+ph.q||40,date:r.seen,com:true,title:(S.lang==="th"&&r.typeTh)?r.typeTh:(r.type||""),cap:r.note||""})}));
+ return L.sort((a,b)=>b.q-a.q);
+}
+function evidenceHTML(target,ev,phs){
+ const my=VOTES.find(v=>v.target===target&&v.by===myId);
+ return `<div class="ev"><span>${esc(phs.length===1?t("photo1"):t("photosN",{n:phs.length}))} · ${esc(t("lastConf",{d:fmtDate(ev.last)}))}${ev.same?" · "+esc(t("confBy",{n:ev.same})):""}</span></div>
+ ${ev.flag?`<p class="flag ${ev.flag}">${esc(t(ev.flag==="likely"?"likelyChange":"possChange",{n:ev.diff}))}</p>`:""}
+ ${db?`<div class="vote"><span class="hint">${esc(t("voteQ"))}</span><div class="row"><button class="btn ghost sm" type="button" data-vote="yes" data-t="${esc(target)}" aria-pressed="${!!(my&&my.v==="yes")}">${esc(t("still"))}</button><button class="btn ghost sm" type="button" data-vote="no" data-t="${esc(target)}" aria-pressed="${!!(my&&my.v==="no")}">${esc(t("notAny"))}</button></div></div>`:""}`;
+}
+function obStrip(target,phs){if(!showPhotos()||!phs.length)return "";
+ return `<div class="strip">${phs.map((x,j)=>`<button class="shot" type="button" data-ob="${esc(target)}" data-i="${j}" aria-label="${esc(t("photo")+": "+x.title+", "+fmtDate(x.date))}"><div class="fr"><img src="${esc(x.th)}" alt="" loading="lazy"><span class="d">${esc(fmtDate(x.date))}</span>${j===0&&phs.length>1?`<span class="play">${esc(t("clearest"))}</span>`:""}${x.com?`<span class="src s-com" style="position:absolute;left:6px;top:2.1rem">${esc(t("com"))}</span>`:""}</div></button>`).join("")}</div>`}
 const repsFor=id=>REPORTS.filter(r=>r.place===id&&(canMod||(VER[r.id]||{}).status!=="hidden"));
 const isOfficial=r=>r.as==="venue"&&(VER[r.id]||{}).status==="verified";
 
@@ -551,10 +609,12 @@ function home(){
  </div></section>${discHTML()}<div class="pad-dock"></div>`;
 }
 
-function itemHTML(p,it,allKeys){
- const s=sev(it),tp=it.tip&&it.tip[S.profile],ph=showPhotos()&&it.m.length;
+function itemHTML(p,it){
+ const s=sev(it),tp=it.tip&&it.tip[S.profile],target=oidOf(p,p.it.indexOf(it));
+ const phs=obPhotos(target),ev=evidence(target,!!it.p,p.date,"team"),ups=attachedTo(target).filter(r=>r.note);
  return `<div class="item i${s}"><h4>${esc(tx(it.t))} ${s==="N"?"":pill(s)}</h4><p>${esc(tx(it.d))}</p>${tp&&s!=="N"?`<p class="tip"><b>${esc(t("tipFor"))}</b> ${esc(tx(tp))}</p>`:""}
- ${ph?`<div class="strip">${it.m.map(k=>shotHTML(p,k,allKeys.indexOf(k))).join("")}</div>`:""}</div>`;
+ ${obStrip(target,phs)}${evidenceHTML(target,ev,phs)}
+ ${ups.length?`<details class="other"><summary>${esc(t("updatesN",{n:ups.length}))}</summary><ul style="margin:0 0 10px;padding-left:1.2rem">${ups.map(r=>`<li><span class="pill ${["G","H","B"].includes(r.now)?r.now:"U"}" style="font-size:.78rem">${esc(t(["G","H","B"].includes(r.now)?r.now:"U"))}</span> ${esc(r.note)} <small class="hint">· ${esc(fmtDate(r.seen))}</small></li>`).join("")}</ul></details>`:""}</div>`;
 }
 function otherHTML(it){const others=PROFILES.map((x,i)=>it.v[i]!=="N"?`${tx(x.s)}: ${t(it.v[i])}`:"").filter(Boolean).join(" · ");
  return `<div class="item"><h4>${esc(tx(it.t))}</h4><p>${esc(tx(it.d))}</p><p class="hint">${esc(others)}</p></div>`}
@@ -565,7 +625,8 @@ const mediaKeys=p=>[...new Set(p.it.flatMap(x=>x.m)),...(p.clip?[p.clip]:[])];
 function place(p){
  document.title=tx(p.n)+" · StepFree Bangkok";
  const reps=repsFor(p.id),ph=showPhotos(),vis=S.profile==="vision"&&S.role==="self";
- const repHTML=reps.length?reps.map(repCard).join(""):`<div class="empty">${esc(t("noRep"))}</div>`;
+ const roots=reps.filter(r=>!r.obstacle),attachedN=reps.length-roots.length;
+ const repHTML=(roots.length?roots.map(repCard).join(""):`<div class="empty">${esc(t("noRep"))}</div>`)+(attachedN?`<p class="hint">${esc(t("attachedNote",{n:attachedN}))}</p>`:"");
  const off=reps.filter(isOfficial);
  const offHTML=off.length?off.map(repCard).join(""):`<div class="empty">${esc(t("noOff",{name:tx(p.n)}))}</div>`;
  const live=`<div class="live"><div><h3>${esc(vis?t("liveHv"):t("liveH"))}</h3><p>${esc(t("liveP"))}</p></div><a class="btn y" href="https://www.bemyeyes.com/" target="_blank" rel="noopener">${esc(t("liveBtn"))}<span class="sr"> (${esc(t("pathOpen"))})</span></a></div>`;
@@ -593,7 +654,7 @@ function place(p){
   <p class="note-s">${esc(tx(p.cav))}</p>
  </div></section>
  <section class="sec" style="padding-top:1rem"><div class="wrap">
-  <h2>${esc(t("tripH"))}</h2><p class="lede">${esc(ph?t("tripP"):t("tripPt"))}</p>
+  <h2>${esc(t("tripH"))}</h2><p class="lede">${esc(ph?t("tripP"):t("tripPt"))}</p>${ph?`<p class="hint" style="margin-top:.3rem">${esc(t("qualityNote"))}</p>`:""}
   ${!ph?`<p class="row" style="margin-top:.6rem"><span class="hint">${esc(t("photosOff"))}</span><button class="btn ghost sm" type="button" id="show-ph">${esc(t("showPhotos"))}</button></p>`:""}
   <ol class="steps">${p.st.map((stg,i)=>{const s=stageStatus(p,i),its=p.it.filter(x=>x.st===i),mine=its.filter(x=>sev(x)!=="N").sort((a,b)=>"BHG".indexOf(sev(a))-"BHG".indexOf(sev(b))),oth=its.filter(x=>sev(x)==="N");
    const sr=reps.filter(r=>r.stage===i),conflict=sr.find(r=>r.now&&r.now!==s&&s!=="U"&&s!=="O");
@@ -602,7 +663,7 @@ function place(p){
    <div class="in">
     <div class="row"><span class="src s-team">${esc(t("team"))} · ${esc(fmtDate(p.date))}</span>${sr.length?`<span class="src s-com">${esc(t("nReps",{n:sr.length}))}</span>`:""}${conflict?`<span class="src s-warn">${esc(t("disagree"))}</span>`:""}</div>
     ${!its.length?`<p>${esc(t("notChecked"))}</p>`:""}${its.length&&!mine.length?`<p>${esc(t("nothingYou"))}</p>`:""}
-    ${mine.map(x=>itemHTML(p,x,keys)).join("")}
+    ${mine.map(x=>itemHTML(p,x)).join("")}
     ${oth.length?`<details class="other"><summary>${esc(t("otherNeeds",{n:oth.length}))}</summary><div style="display:flex;flex-direction:column;gap:10px;padding-bottom:12px">${oth.map(otherHTML).join("")}</div></details>`:""}
    </div></details></li>`}).join("")}</ol>
   ${ph?`<details class="more"><summary>${esc(t("allMedia",{n:keys.length}))}</summary><div class="gal">${keys.map((k,i)=>shotHTML(p,k,i)).join("")}</div></details>`:""}
@@ -624,11 +685,12 @@ function repCard(r){
  const chk=r.as==="venue"?"":(ver==="verified"?`<span class="src" style="background:var(--okb);color:var(--ok)">${esc(t("repChecked"))}</span>`:`<span class="src s-pend">${esc(t("repUnchecked"))}</span>`);
  const aff=(r.affects||[]).map(a=>PI[a]!=null?tx(PROFILES[PI[a]].s):"").filter(Boolean).join(", ");
  const loc=r.loc&&isFinite(r.loc.lat)&&isFinite(r.loc.lng)?`<a href="https://www.google.com/maps?q=${(+r.loc.lat).toFixed(6)},${(+r.loc.lng).toFixed(6)}" target="_blank" rel="noopener">${esc(t("pin"))}</a> (${esc(r.loc.src==="photo"?t("fromPhoto"):t("fromLink"))})`:"";
- const photos=showPhotos()?(r.photos||[]).map((ph,i)=>{const u=safeUrl(ph);return u?`<button type="button" data-rp="${esc(r.id)}" data-i="${i}" aria-label="${esc(t("photo")+" "+(i+1))}"><img src="${esc(u)}" alt="" loading="lazy"></button>`:""}).join(""):"";
+ const phs=obPhotos(r.id),ev=evidence(r.id,r.now==="G",r.seen,r.by||null);
  const now=["G","H","B"].includes(r.now)?r.now:"U";
  return `<article class="rep ${ver==="hidden"?"hid":""}"><div class="row">${pill(now)}${src}${chk}${ver==="hidden"?`<span class="src s-pend">${esc(t("repHidden"))}</span>`:""}</div>
- <div><b>${esc(r.type||"")}</b> · ${esc(stage)}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:""}${photos?`<div class="imgs">${photos}</div>`:""}
+ <div><b>${esc(r.type||"")}</b> · ${esc(stage)}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:""}${obStrip(r.id,phs)}
  <div class="loc">${esc(t("seen"))} ${esc(r.seen&&/^\d{4}-\d{2}-\d{2}$/.test(r.seen)?fmtDate(r.seen):t("recently"))}${r.spot?" · "+esc(r.spot):""}${loc?" · "+loc:""}${aff?" · "+esc(t("affects"))+": "+esc(aff):""}</div>
+ ${evidenceHTML(r.id,ev,phs)}
  ${canMod?`<div class="row">${ver!=="verified"?`<button class="btn sm" type="button" data-mod="verified" data-id="${esc(r.id)}">${esc(r.as==="venue"?t("confirmOff"):t("markChecked"))}</button>`:""}${ver!=="hidden"?`<button class="btn ghost sm" type="button" data-mod="hidden" data-id="${esc(r.id)}">${esc(t("hide"))}</button>`:`<button class="btn ghost sm" type="button" data-mod="clear" data-id="${esc(r.id)}">${esc(t("restore"))}</button>`}</div>`:""}
  </article>`;
 }
@@ -730,6 +792,7 @@ function openReport(pid){
   <div><label class="lab" for="f-stage">${esc(t("fStage"))}</label><select id="f-stage"></select></div>
   <fieldset><legend>${esc(t("fNow"))}</legend><div class="seg"><label><input type="radio" name="now" value="B" checked><span>${esc(t("B"))}</span></label><label><input type="radio" name="now" value="H"><span>${esc(t("H"))}</span></label><label><input type="radio" name="now" value="G"><span>${esc(t("fFixed"))}</span></label></div></fieldset>
   <fieldset><legend>${esc(t("fFound"))}</legend><div class="seg">${t("types").map((x,i)=>`<label><input type="radio" name="type" value="${i}" ${i===0?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div></fieldset>
+  <fieldset id="f-match"></fieldset>
   <fieldset><legend>${esc(t("fAff"))}</legend><div class="seg">${PROFILES.map(p=>`<label><input type="checkbox" name="aff" value="${p.id}" ${p.id===S.profile?"checked":""}><span>${esc(tx(p.s))}</span></label>`).join("")}</div></fieldset>
   <div><span class="lab" id="ph-l">${esc(t("fPhotos"))}</span><div class="drop"><p class="hint">${esc(t("fPhotoHint"))}</p><input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp" multiple aria-labelledby="ph-l"><div class="prev" id="f-prev"></div><div class="gps" id="f-gps" hidden></div></div></div>
   <div><label class="lab" for="f-spot">${esc(t("fWhere"))}</label><input type="text" id="f-spot" maxlength="140" placeholder="${esc(t("fWhereP"))}"><p class="hint" style="margin-top:6px"><label for="f-map">${esc(t("fMap"))}</label></p><input type="url" id="f-map" placeholder="https://maps.app.goo.gl/…" style="margin-top:6px"></div>
@@ -739,14 +802,30 @@ function openReport(pid){
   <button class="btn y" type="submit" id="f-go">${esc(t("fSend"))}</button>
   <p class="hint">${esc(t("fFoot"))}</p>
  </form>
- <div class="dbody" id="rdone" hidden><h3 style="font-size:1.5rem;font-weight:800">${esc(t("fDoneH"))}</h3><p style="margin:0">${esc(t("fDoneP"))}</p><div><button class="btn" type="button" data-close>${esc(t("fBack"))}</button></div></div>`;
+ <div class="dbody" id="rdone" hidden><h3 style="font-size:1.5rem;font-weight:800">${esc(t("fDoneH"))}</h3><p style="margin:0">${esc(t("fDoneP"))}</p><p style="margin:0;font-weight:700" id="rdone-x"></p><div><button class="btn" type="button" data-close>${esc(t("fBack"))}</button></div></div>`;
  const fp=$("#f-place");fp.value=pid||"yaowarat";$("#f-stage").innerHTML=stageOpts(fp.value);
- fp.addEventListener("change",()=>{$("#f-stage").innerHTML=stageOpts(fp.value)});
+ fp.addEventListener("change",()=>{$("#f-stage").innerHTML=stageOpts(fp.value);renderMatch()});
  const rf=$("#rf");
- rf.addEventListener("change",e=>{if(e.target.name==="as")$("#as-hint").textContent=e.target.value==="venue"?t("fHintS"):t("fHintV")});
+ rf.addEventListener("change",e=>{if(e.target.name==="as")$("#as-hint").textContent=e.target.value==="venue"?t("fHintS"):t("fHintV");if(e.target.name==="ob")rf.dataset.touched="1";if(e.target.id==="f-stage"||e.target.name==="type")renderMatch()});
+ renderMatch();
  $("#f-photo").addEventListener("change",onPhotos);
  rf.addEventListener("submit",onSubmit);
  rd.showModal();
+}
+function distM(a,b){if(!a||!b)return Infinity;const R=6371000,r=x=>x*Math.PI/180,dl=r(b.lat-a.lat),dn=r(b.lng-a.lng),s=Math.sin(dl/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
+// Suggest existing obstacles at the same place and stage; score by stage, barrier type and distance.
+function matchCandidates(){
+ const pid=$("#f-place").value,stage=+$("#f-stage").value,rf=$("#rf"),ti=+(rf.elements.type&&rf.elements.type.value),p=byId(pid),here=GPS||locFromLink($("#f-map")&&$("#f-map").value),C=[];
+ if(p&&p.it)p.it.forEach((it,i)=>{if(it.st!==stage)return;const target=oidOf(p,i),ph=obPhotos(target)[0];C.push({target,title:tx(it.t),th:ph&&ph.th,date:evidence(target,!!it.p,p.date,"team").last,score:50+(it.ty===ti?25:0)})});
+ REPORTS.filter(r=>r.place===pid&&r.stage===stage&&!r.obstacle&&visible(r)).forEach(r=>{const ph=obPhotos(r.id)[0],d=distM(here,r.loc);C.push({target:r.id,title:(S.lang==="th"&&r.typeTh?r.typeTh:r.type)+(r.note?": "+r.note.slice(0,60):""),th:ph&&ph.th,date:r.seen,score:Math.min(99,50+(T.en.types[ti]===r.type?25:0)+(d<25?24:d<60?10:0))})});
+ return C.sort((a,b)=>b.score-a.score);
+}
+function renderMatch(){
+ const box=$("#f-match");if(!box)return;const C=matchCandidates(),prev=$("#rf").elements.ob&&$("#rf").elements.ob.value;
+ const pick=$("#rf").dataset.touched&&prev&&(prev==="new"||C.some(c=>c.target===prev))?prev:(C[0]&&C[0].score>=75?C[0].target:"new");
+ box.innerHTML=`<legend>${esc(t("matchH"))}</legend><p class="hint">${esc(C.length?t("matchHint"):t("matchNone"))}</p>
+ <div class="mlist">${C.map(c=>`<label class="mopt"><input type="radio" name="ob" value="${esc(c.target)}" ${pick===c.target?"checked":""}>${showPhotos()&&c.th?`<img src="${esc(c.th)}" alt="">`:""}<span><b>${esc(c.title)}</b><small>${esc(t("matchPct",{n:c.score}))} · ${esc(t("lastConf",{d:fmtDate(c.date)}))}</small></span></label>`).join("")}
+ <label class="mopt"><input type="radio" name="ob" value="new" ${pick==="new"?"checked":""}><span><b>${esc(t("matchNew"))}</b></span></label></div>`;
 }
 function gpsFromJpeg(buf){try{const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return null;let o=2;
  while(o+4<v.byteLength){const m=v.getUint16(o),len=v.getUint16(o+2);if(m===0xFFE1&&v.getUint32(o+4)===0x45786966)return tiff(v,o+10);if((m&0xFF00)!==0xFF00)break;o+=2+len}}catch(e){}return null}
@@ -756,13 +835,15 @@ function tiff(v,t0){const le=v.getUint16(t0)===0x4949,u16=p=>v.getUint16(p,le),u
   if(tag===1||tag===3)G[tag]=String.fromCharCode(v.getUint8(e+8));
   if(tag===2||tag===4){const o=t0+u32(e+8),r=k=>u32(o+k*8)/u32(o+k*8+4);G[tag]=r(0)+r(1)/60+r(2)/3600}}
  if(!isFinite(G[2])||!isFinite(G[4]))return null;return{lat:(G[1]==="S"?-1:1)*G[2],lng:(G[3]==="W"?-1:1)*G[4],src:"photo"}}
-async function shrink(file){const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+function sharpness(src){const s=Math.min(1,256/Math.max(src.width,src.height)),w=Math.max(3,Math.round(src.width*s)),h=Math.max(3,Math.round(src.height*s)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);for(let i=0;i<w*h;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];let n=0,m=0,m2=0;for(let y=1;y<h-1;y++)for(let k=1;k<w-1;k++){const i=y*w+k,l=4*g[i]-g[i-w]-g[i+w]-g[i-1]-g[i+1];n++;m+=l;m2+=l*l}const v=n?m2/n-(m/n)**2:0;return v}
+async function shrink(file){const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});const q=Math.round(60*Math.min(1,sharpness(bmp)/3000)+40*Math.min(1,bmp.width*bmp.height/1.5e6));const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return {blob,q}}
 async function onPhotos(e){
  const files=[...e.target.files].slice(0,3);PH=[];$("#f-prev").innerHTML="";GPS=null;$("#f-gps").hidden=true;
- for(const f of files){try{const blob=await shrink(f);PH.push(blob);const img=new Image();img.src=URL.createObjectURL(blob);img.alt="";$("#f-prev").append(img);
+ for(const f of files){try{const sh=await shrink(f);PH.push(sh);const img=new Image();img.src=URL.createObjectURL(sh.blob);img.alt="";$("#f-prev").append(img);
    if(!GPS&&f.type==="image/jpeg"){const g=gpsFromJpeg(await f.arrayBuffer());if(g)GPS=g}}
   catch(err){$("#f-msg").textContent=t("ePhoto");$("#f-msg").className="msg err"}}
  if(GPS){$("#f-gps").hidden=false;$("#f-gps").textContent=t("gps")+" "+GPS.lat.toFixed(5)+", "+GPS.lng.toFixed(5)}
+ renderMatch();
 }
 function locFromLink(s){const m=String(s||"").match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);return m?{lat:+m[1],lng:+m[2],src:"link"}:null}
 async function onSubmit(e){
@@ -774,17 +855,19 @@ async function onSubmit(e){
  const go=$("#f-go");go.disabled=true;msg.className="msg";msg.textContent=t("eSending");
  try{
   const photos=[];
-  if(PH.length){if(!assets)msg.textContent=t("eNoUp");else for(const [i,b] of PH.entries()){msg.textContent=t("eUp",{i:i+1,n:PH.length});const a=await assets.upload(b);photos.push({id:a.id,url:a.url})}}
+  if(PH.length){if(!assets)msg.textContent=t("eNoUp");else for(const [i,b] of PH.entries()){msg.textContent=t("eUp",{i:i+1,n:PH.length});const a=await assets.upload(b.blob);photos.push({id:a.id,url:a.url,q:b.q})}}
+  const ob=rf.elements.ob&&rf.elements.ob.value&&rf.elements.ob.value!=="new"?rf.elements.ob.value:"";
+  const bestBefore=ob?Math.max(0,...obPhotos(ob).map(x=>x.q)):0,bestNew=Math.max(0,...photos.map(x=>x.q||0));
   const pid=$("#f-place").value,stage=+$("#f-stage").value,ti=+rf.elements.type.value;
-  await db.collection("reports").add({place:pid,stage,stageName:$("#f-stage").selectedOptions[0]?.textContent||"",as:rf.elements.as.value,now:rf.elements.now.value,type:T.en.types[ti]||"",typeTh:T.th.types[ti]||"",affects:aff,note,spot,seen:$("#f-date").value||todayISO(),loc:GPS||locFromLink($("#f-map").value),photos,lang:S.lang,createdAt:Date.now()});
-  rf.hidden=true;$("#rdone").hidden=false;$("#rdone button").focus();
+  await db.collection("reports").add({place:pid,stage,stageName:$("#f-stage").selectedOptions[0]?.textContent||"",as:rf.elements.as.value,now:rf.elements.now.value,type:T.en.types[ti]||"",typeTh:T.th.types[ti]||"",affects:aff,note,spot,seen:$("#f-date").value||todayISO(),loc:GPS||locFromLink($("#f-map").value),photos,obstacle:ob,by:myId,lang:S.lang,createdAt:Date.now()});
+  rf.hidden=true;$("#rdone").hidden=false;$("#rdone-x").textContent=ob?t("doneAttached")+(bestNew>bestBefore?" "+t("doneClearest"):""):"";$("#rdone button").focus();
  }catch(err){msg.className="msg err";msg.textContent=err&&err.code==="invalid_argument"?t("ePerm"):err&&err.code==="quota_exceeded"?t("eFull"):t("eGen")}
  finally{go.disabled=false}
 }
 
 // ===== events =====
 document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
+ const b=e.target.closest("[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
  if(b.matches("[data-close]")){b.closest("dialog").close();return}
  if(b.id==="pchip"){location.hash="setup";if(location.hash==="#setup")route();return}
  if(b.id==="disp-btn"){drawSettings();sd.showModal();return}
@@ -797,6 +880,9 @@ document.addEventListener("click",async e=>{
  if(b.dataset.report){openReport(b.dataset.report);return}
  if(b.dataset.lb){const p=byId(b.dataset.lb),keys=mediaKeys(p);openLB(keys.map(k=>{const it=p.it.find(x=>x.m.includes(k));return CLIP[k]?{src:clipSrc(k),v:true,title:tx(CLIP[k]),cap:"",date:fmtDate(p.date)}:{src:photo(k),title:tx(it.t),cap:tx(it.d),date:fmtDate(p.date)}}),+b.dataset.i);return}
  if(b.dataset.rp){const r=REPORTS.find(x=>x.id===b.dataset.rp);if(!r)return;openLB((r.photos||[]).map(ph=>({src:safeUrl(ph),title:S.lang==="th"&&r.typeTh?r.typeTh:r.type,cap:r.note||"",date:t("seen")+" "+fmtDate(r.seen),com:true})),+b.dataset.i);return}
+ if(b.dataset.ob){openLB(obPhotos(b.dataset.ob).map(x=>({src:x.src,title:x.title,cap:x.cap,date:fmtDate(x.date),com:!!x.com})),+b.dataset.i);return}
+ if(b.dataset.vote&&db){const target=b.dataset.t,ref=db.doc("votes/"+seg(target)+"__"+seg(myId)),mine=VOTES.find(v=>v.target===target&&v.by===myId);b.disabled=true;
+  try{if(mine&&mine.v===b.dataset.vote)await ref.delete();else await ref.set({target,v:b.dataset.vote,by:myId,at:Date.now()});announce(b.textContent)}catch(err){}b.disabled=false;return}
  if(b.dataset.mod&&db){const ref=db.doc("verified/"+b.dataset.id);b.disabled=true;try{if(b.dataset.mod==="clear")await ref.delete();else await ref.set({status:b.dataset.mod,at:Date.now()})}catch(err){b.disabled=false}}
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.step"))S.open[location.hash.slice(1)+d.dataset.st]=d.open},true);
@@ -813,12 +899,13 @@ route();
   db=await window.claude.use("db");
   if(!db){netState="off";clearTimeout(timer);return}
   window.claude.use("assets").then(a=>{assets=a}).catch(()=>{});
-  window.claude.use("user").then(async u=>{canMod=!!(u&&await u.canEdit());if(canMod)rerender()}).catch(()=>{});
+  window.claude.use("user").then(async u=>{if(!u)return;try{const id=await u.id();if(id)myId=id}catch(e){}canMod=!!(await u.canEdit());rerender()}).catch(()=>{});
   db.collection("reports").orderBy("createdAt","desc").limit(400).onSnapshot(s=>{
    REPORTS=s.docs.map(d=>Object.assign({id:d.id},d.data()));
    if(!s.metadata.fromCache){netState="ok";clearTimeout(timer)}
    if(!document.querySelector("dialog[open]"))rerender();
   },()=>{netState="off";clearTimeout(timer)});
+  db.collection("votes").limit(3000).onSnapshot(s=>{VOTES=s.docs.map(d=>d.data());if(!document.querySelector("dialog[open]"))rerender()},()=>{});
   db.collection("verified").onSnapshot(s=>{VER={};s.docs.forEach(d=>{VER[d.id]=d.data()});if(!document.querySelector("dialog[open]"))rerender()},()=>{});
  }catch(err){netState="off";clearTimeout(timer)}
 })();

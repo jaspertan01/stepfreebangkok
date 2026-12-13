@@ -166,6 +166,18 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .more>summary{cursor:pointer;font-weight:800;min-height:3.2rem;display:flex;align-items:center}
 .cap{font-size:.85rem;margin-top:5px;line-height:1.35}
 .ev{font-size:.88rem;color:var(--mute)}
+.missions{background:var(--card)}
+.mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:18px;margin-top:1rem}
+.mcols h3{font-size:1.1rem;font-weight:800;margin-bottom:.5rem}
+.mlist2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mcard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;flex-wrap:wrap}
+.mcard small{font-weight:600;opacity:.8}
+.pc{display:flex;gap:12px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;flex-wrap:wrap}
+.pc img{width:7rem;height:9rem;object-fit:cover;border-radius:10px;flex:none}
+.pc>div{flex:1;min-width:12rem}
+.badge{display:inline-flex;align-items:center;font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px;background:var(--y);color:var(--yink);border:1.5px solid var(--yink)}
+.byneed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.byneed li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px}
 .flag{margin:0;font-weight:700;font-size:.95rem;padding:8px 12px;border-radius:10px}
 .flag.possible{background:var(--helpb);color:var(--help)}.flag.likely{background:var(--barb);color:var(--bar)}
 .vote{display:flex;flex-direction:column;gap:6px}
@@ -280,6 +292,17 @@ textarea{min-height:6rem;resize:vertical}
 // ===== text =====
 const T={
 en:{skip:"Skip to content",
+roleContrib:"I want to help as a community contributor",roleContribD:"No disability needed. Check places when you visit, confirm what others report, and fill in the gaps.",contrib:"Contributor",profQ:"How do you get around?",
+heroC:"Thank you for helping keep this information accurate.",heroCP:"You don't need a disability to make a real difference. Check places when you visit, confirm what other people report, and help from home by checking photos.",
+missionsH:"Ways you can help",mGapH:"Fill a gap",mGapD:"Nobody has checked this yet.",mFirst:"Not scouted yet. Be the first to report.",mConfH:"Confirm on site",mPhotoH:"Help from home",
+mChange:"Possible change reported",mConfirm:"Visitor report waiting for confirmation",noMissions:"Nothing waiting to be confirmed right now. Thank you!",
+reportHere:"Report here",showAll:"Show all {n}",openIt:"Open",pts:"+{n} pts",
+pcQ:"Does this photo show the problem described?",yes:"Yes",no:"No",unsure:"Can't tell",pcDone:"Thanks! You've checked every photo for now.",pcLine:"Photo checks: {y} agree, {n} disagree",
+statsH:"Your contributions",statsReports:"Reports",statsConf:"Confirmations",statsPc:"Photo checks",statsPts:"Points",ptsPending:"{n} more points once your reports are confirmed by others.",
+rewardsNote:"Points only count once others confirm your reports, so accuracy matters more than volume.",
+badgesH:"Badges",noBadges:"Your first badge arrives with your first report.",bFirst:"First report",bConf:"Confirmer: 5 confirmations",bPc:"Photo checker: 10 photo checks",bGap:"Gap filler: reported an unchecked stage",
+noData:"Confirming and photo checks need the shared version of the app. You can still report gaps when you visit.",
+byNeedH:"How this place rates for each need",contribView:"Contributor view: the stage colours show the toughest case across all needs.",helpHereH:"Help check this place",impact:"Impact by need",worksAll:"What works",
 matchH:"Already reported here?",matchHint:"We found these at the same spot. If yours is one of them, your photo is added to it, so there's no duplicate.",matchNew:"Something new",matchPct:"Likely match {n}%",matchNone:"Nothing has been reported at this stage yet.",
 photosN:"{n} photos",photo1:"1 photo",lastConf:"Last confirmed {d}",confBy:"Confirmed by {n} visitor(s)",clearest:"Clearest photo",voteQ:"Been here recently? Is it still like this?",still:"Still like this",notAny:"Not anymore",
 possChange:"Possible change: {n} visitor(s) say this is different now. Waiting for others to confirm.",likelyChange:"Likely changed: most recent visitors say this is different now. Our team will re-check.",
@@ -326,6 +349,17 @@ sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smalle
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
 th:{skip:"ข้ามไปยังเนื้อหา",
+roleContrib:"ฉันอยากช่วยในฐานะผู้ร่วมให้ข้อมูลจากชุมชน",roleContribD:"ไม่จำเป็นต้องเป็นผู้พิการ ช่วยตรวจสถานที่เมื่อไปเยือน ยืนยันสิ่งที่ผู้อื่นรายงาน และเติมข้อมูลที่ยังขาด",contrib:"ผู้ร่วมให้ข้อมูล",profQ:"คุณเดินทางอย่างไร",
+heroC:"ขอบคุณที่ช่วยให้ข้อมูลนี้ถูกต้องอยู่เสมอ",heroCP:"คุณไม่จำเป็นต้องเป็นผู้พิการก็สร้างความเปลี่ยนแปลงได้ ช่วยตรวจสถานที่เมื่อไปเยือน ยืนยันสิ่งที่ผู้อื่นรายงาน และช่วยจากที่บ้านด้วยการตรวจรูปภาพ",
+missionsH:"สิ่งที่คุณช่วยได้",mGapH:"เติมข้อมูลที่ขาด",mGapD:"ยังไม่มีใครตรวจส่วนนี้",mFirst:"ยังไม่ได้สำรวจ เป็นคนแรกที่รายงาน",mConfH:"ยืนยันที่หน้างาน",mPhotoH:"ช่วยจากที่บ้าน",
+mChange:"มีรายงานว่าอาจเปลี่ยนแปลง",mConfirm:"รายงานจากผู้มาเยือนที่รอการยืนยัน",noMissions:"ตอนนี้ยังไม่มีอะไรรอการยืนยัน ขอบคุณ!",
+reportHere:"รายงานที่นี่",showAll:"แสดงทั้งหมด {n} รายการ",openIt:"เปิดดู",pts:"+{n} คะแนน",
+pcQ:"รูปนี้แสดงปัญหาตามที่อธิบายไว้หรือไม่",yes:"ใช่",no:"ไม่ใช่",unsure:"บอกไม่ได้",pcDone:"ขอบคุณ! คุณตรวจรูปครบทุกรูปแล้วในตอนนี้",pcLine:"การตรวจรูป: เห็นด้วย {y} ไม่เห็นด้วย {n}",
+statsH:"ผลงานของคุณ",statsReports:"รายงาน",statsConf:"การยืนยัน",statsPc:"ตรวจรูป",statsPts:"คะแนน",ptsPending:"จะได้อีก {n} คะแนนเมื่อรายงานของคุณได้รับการยืนยันจากผู้อื่น",
+rewardsNote:"คะแนนจะนับเมื่อผู้อื่นยืนยันรายงานของคุณแล้ว ความถูกต้องจึงสำคัญกว่าจำนวน",
+badgesH:"เหรียญตรา",noBadges:"เหรียญแรกจะได้รับเมื่อส่งรายงานแรก",bFirst:"รายงานแรก",bConf:"นักยืนยัน: ยืนยัน 5 ครั้ง",bPc:"นักตรวจรูป: ตรวจรูป 10 รูป",bGap:"ผู้เติมช่องว่าง: รายงานส่วนที่ยังไม่มีใครตรวจ",
+noData:"การยืนยันและการตรวจรูปต้องใช้แอปเวอร์ชันที่แชร์ร่วมกัน แต่คุณยังรายงานส่วนที่ขาดได้เมื่อไปเยือน",
+byNeedH:"สถานที่นี้ประเมินอย่างไรสำหรับความต้องการแต่ละแบบ",contribView:"มุมมองผู้ร่วมให้ข้อมูล: สีของแต่ละช่วงแสดงกรณีที่ยากที่สุดในทุกความต้องการ",helpHereH:"ช่วยตรวจสถานที่นี้",impact:"ผลกระทบตามความต้องการ",worksAll:"สิ่งที่ใช้ได้",
 matchH:"มีคนรายงานจุดนี้แล้วหรือยัง",matchHint:"เราพบรายการเหล่านี้ในจุดเดียวกัน หากตรงกับสิ่งที่คุณพบ รูปของคุณจะถูกเพิ่มเข้าไปในรายการเดิม จึงไม่มีรายการซ้ำ",matchNew:"เป็นสิ่งใหม่",matchPct:"น่าจะตรงกัน {n}%",matchNone:"ยังไม่มีรายงานในช่วงนี้",
 photosN:"{n} รูป",photo1:"1 รูป",lastConf:"ยืนยันล่าสุด {d}",confBy:"ผู้มาเยือนยืนยันแล้ว {n} คน",clearest:"รูปที่ชัดที่สุด",voteQ:"เพิ่งไปมาหรือเปล่า ตอนนี้ยังเป็นแบบนี้อยู่ไหม",still:"ยังเป็นแบบนี้",notAny:"ไม่เป็นแบบนี้แล้ว",
 possChange:"อาจมีการเปลี่ยนแปลง: ผู้มาเยือน {n} คนบอกว่าตอนนี้ไม่เหมือนเดิม กำลังรอผู้อื่นยืนยัน",likelyChange:"น่าจะเปลี่ยนไปแล้ว: ผู้มาเยือนล่าสุดส่วนใหญ่บอกว่าไม่เหมือนเดิม ทีมงานจะตรวจสอบอีกครั้ง",
@@ -510,15 +544,19 @@ function applyDisplay(){
  $("#skip").textContent=t("skip");$("#disp-l").textContent=t("display");$("#disp-btn").setAttribute("aria-label",t("dispFull"));
  $("#lang-btn").textContent=S.lang==="th"?"English":"ไทย";$("#lang-btn").lang=S.lang==="th"?"en":"th";
  $("#lang-btn").setAttribute("aria-label",S.lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย");
- $("#pfor").textContent=t("for");$("#pname").textContent=S.profile?tx(prof().s):t("setup");
+ $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?tx(prof().s):t("setup");
  $("#pchip").setAttribute("aria-label",t("sProfile")+(S.profile?": "+tx(prof().n):""));
  $("#home-link").setAttribute("aria-label","StepFree Bangkok, "+t("back"));
 }
 
 // ===== ratings =====
-const sev=(it)=>it.v[pi()];
-function stageStatus(p,i){const its=p.it.filter(x=>x.st===i);if(!its.length)return "U";const r=its.map(sev).filter(x=>x!=="N");if(!r.length)return "O";if(r.includes("B"))return "B";if(r.includes("H"))return "H";return "G"}
-function verdict(p){if(!p.it)return["U",t("vS")];const v=p.st.map((_,i)=>stageStatus(p,i));
+const isC=()=>S.role==="contrib";
+const ready=()=>!!S.profile||isC();
+const curK=()=>isC()?-1:pi();
+function sevK(it,k){if(k<0){const r=[...it.v].filter(x=>x!=="N");return r.includes("B")?"B":r.includes("H")?"H":r.length?"G":"N"}return it.v[k]}
+const sev=it=>sevK(it,curK());
+function stageStatus(p,i,k=curK()){const its=p.it.filter(x=>x.st===i);if(!its.length)return "U";const r=its.map(x=>sevK(x,k)).filter(x=>x!=="N");if(!r.length)return "O";if(r.includes("B"))return "B";if(r.includes("H"))return "H";return "G"}
+function verdict(p,k=curK()){if(!p.it)return["U",t("vS")];const v=p.st.map((_,i)=>stageStatus(p,i,k));
  if(v.every(x=>x==="U"))return["U",t("vU")];if(v.includes("B"))return["B",t("vB")];if(v.includes("H"))return["H",S.comp?t("vHc"):t("vH")];if(v.includes("U"))return["G",t("vGs")];return["G",t("vG")]}
 const pill=(s,label)=>`<span class="pill ${s}">${esc(label||t(s))}</span>`;
 
@@ -564,13 +602,15 @@ const isOfficial=r=>r.as==="venue"&&(VER[r.id]||{}).status==="verified";
 function setup(){
  document.title="StepFree Bangkok";
  main.innerHTML=`<section class="setup"><div class="wrap">
- <div><h1 tabindex="-1" id="h1">${esc(t("setupTitle"))}</h1><p>${esc(t("setupLede"))}</p></div>
- <div class="opts" role="group" aria-label="${esc(t("setupTitle"))}">${PROFILES.map(p=>`<button type="button" class="opt" data-pick="${p.id}" aria-pressed="${S.profile===p.id}"><svg viewBox="0 0 34 34" aria-hidden="true">${p.ic}</svg><div><b>${esc(tx(p.n))}</b><span>${esc(tx(p.d))}</span></div></button>`).join("")}</div>
- <div><h2>${esc(t("roleQ"))}</h2><div class="opts" role="group" aria-label="${esc(t("roleQ"))}">
+ <div><h1 tabindex="-1" id="h1">${esc(t("roleQ"))}</h1><p>${esc(t("setupLede"))}</p></div>
+ <div class="opts" role="group" aria-label="${esc(t("roleQ"))}">
   <button type="button" class="opt" data-role="self" aria-pressed="${S.role==="self"}"><div><b>${esc(t("roleSelf"))}</b><span>${esc(t("roleSelfD"))}</span></div></button>
-  <button type="button" class="opt" data-role="helper" aria-pressed="${S.role==="helper"}"><div><b>${esc(t("roleHelp"))}</b><span>${esc(t("roleHelpD"))}</span></div></button></div></div>
- <label class="tog"><input type="checkbox" id="comp" ${S.comp?"checked":""}> ${esc(t("comp"))}</label>
- <div><button class="btn y" type="button" id="go" ${S.profile?"":"disabled"}>${esc(t("go"))}</button></div>
+  <button type="button" class="opt" data-role="helper" aria-pressed="${S.role==="helper"}"><div><b>${esc(t("roleHelp"))}</b><span>${esc(t("roleHelpD"))}</span></div></button>
+  <button type="button" class="opt" data-role="contrib" aria-pressed="${S.role==="contrib"}"><div><b>${esc(t("roleContrib"))}</b><span>${esc(t("roleContribD"))}</span></div></button></div>
+ <div id="prof-sec" ${isC()?"hidden":""}><h2>${esc(t("profQ"))}</h2>
+ <div class="opts" role="group" aria-label="${esc(t("profQ"))}">${PROFILES.map(p=>`<button type="button" class="opt" data-pick="${p.id}" aria-pressed="${S.profile===p.id}"><svg viewBox="0 0 34 34" aria-hidden="true">${p.ic}</svg><div><b>${esc(tx(p.n))}</b><span>${esc(tx(p.d))}</span></div></button>`).join("")}</div>
+ <label class="tog" style="margin-top:12px"><input type="checkbox" id="comp" ${S.comp?"checked":""}> ${esc(t("comp"))}</label></div>
+ <div><button class="btn y" type="button" id="go" ${ready()?"":"disabled"}>${esc(t("go"))}</button></div>
  </div></section>`;
 }
 
@@ -578,12 +618,13 @@ function home(){
  document.title="StepFree Bangkok";
  const nRep=REPORTS.filter(r=>(VER[r.id]||{}).status!=="hidden").length,ph=showPhotos();
  main.innerHTML=`<section class="hero"><div class="wrap">
-  <div><h1 tabindex="-1" id="h1">${esc(t("heroH"))}</h1>
-  <p>${esc(t("heroP",{p:tx(prof().n).toLowerCase()}))}</p>
+  <div><h1 tabindex="-1" id="h1">${esc(isC()?t("heroC"):t("heroH"))}</h1>
+  <p>${esc(isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}))}</p>
   <div class="stats"><div><b>${PLACES.length}</b>${esc(t("stScouted"))}</div><div><b>${SOON.length}</b>${esc(t("stSoon"))}</div><div><b>${netState==="ok"?nRep:"–"}</b>${esc(t("stReps"))}</div></div>
   <div class="row" style="margin-top:1.2rem">${readBtn()}</div></div>
   ${ph?`<div class="tiles">${ILL.yaowarat()}${ILL.watarun()}${ILL.chatuchak()}</div>`:""}
  </div></section>
+ ${isC()?missionsHTML():""}
  <section class="sec" style="padding-top:1rem"><div class="wrap">
   <h2>${esc(t("scoutedH"))}</h2><p class="lede">${esc(t("scoutedP"))}</p>
   <div class="legend" aria-hidden="true">${["G","H","B","U"].map(s=>`<span><i class="c${s}"></i>${esc(t(s))}</span>`).join("")}</div>
@@ -609,10 +650,45 @@ function home(){
  </div></section>${discHTML()}<div class="pad-dock"></div>`;
 }
 
+// ===== contributor missions =====
+function gapList(pid){const L=[];PLACES.forEach(p=>{if(pid&&p.id!==pid)return;p.st.forEach((s,i)=>{if(!p.it.some(x=>x.st===i))L.push({pid:p.id,stage:i,place:tx(p.n),what:tx(s),d:t("mGapD")})})});
+ if(!pid)SOON.forEach(p=>L.push({pid:p.id,stage:null,place:tx(p.n),what:tx(p.k),d:t("mFirst")}));return L}
+function confirmList(pid){const L=[];
+ PLACES.forEach(p=>{if(pid&&p.id!==pid)return;p.it.forEach((it,i)=>{const ev=evidence(oidOf(p,i),!!it.p,p.date,"team");if(ev.flag)L.push({pid:p.id,stage:it.st,place:tx(p.n),what:tx(it.t),d:t("mChange")})})});
+ REPORTS.filter(r=>!r.obstacle&&visible(r)&&(!pid||r.place===pid)&&r.by!==myId&&(VER[r.id]||{}).status!=="verified").forEach(r=>{const ev=evidence(r.id,r.now==="G",r.seen,r.by||null),p=byId(r.place);if(ev.same<2&&!VOTES.some(v=>v.target===r.id&&v.by===myId))L.push({pid:r.place,stage:r.stage,place:p?tx(p.n):"",what:(S.lang==="th"&&r.typeTh)?r.typeTh:(r.type||""),d:ev.flag?t("mChange"):t("mConfirm")})});
+ return L}
+function photoTask(){return REPORTS.find(r=>visible(r)&&r.by!==myId&&(r.photos||[]).some(ph=>safeUrl(ph))&&!VOTES.some(v=>v.target==="pc:"+r.id&&v.by===myId))}
+function myStats(){
+ const reps=REPORTS.filter(r=>r.by===myId),votes=VOTES.filter(v=>v.by===myId),pc=votes.filter(v=>String(v.target).startsWith("pc:")).length,conf=votes.length-pc;
+ const ok=reps.filter(r=>(VER[r.id]||{}).status==="verified"||(r.obstacle?VOTES.some(v=>v.target===r.obstacle&&v.by!==myId&&v.at>(r.createdAt||0)):evidence(r.id,r.now==="G",r.seen,r.by).same>0)).length;
+ const gap=reps.some(r=>{const p=byId(r.place);return !p||!p.it||!p.it.some(x=>x.st===r.stage)});
+ const badges=[reps.length&&t("bFirst"),conf>=5&&t("bConf"),pc>=10&&t("bPc"),gap&&t("bGap")].filter(Boolean);
+ return {reports:reps.length,conf,pc,points:ok*10+conf*2+pc,pending:(reps.length-ok)*10,badges};
+}
+function missionCard(m,kind){const pts=kind==="gap"?10:2;
+ return `<li class="mcard"><div><b>${esc(m.place)}</b> · ${esc(m.what)}<div class="hint">${esc(m.d)}</div></div>${kind==="gap"?`<button class="btn y sm" type="button" data-report="${esc(m.pid)}" ${m.stage!=null?`data-stage="${m.stage}"`:""}>${esc(t("reportHere"))} <small>${esc(t("pts",{n:pts}))}</small></button>`:`<button class="btn ghost sm" type="button" data-go="${esc(m.pid)}" data-st="${m.stage??""}">${esc(t("openIt"))} <small>${esc(t("pts",{n:pts}))}</small></button>`}</li>`}
+function missionsHTML(){
+ const g=gapList(),c=confirmList(),pt=photoTask(),st=myStats();
+ const pcard=!db?`<p class="hint">${esc(t("noData"))}</p>`:pt?(()=>{const ph=(pt.photos||[]).map(safeUrl).find(Boolean),p=byId(pt.place);return `<div class="pc">${showPhotos()?`<img src="${esc(ph)}" alt="">`:""}<div><b>${esc((S.lang==="th"&&pt.typeTh)?pt.typeTh:pt.type||"")}</b>${p?` · ${esc(tx(p.n))}`:""}${pt.note?`<p style="margin:.3rem 0 0">${esc(pt.note)}</p>`:""}<p class="hint" style="margin-top:.5rem">${esc(t("pcQ"))}</p><div class="row">${["yes","no","unsure"].map(v=>`<button class="btn ${v==="yes"?"":"ghost "}sm" type="button" data-pc="${v}" data-t="${esc(pt.id)}">${esc(t(v))}</button>`).join("")}</div></div></div>`})():`<p class="hint">${esc(t("pcDone"))}</p>`;
+ return `<section class="sec missions"><div class="wrap">
+  <h2>${esc(t("missionsH"))}</h2>
+  <div class="mcols">
+   <div><h3>${esc(t("mGapH"))}</h3><ul class="mlist2">${g.slice(0,4).map(m=>missionCard(m,"gap")).join("")}</ul>${g.length>4?`<details class="other" style="margin-top:8px"><summary>${esc(t("showAll",{n:g.length}))}</summary><ul class="mlist2" style="padding-bottom:10px">${g.slice(4).map(m=>missionCard(m,"gap")).join("")}</ul></details>`:""}</div>
+   <div><h3>${esc(t("mConfH"))}</h3>${!db?`<p class="hint">${esc(t("noData"))}</p>`:c.length?`<ul class="mlist2">${c.slice(0,8).map(m=>missionCard(m,"conf")).join("")}</ul>`:`<p class="hint">${esc(t("noMissions"))}</p>`}</div>
+   <div><h3>${esc(t("mPhotoH"))} <small class="hint">${esc(t("pts",{n:1}))}</small></h3>${pcard}</div>
+  </div>
+  <div class="box" style="margin-top:1.4rem"><h3>${esc(t("statsH"))}</h3>
+   <div class="stats" style="margin-top:.4rem"><div><b>${st.points}</b>${esc(t("statsPts"))}</div><div><b>${st.reports}</b>${esc(t("statsReports"))}</div><div><b>${st.conf}</b>${esc(t("statsConf"))}</div><div><b>${st.pc}</b>${esc(t("statsPc"))}</div></div>
+   ${st.pending?`<p class="hint" style="margin-top:.6rem">${esc(t("ptsPending",{n:st.pending}))}</p>`:""}
+   <h3 style="margin-top:1rem">${esc(t("badgesH"))}</h3>${st.badges.length?`<div class="row">${st.badges.map(b=>`<span class="badge">${esc(b)}</span>`).join("")}</div>`:`<p class="hint">${esc(t("noBadges"))}</p>`}
+   <p class="hint" style="margin-top:.8rem">${esc(t("rewardsNote"))}</p></div>
+ </div></section>`;
+}
 function itemHTML(p,it){
  const s=sev(it),tp=it.tip&&it.tip[S.profile],target=oidOf(p,p.it.indexOf(it));
  const phs=obPhotos(target),ev=evidence(target,!!it.p,p.date,"team"),ups=attachedTo(target).filter(r=>r.note);
- return `<div class="item i${s}"><h4>${esc(tx(it.t))} ${s==="N"?"":pill(s)}</h4><p>${esc(tx(it.d))}</p>${tp&&s!=="N"?`<p class="tip"><b>${esc(t("tipFor"))}</b> ${esc(tx(tp))}</p>`:""}
+ const cInfo=isC()?`<p class="hint"><b>${esc(t("impact"))}:</b> ${esc(PROFILES.map((x,k)=>it.v[k]!=="N"?tx(x.s)+": "+t(it.v[k]):"").filter(Boolean).join(" · "))}</p>${it.tip?`<ul class="tip" style="margin:0;padding-left:2rem">${PROFILES.filter(x=>it.tip[x.id]).map(x=>`<li><b>${esc(tx(x.s))}:</b> ${esc(tx(it.tip[x.id]))}</li>`).join("")}</ul>`:""}`:"";
+ return `<div class="item i${s}"><h4>${esc(tx(it.t))} ${s==="N"?"":pill(s)}</h4><p>${esc(tx(it.d))}</p>${isC()?cInfo:tp&&s!=="N"?`<p class="tip"><b>${esc(t("tipFor"))}</b> ${esc(tx(tp))}</p>`:""}
  ${obStrip(target,phs)}${evidenceHTML(target,ev,phs)}
  ${ups.length?`<details class="other"><summary>${esc(t("updatesN",{n:ups.length}))}</summary><ul style="margin:0 0 10px;padding-left:1.2rem">${ups.map(r=>`<li><span class="pill ${["G","H","B"].includes(r.now)?r.now:"U"}" style="font-size:.78rem">${esc(t(["G","H","B"].includes(r.now)?r.now:"U"))}</span> ${esc(r.note)} <small class="hint">· ${esc(fmtDate(r.seen))}</small></li>`).join("")}</ul></details>`:""}</div>`;
 }
@@ -647,9 +723,13 @@ function place(p){
  }
  const v=verdict(p),keys=mediaKeys(p);
  const works=p.it.filter(x=>x.p&&sev(x)==="G"),watch=p.it.filter(x=>!x.p&&(sev(x)==="B"||sev(x)==="H")).sort((a,b)=>(sev(a)==="B"?0:1)-(sev(b)==="B"?0:1));
- main.innerHTML=head(`<div class="verdict">${pill(v[0],v[1])}<p>${esc(tx(p.sum[S.profile||"manual"]))}</p><div class="for">${esc(forLine)}. <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}</div></div>`)+
+ const vbox=isC()?`<div class="verdict">${pill(v[0],v[1])}<h2 style="font-size:1.05rem">${esc(t("byNeedH"))}</h2><ul class="byneed">${PROFILES.map((x,k)=>{const vk=verdict(p,k);return `<li><span>${esc(tx(x.n))}</span>${pill(vk[0],vk[1])}</li>`}).join("")}</ul><div class="for">${esc(t("contribView"))} <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}</div></div>`
+  :`<div class="verdict">${pill(v[0],v[1])}<p>${esc(tx(p.sum[S.profile||"manual"]))}</p><div class="for">${esc(forLine)}. <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}</div></div>`;
+ const gl=isC()?gapList(p.id):[],cl=isC()&&db?confirmList(p.id):[];
+ const helpBox=isC()&&(gl.length||cl.length)?`<div class="box" style="margin-bottom:16px;border-color:var(--ink)"><h2 style="font-size:1.15rem">${esc(t("helpHereH"))}</h2><ul class="mlist2">${gl.map(m=>missionCard(m,"gap")).join("")}${cl.map(m=>missionCard(m,"conf")).join("")}</ul></div>`:"";
+ main.innerHTML=head(vbox)+
  `<section class="sec" style="padding-top:.4rem;padding-bottom:.6rem"><div class="wrap">
-  <div class="two"><div class="box"><h2 style="font-size:1.15rem;color:var(--ok)">${esc(t("worksH"))}</h2>${works.length?`<ul>${works.map(x=>`<li>${esc(tx(x.t))} <small>· ${esc(tx(p.st[x.st]))}</small></li>`).join("")}</ul>`:`<p class="hint">${esc(t("none"))}</p>`}</div>
+  ${helpBox}<div class="two"><div class="box"><h2 style="font-size:1.15rem;color:var(--ok)">${esc(isC()?t("worksAll"):t("worksH"))}</h2>${works.length?`<ul>${works.map(x=>`<li>${esc(tx(x.t))} <small>· ${esc(tx(p.st[x.st]))}</small></li>`).join("")}</ul>`:`<p class="hint">${esc(t("none"))}</p>`}</div>
   <div class="box"><h2 style="font-size:1.15rem;color:var(--bar)">${esc(t("watchH"))}</h2>${watch.length?`<ul>${watch.map(x=>`<li>${esc(tx(x.t))} <small>· ${esc(t(sev(x)))}</small></li>`).join("")}</ul>`:`<p class="hint">${esc(t("none"))}</p>`}</div></div>
   <p class="note-s">${esc(tx(p.cav))}</p>
  </div></section>
@@ -690,7 +770,7 @@ function repCard(r){
  return `<article class="rep ${ver==="hidden"?"hid":""}"><div class="row">${pill(now)}${src}${chk}${ver==="hidden"?`<span class="src s-pend">${esc(t("repHidden"))}</span>`:""}</div>
  <div><b>${esc(r.type||"")}</b> · ${esc(stage)}</div>${r.note?`<p class="note">${esc(r.note)}</p>`:""}${obStrip(r.id,phs)}
  <div class="loc">${esc(t("seen"))} ${esc(r.seen&&/^\d{4}-\d{2}-\d{2}$/.test(r.seen)?fmtDate(r.seen):t("recently"))}${r.spot?" · "+esc(r.spot):""}${loc?" · "+loc:""}${aff?" · "+esc(t("affects"))+": "+esc(aff):""}</div>
- ${evidenceHTML(r.id,ev,phs)}
+ ${evidenceHTML(r.id,ev,phs)}${(()=>{const pv=VOTES.filter(v=>v.target==="pc:"+r.id),y=pv.filter(v=>v.v==="yes").length,n=pv.filter(v=>v.v==="no").length;return y+n?`<p class="hint">${esc(t("pcLine",{y,n}))}</p>`:""})()}
  ${canMod?`<div class="row">${ver!=="verified"?`<button class="btn sm" type="button" data-mod="verified" data-id="${esc(r.id)}">${esc(r.as==="venue"?t("confirmOff"):t("markChecked"))}</button>`:""}${ver!=="hidden"?`<button class="btn ghost sm" type="button" data-mod="hidden" data-id="${esc(r.id)}">${esc(t("hide"))}</button>`:`<button class="btn ghost sm" type="button" data-mod="clear" data-id="${esc(r.id)}">${esc(t("restore"))}</button>`}</div>`:""}
  </article>`;
 }
@@ -701,7 +781,7 @@ const EYE='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r
 const PIN='<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#16140f"/><path d="M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#f5c000"/><circle cx="16" cy="13" r="2.6" fill="#16140f"/></svg>';
 function fab(p){
  const dir=p?`<a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.dest)}&travelmode=transit" target="_blank" rel="noopener" aria-label="${esc(t("fabDirA",{name:tx(p.n)}))}">${PIN}<span>${esc(t("fabDir"))}</span></a>`:"";
- $("#fab").innerHTML=(S.profile?`${dir}<a href="https://www.bemyeyes.com/" target="_blank" rel="noopener" aria-label="${esc(t("fabBmeA"))}">${EYE}<span>${esc(t("fabBme"))}</span></a>`:"");
+ $("#fab").innerHTML=(ready()?`${dir}<a href="https://www.bemyeyes.com/" target="_blank" rel="noopener" aria-label="${esc(t("fabBmeA"))}">${EYE}<span>${esc(t("fabBme"))}</span></a>`:"");
 }
 
 // ===== read aloud =====
@@ -710,10 +790,10 @@ function readBtn(){return `<button class="btn ghost sm" type="button" data-read 
 function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAttribute("aria-pressed",speaking);b.textContent=speaking?"■ "+t("stop"):"▶ "+t("read")})}
 function speechLines(){
  const h=location.hash.slice(1),p=byId(h),L=[];
- if(!p){L.push(t("heroH"),t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
+ if(!p){L.push(isC()?t("heroC"):t("heroH"),isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
  L.push(tx(p.n)+". "+(p.it?verdict(p)[1]:t("noRating"))+".");
  if(!p.it){L.push(t("soonV"),t("checks")+": "+p.ch.map(tx).join(". ")+".",t("disc"));return L}
- L.push(tx(p.sum[S.profile||"manual"]));
+ if(isC())PROFILES.forEach((x,k)=>L.push(tx(x.n)+": "+verdict(p,k)[1]+"."));else L.push(tx(p.sum[S.profile||"manual"]));
  p.st.forEach((stg,i)=>{const s=stageStatus(p,i);L.push(t("stageW",{i:i+1,t:tx(stg),s:t(s)}));
   p.it.filter(x=>x.st===i&&sev(x)!=="N").forEach(x=>{const tp=x.tip&&x.tip[S.profile];L.push(tx(x.t)+". "+t(sev(x))+". "+tx(x.d)+(tp?" "+t("tipFor")+" "+tx(tp):""))})});
  L.push(tx(p.cav),t("disc"));return L;
@@ -734,12 +814,12 @@ function route(){
  applyDisplay();
  if(speaking)toggleRead();
  const h=location.hash.slice(1);
- if(h==="setup"||!S.profile){setup();fab(null)}
+ if(h==="setup"||!ready()){setup();fab(null)}
  else{const p=byId(h);if(p){place(p);fab(p)}else{home();fab(null)}}
  window.scrollTo(0,0);
  if(!first){const h1=$("#h1");h1&&h1.focus({preventScroll:true})}first=false;
 }
-function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!S.profile||h==="setup")return;const p=byId(h);if(p)place(p);else home();window.scrollTo(0,y)}
+function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const p=byId(h);if(p)place(p);else home();window.scrollTo(0,y)}
 
 // ===== settings =====
 const sd=$("#sd");
@@ -783,7 +863,7 @@ $("#lb").addEventListener("close",()=>{$("#lbs").innerHTML=""});
 const rd=$("#rd");let PH=[],GPS=null;
 function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function stageOpts(pid){const p=byId(pid);return (p.st?p.st.map((s,i)=>`<option value="${i}">${i+1}. ${esc(tx(s))}</option>`):t("genStages").map((s,i)=>`<option value="${i}">${esc(s)}</option>`)).join("")}
-function openReport(pid){
+function openReport(pid,stage){
  PH=[];GPS=null;
  rd.innerHTML=`<div class="dh"><h2 id="rdt">${esc(t("fTitle"))}</h2><button class="x" type="button" data-close aria-label="${esc(t("close"))}">×</button></div>
  <form class="dbody" id="rf" novalidate>
@@ -804,6 +884,7 @@ function openReport(pid){
  </form>
  <div class="dbody" id="rdone" hidden><h3 style="font-size:1.5rem;font-weight:800">${esc(t("fDoneH"))}</h3><p style="margin:0">${esc(t("fDoneP"))}</p><p style="margin:0;font-weight:700" id="rdone-x"></p><div><button class="btn" type="button" data-close>${esc(t("fBack"))}</button></div></div>`;
  const fp=$("#f-place");fp.value=pid||"yaowarat";$("#f-stage").innerHTML=stageOpts(fp.value);
+ if(stage!=null&&stage!=="")$("#f-stage").value=String(stage);
  fp.addEventListener("change",()=>{$("#f-stage").innerHTML=stageOpts(fp.value);renderMatch()});
  const rf=$("#rf");
  rf.addEventListener("change",e=>{if(e.target.name==="as")$("#as-hint").textContent=e.target.value==="venue"?t("fHintS"):t("fHintV");if(e.target.name==="ob")rf.dataset.touched="1";if(e.target.id==="f-stage"||e.target.name==="type")renderMatch()});
@@ -867,17 +948,19 @@ async function onSubmit(e){
 
 // ===== events =====
 document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
+ const b=e.target.closest("[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-go],[data-pc],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
  if(b.matches("[data-close]")){b.closest("dialog").close();return}
  if(b.id==="pchip"){location.hash="setup";if(location.hash==="#setup")route();return}
  if(b.id==="disp-btn"){drawSettings();sd.showModal();return}
  if(b.id==="lang-btn"){S.lang=S.lang==="th"?"en":"th";save();applyDisplay();if(!S.profile||location.hash==="#setup")setup();else rerender();fab(byId(location.hash.slice(1)));return}
  if(b.id==="show-ph"){S.photos=true;save();applyDisplay();rerender();return}
- if(b.dataset.pick){S.profile=b.dataset.pick;document.querySelectorAll("[data-pick]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#go").disabled=false;return}
- if(b.dataset.role){S.role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
- if(b.id==="go"){S.comp=$("#comp").checked;S.photos=null;save();location.hash="";route();return}
+ if(b.dataset.pick){S.profile=b.dataset.pick;document.querySelectorAll("[data-pick]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#go").disabled=!ready();return}
+ if(b.dataset.role){S.role=b.dataset.role;document.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#prof-sec").hidden=isC();$("#go").disabled=!ready();return}
+ if(b.id==="go"){S.comp=!!($("#comp")&&$("#comp").checked);S.photos=null;save();location.hash="";route();return}
  if(b.matches("[data-read]")){toggleRead();return}
- if(b.dataset.report){openReport(b.dataset.report);return}
+ if(b.dataset.report){openReport(b.dataset.report,b.dataset.stage);return}
+ if(b.dataset.go){if(b.dataset.st!=="")S.open[b.dataset.go+b.dataset.st]=true;location.hash=b.dataset.go;return}
+ if(b.dataset.pc&&db){const target="pc:"+b.dataset.t;b.disabled=true;try{await db.doc("votes/"+seg(target)+"__"+seg(myId)).set({target,v:b.dataset.pc,by:myId,at:Date.now()});announce(t("pcDone"))}catch(err){b.disabled=false}return}
  if(b.dataset.lb){const p=byId(b.dataset.lb),keys=mediaKeys(p);openLB(keys.map(k=>{const it=p.it.find(x=>x.m.includes(k));return CLIP[k]?{src:clipSrc(k),v:true,title:tx(CLIP[k]),cap:"",date:fmtDate(p.date)}:{src:photo(k),title:tx(it.t),cap:tx(it.d),date:fmtDate(p.date)}}),+b.dataset.i);return}
  if(b.dataset.rp){const r=REPORTS.find(x=>x.id===b.dataset.rp);if(!r)return;openLB((r.photos||[]).map(ph=>({src:safeUrl(ph),title:S.lang==="th"&&r.typeTh?r.typeTh:r.type,cap:r.note||"",date:t("seen")+" "+fmtDate(r.seen),com:true})),+b.dataset.i);return}
  if(b.dataset.ob){openLB(obPhotos(b.dataset.ob).map(x=>({src:x.src,title:x.title,cap:x.cap,date:fmtDate(x.date),com:!!x.com})),+b.dataset.i);return}

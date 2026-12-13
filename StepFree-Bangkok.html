@@ -128,6 +128,9 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .s-off{background:var(--offb);color:var(--off)}.s-com{background:var(--comb);color:var(--com)}
 .s-pend{background:var(--unkb);color:var(--unk)}.s-warn{background:var(--helpb);color:var(--help)}
 .note-s{font-size:.9rem;color:var(--mute);margin-top:1rem;max-width:60em}
+.disc{border-top:2px solid var(--line);padding-block:1.6rem}
+.disc h2{font-size:1.15rem;font-weight:800;margin-bottom:.4rem}
+.disc p{margin:0;max-width:60em;color:var(--mute)}
 </style>
 
 <style>
@@ -180,7 +183,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:18px;color:var(--mute)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%);display:flex;justify-content:center;pointer-events:none}
 .dock .btn{pointer-events:auto;box-shadow:0 6px 18px rgba(0,0,0,.18);width:min(100%,26rem)}
-.pad-dock{height:6rem}
+.pad-dock{height:11rem}
 .fab{position:fixed;right:10px;bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));z-index:16;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .fab a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--yink);color:#fff;font-weight:800;font-size:.95rem;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);border:2px solid var(--y)}
 .fab a.dir{background:var(--y);color:var(--yink);border-color:var(--yink)}
@@ -266,7 +269,8 @@ textarea{min-height:6rem;resize:vertical}
 {
 // ===== text =====
 const T={
-en:{skip:"Skip to content",for:"For",setup:"Set up",display:"Display",dispFull:"Display and reading",
+en:{skip:"Skip to content",for:"For",setup:"Set up",display:"Display Options",dispFull:"Display options and reading",
+discH:"Before you go",disc:"Conditions on the day may differ from what you see here. Crowds, weather, roadworks and street stalls can change from hour to hour, so a path that was clear when we visited might be busier, wetter or blocked when you arrive. Please treat this guide as a helpful starting point, give yourself a little extra time, and if things have changed, share what you find so the next visitor knows too.",
 setupTitle:"How do you get around?",setupLede:"We'll tailor every place to you. Your choices stay on this device and you can change them any time.",
 roleQ:"Who is using the app?",roleSelf:"I'm the person with this need",roleSelfD:"Text first, built for screen readers and read-aloud if you have low vision",roleHelp:"I'm helping or travelling with them",roleHelpD:"Photos of each challenge, so you can plan the route together",
 comp:"I usually travel with someone who can help",go:"Show my places",
@@ -306,7 +310,8 @@ close:"Close",of:"{i} of {n}",prev:"Previous",next:"Next",photo:"Photo",
 sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smaller text",sLarger:"Larger text",sTheme:"Theme",sAuto:"Match device",sLight:"Light",sDark:"Dark",sBg:"Background colour",bgs:{white:"White",yellow:"Soft yellow",blue:"Soft blue",green:"Soft green",grey:"Grey"},sInv:"Invert colours",sPhotos:"Show photos",sPhotosH:"Off by default if you have low vision and use the app yourself.",sRate:"Reading speed",slow:"Slow",normal:"Normal",fast:"Fast",sProfile:"Change how you get around",done:"Done",reset:"Reset display",
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
-th:{skip:"ข้ามไปยังเนื้อหา",for:"สำหรับ",setup:"ตั้งค่า",display:"การแสดงผล",dispFull:"การแสดงผลและการอ่าน",
+th:{skip:"ข้ามไปยังเนื้อหา",for:"สำหรับ",setup:"ตั้งค่า",display:"ตัวเลือกการแสดงผล",dispFull:"ตัวเลือกการแสดงผลและการอ่าน",
+discH:"ก่อนออกเดินทาง",disc:"สภาพในวันที่คุณไปอาจแตกต่างจากข้อมูลในแอปนี้ ฝูงชน สภาพอากาศ งานซ่อมถนน และแผงร้านค้าริมทางเปลี่ยนแปลงได้ตลอดวัน ทางที่โล่งในวันที่เราสำรวจอาจแออัด เปียก หรือถูกกีดขวางในวันที่คุณไปถึง โปรดใช้คู่มือนี้เป็นจุดเริ่มต้น เผื่อเวลาไว้สักหน่อย และหากพบว่ามีอะไรเปลี่ยนไป ช่วยแบ่งปันให้ผู้มาเยือนคนต่อไปได้รู้ด้วย",
 setupTitle:"คุณเดินทางอย่างไร",setupLede:"เราจะปรับข้อมูลทุกสถานที่ให้เหมาะกับคุณ ตัวเลือกจะบันทึกไว้ในอุปกรณ์นี้เท่านั้น และเปลี่ยนได้ตลอดเวลา",
 roleQ:"ใครเป็นผู้ใช้แอปนี้",roleSelf:"ฉันเป็นผู้ที่มีความต้องการนี้เอง",roleSelfD:"เน้นข้อความ รองรับโปรแกรมอ่านหน้าจอและการอ่านออกเสียงสำหรับผู้มีปัญหาการมองเห็น",roleHelp:"ฉันเป็นผู้ช่วยหรือผู้ร่วมเดินทาง",roleHelpD:"แสดงรูปของแต่ละอุปสรรค เพื่อวางแผนเส้นทางร่วมกัน",
 comp:"ปกติฉันเดินทางกับคนที่ช่วยเหลือได้",go:"ดูสถานที่ของฉัน",
@@ -543,7 +548,7 @@ function home(){
  <section class="sec"><div class="wrap">
   <div class="promise"><h2>${esc(t("promH"))}</h2><ul>${t("prom").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <p class="note-s">${esc(t("foot"))}</p>
- </div></section><div class="pad-dock"></div>`;
+ </div></section>${discHTML()}<div class="pad-dock"></div>`;
 }
 
 function itemHTML(p,it,allKeys){
@@ -575,7 +580,7 @@ function place(p){
    <div class="box"><h2 style="font-size:1.2rem">${esc(t("checks"))}</h2><ul>${p.ch.map(c=>`<li>${esc(tx(c))}</li>`).join("")}</ul></div>
    <div class="box"><h2 style="font-size:1.2rem">${esc(t("offH2"))}</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">${offHTML}</div></div></div>
    <h2 style="margin-top:2rem">${esc(t("repH"))}</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:1rem">${repHTML}</div>
-   <div style="margin-top:1.6rem">${live}</div></div></section><div class="pad-dock"></div>
+   <div style="margin-top:1.6rem">${live}</div></div></section>${discHTML()}<div class="pad-dock"></div>
    <div class="dock"><button class="btn y" type="button" data-report="${p.id}">${esc(t("report"))}</button></div>`;
   return;
  }
@@ -607,10 +612,11 @@ function place(p){
   <h2 style="margin-top:2rem">${esc(t("repH"))}</h2><p class="lede">${esc(t("repP"))}</p>
   <div style="display:flex;flex-direction:column;gap:12px;margin-top:1rem">${repHTML}</div>
   <div style="margin-top:1.6rem">${live}</div>
- </div></section><div class="pad-dock"></div>
+ </div></section>${discHTML()}<div class="pad-dock"></div>
  <div class="dock"><button class="btn y" type="button" data-report="${p.id}">${esc(t("report"))}</button></div>`;
 }
 
+const discHTML=()=>`<footer class="disc"><div class="wrap"><h2>${esc(t("discH"))}</h2><p>${esc(t("disc"))}</p></div></footer>`;
 function repCard(r){
  const p=byId(r.place),ver=(VER[r.id]||{}).status;
  const stage=p&&p.st&&p.st[r.stage]?tx(p.st[r.stage]):(r.stageName||t("general"));
@@ -642,13 +648,13 @@ function readBtn(){return `<button class="btn ghost sm" type="button" data-read 
 function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAttribute("aria-pressed",speaking);b.textContent=speaking?"■ "+t("stop"):"▶ "+t("read")})}
 function speechLines(){
  const h=location.hash.slice(1),p=byId(h),L=[];
- if(!p){L.push(t("heroH"),t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".");return L}
+ if(!p){L.push(t("heroH"),t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
  L.push(tx(p.n)+". "+(p.it?verdict(p)[1]:t("noRating"))+".");
- if(!p.it){L.push(t("soonV"),t("checks")+": "+p.ch.map(tx).join(". ")+".");return L}
+ if(!p.it){L.push(t("soonV"),t("checks")+": "+p.ch.map(tx).join(". ")+".",t("disc"));return L}
  L.push(tx(p.sum[S.profile||"manual"]));
  p.st.forEach((stg,i)=>{const s=stageStatus(p,i);L.push(t("stageW",{i:i+1,t:tx(stg),s:t(s)}));
   p.it.filter(x=>x.st===i&&sev(x)!=="N").forEach(x=>{const tp=x.tip&&x.tip[S.profile];L.push(tx(x.t)+". "+t(sev(x))+". "+tx(x.d)+(tp?" "+t("tipFor")+" "+tx(tp):""))})});
- L.push(tx(p.cav));return L;
+ L.push(tx(p.cav),t("disc"));return L;
 }
 async function toggleRead(){
  if(speaking){speaking=false;syncRead();try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}announce(t("stopped"));return}

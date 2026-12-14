@@ -27,6 +27,7 @@
 :root[data-bg=grey]{--bg:light-dark(#ececea,#1b1b1b);--card:light-dark(#dfdfdb,#272727)}
 :root.inv{filter:invert(1) hue-rotate(180deg)}
 :root.inv img,:root.inv video,:root.inv .ill{filter:invert(1) hue-rotate(180deg)}
+:root.inv .ill img{filter:none} /* place photos sit inside .ill, which is already flipped back */
 html{font-size:calc(100% * var(--scale))}
 :lang(th) body,:root[lang=th] body{line-height:1.7}
 *{box-sizing:border-box;min-width:0}

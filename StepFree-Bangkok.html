@@ -25,6 +25,7 @@
 :root[data-bg=blue]{--bg:light-dark(#e9f2fc,#0f1724);--card:light-dark(#d8e6f7,#1a2434)}
 :root[data-bg=green]{--bg:light-dark(#e8f5ec,#0f1c14);--card:light-dark(#d5ecdc,#1a2a20)}
 :root[data-bg=grey]{--bg:light-dark(#ececea,#1b1b1b);--card:light-dark(#dfdfdb,#272727)}
+:root.cb{--ok:light-dark(#005b96,#7cc4f2);--okb:light-dark(#dcebf7,#10283d);--help:light-dark(#7a4e00,#f2b84b);--helpb:light-dark(#fbefd3,#3a2a10);--bar:light-dark(#7d1f68,#eba0d8);--barb:light-dark(#f6e0f1,#3b1735);--cG:light-dark(#1f78c8,#56b4e9);--cH:#e8a317;--cB:light-dark(#5e1650,#c060a6)}
 :root.inv{filter:invert(1) hue-rotate(180deg)}
 :root.inv img,:root.inv video,:root.inv .ill{filter:invert(1) hue-rotate(180deg)}
 :root.inv .ill img{filter:none} /* place photos sit inside .ill, which is already flipped back */
@@ -102,11 +103,15 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .G,.O{color:var(--ok);background:var(--okb)}.H{color:var(--help);background:var(--helpb)}.B{color:var(--bar);background:var(--barb)}.U{color:var(--unk);background:var(--unkb)}
 .B.pill::before{border-radius:2px;transform:rotate(45deg)}.H.pill::before{border-radius:2px}
 .chain{display:flex;gap:3px}
-.chain span{flex:1;height:.45rem;border-radius:2px}
-.cG,.cO{background:var(--ok)}.cH{background:var(--help)}.cB{background:var(--bar)}.cU{background:var(--line)}
+.chain span{flex:1;height:.7rem;border-radius:3px}
+/* Status bars never rely on colour alone: Works solid, Needs help striped, Barrier cross-hatched, Not checked outlined. */
+.cG,.cO{background:var(--cG,var(--ok))}
+.cH{background:repeating-linear-gradient(135deg,var(--cH,var(--help)) 0 3px,var(--helpb) 3px 6px)}
+.cB{background-color:var(--cB,var(--bar));background-image:repeating-linear-gradient(45deg,transparent 0 3.5px,var(--barb) 3.5px 5px),repeating-linear-gradient(-45deg,transparent 0 3.5px,var(--barb) 3.5px 5px)}
+.cU{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mute)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--mute);margin-top:.9rem}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:.8rem;height:.45rem;border-radius:2px;display:inline-block}
+.legend i{width:1.6rem;height:.7rem;border-radius:3px;display:inline-block}
 .soon-tag{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.85rem;padding:4px 10px;border-radius:999px;border:2px solid var(--yink)}
 </style>
 <main id="main" tabindex="-1"></main>
@@ -382,7 +387,7 @@ eNeed:"Add a photo or a short description so others know what you found.",eSendi
 types:["High kerb or step","Broken or uneven surface","Path blocked or narrow","Drain grate or gap","Missing or steep ramp","Lift out of order","No accessible toilet","Tactile paving blocked","Other"],
 genStages:["Arrival and drop-off","Entrance","Moving around inside","Toilets","Seating or viewing"],
 close:"Close",of:"{i} of {n}",cardsTab:"Cards",cardsH:"Phrase cards",cardsP:"Big Thai text to show a Grab or Bolt driver, or staff at a venue. Tap a card to fill the screen, or play it aloud in Thai.",cardsDraft:"Thai wording drafted by our team. It still needs checking by a native Thai speaker.",polH:"Thai phrase card endings",polHint:"Optional. Adds a polite ending to the Thai on phrase cards. With none, the phrases are still polite.",polM:"ครับ (men)",polF:"ค่ะ (women)",polN:"None",polCards:"Want ครับ or ค่ะ at the end of each card? Set it in",drvH:"Show your driver",drvP:"Pick where you're going and what you need. The card uses what we found at each drop-off point.",drvWhere:"Going to",drvElse:"Somewhere else",drvNeed:"Card for",drvNoScout:"We haven't scouted this drop-off yet, so the card only covers your needs.",drvTip:"Tip: copy a card and paste it into the Grab or Bolt chat while the driver is on the way, so they can plan where to stop.",copyTh:"Copy all cards as one message",copyOne:"Copy Thai",copied:"Copied. Paste it into the chat.",copyFail:"Couldn't copy. Open the card and copy the text yourself.",showBig:"Show full screen",playTh:"Play in Thai",playAll:"Play all in Thai",drvPlaceH:"For this drop-off",drvNeedH:"About your needs",drvTap:"Tap a card to show it full screen. Use Next to move to the next card.",cardBtn:"Show your driver",onH:"On site",onP:"Tap a phrase to show it full screen. Phrases for your needs come first.",moreP:"More phrases ({n})",gIn:"Getting in",gWc:"Toilets",gHelp:"Asking for help",gSos:"Emergency",sosNote:"Thailand emergency numbers: medical emergency 1669, tourist police (English-speaking) 1155.",prev:"Previous",next:"Next",photo:"Photo",
-sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smaller text",sLarger:"Larger text",sTheme:"Theme",sAuto:"Match device",sLight:"Light",sDark:"Dark",sBg:"Background colour",bgs:{white:"White",yellow:"Soft yellow",blue:"Soft blue",green:"Soft green",grey:"Grey"},sInv:"Invert colours",sPhotos:"Show photos",sPhotosH:"Off by default if you have low vision and use the app yourself.",sRate:"Reading speed",slow:"Slow",normal:"Normal",fast:"Fast",sProfile:"Change how you get around",done:"Done",reset:"Reset display",
+sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smaller text",sLarger:"Larger text",sTheme:"Theme",sAuto:"Match device",sLight:"Light",sDark:"Dark",sBg:"Background colour",bgs:{white:"White",yellow:"Soft yellow",blue:"Soft blue",green:"Soft green",grey:"Grey"},sInv:"Invert colours",sCb:"Colour-blind friendly colours",sCbH:"Uses blue, amber and purple instead of green, orange and red. Status bars always have patterns too.",sPhotos:"Show photos",sPhotosH:"Off by default if you have low vision and use the app yourself.",sRate:"Reading speed",slow:"Slow",normal:"Normal",fast:"Fast",sProfile:"Change how you get around",done:"Done",reset:"Reset display",
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
 th:{skip:"ข้ามไปยังเนื้อหา",
@@ -450,7 +455,7 @@ eNeed:"เพิ่มรูปหรือคำอธิบายสั้น 
 types:["ขอบทางสูงหรือขั้นบันได","พื้นแตกหรือไม่เรียบ","ทางถูกกีดขวางหรือแคบ","ตะแกรงระบายน้ำหรือร่อง","ไม่มีทางลาดหรือทางลาดชัน","ลิฟต์เสีย","ไม่มีห้องน้ำสำหรับผู้พิการ","ทางเดินสำหรับคนตาบอดถูกกีดขวาง","อื่น ๆ"],
 genStages:["การมาถึงและจุดจอดส่ง","ทางเข้า","การเคลื่อนที่ภายใน","ห้องน้ำ","ที่นั่งหรือจุดชม"],
 close:"ปิด",of:"{i} จาก {n}",cardsTab:"การ์ด",cardsH:"การ์ดข้อความ",cardsP:"ข้อความภาษาไทยตัวใหญ่ สำหรับยื่นให้คนขับ Grab หรือ Bolt หรือพนักงานที่สถานที่ดู แตะการ์ดเพื่อขยายเต็มจอ หรือเปิดเสียงภาษาไทย",cardsDraft:"ข้อความภาษาไทยร่างโดยทีมของเรา ยังต้องให้เจ้าของภาษาตรวจทาน",polH:"คำลงท้ายในการ์ดภาษาไทย",polHint:"ไม่บังคับ เพิ่มคำลงท้ายสุภาพในการ์ดภาษาไทย หากไม่ใส่ ประโยคก็ยังสุภาพอยู่",polM:"ครับ (ผู้ชาย)",polF:"ค่ะ (ผู้หญิง)",polN:"ไม่ใส่",polCards:"ต้องการเติม ครับ หรือ ค่ะ ท้ายการ์ดไหม ตั้งค่าได้ที่",drvH:"ยื่นให้คนขับดู",drvP:"เลือกจุดหมายและความต้องการของคุณ การ์ดจะใช้สิ่งที่เราพบที่จุดจอดส่งของแต่ละที่",drvWhere:"ไปที่",drvElse:"ที่อื่น",drvNeed:"การ์ดสำหรับ",drvNoScout:"เรายังไม่ได้สำรวจจุดจอดส่งที่นี่ การ์ดจึงมีเฉพาะความต้องการของคุณ",drvTip:"เคล็ดลับ: คัดลอกการ์ดแล้ววางในแชท Grab หรือ Bolt ระหว่างที่คนขับกำลังมา เพื่อให้คนขับวางแผนจุดจอดได้",copyTh:"คัดลอกการ์ดทั้งหมดเป็นข้อความเดียว",copyOne:"คัดลอกข้อความไทย",copied:"คัดลอกแล้ว นำไปวางในแชทได้เลย",copyFail:"คัดลอกไม่ได้ กรุณาเปิดการ์ดแล้วคัดลอกข้อความเอง",showBig:"แสดงเต็มจอ",playTh:"เล่นเสียงภาษาไทย",playAll:"เล่นเสียงภาษาไทยทั้งหมด",drvPlaceH:"สำหรับจุดจอดส่งนี้",drvNeedH:"เกี่ยวกับความต้องการของคุณ",drvTap:"แตะการ์ดเพื่อแสดงเต็มจอ กด ถัดไป เพื่อดูการ์ดใบต่อไป",cardBtn:"การ์ดให้คนขับ",onH:"ใช้ที่สถานที่",onP:"แตะวลีเพื่อแสดงเต็มจอ วลีที่ตรงกับความต้องการของคุณอยู่ด้านบน",moreP:"วลีอื่น ({n})",gIn:"การเข้าสถานที่",gWc:"ห้องน้ำ",gHelp:"ขอความช่วยเหลือ",gSos:"เหตุฉุกเฉิน",sosNote:"เบอร์ฉุกเฉินในไทย: เจ็บป่วยฉุกเฉิน 1669 ตำรวจท่องเที่ยว (พูดภาษาอังกฤษได้) 1155",prev:"ก่อนหน้า",next:"ถัดไป",photo:"รูป",
-sTitle:"การแสดงผลและการอ่าน",sLang:"ภาษา",sSize:"ขนาดตัวอักษร",sSmaller:"ตัวอักษรเล็กลง",sLarger:"ตัวอักษรใหญ่ขึ้น",sTheme:"ธีม",sAuto:"ตามอุปกรณ์",sLight:"สว่าง",sDark:"มืด",sBg:"สีพื้นหลัง",bgs:{white:"ขาว",yellow:"เหลืองอ่อน",blue:"ฟ้าอ่อน",green:"เขียวอ่อน",grey:"เทา"},sInv:"กลับสี",sPhotos:"แสดงรูปภาพ",sPhotosH:"ปิดไว้เป็นค่าเริ่มต้นสำหรับผู้มีปัญหาการมองเห็นที่ใช้แอปเอง",sRate:"ความเร็วในการอ่าน",slow:"ช้า",normal:"ปกติ",fast:"เร็ว",sProfile:"เปลี่ยนวิธีการเดินทาง",done:"เสร็จ",reset:"คืนค่าการแสดงผล",
+sTitle:"การแสดงผลและการอ่าน",sLang:"ภาษา",sSize:"ขนาดตัวอักษร",sSmaller:"ตัวอักษรเล็กลง",sLarger:"ตัวอักษรใหญ่ขึ้น",sTheme:"ธีม",sAuto:"ตามอุปกรณ์",sLight:"สว่าง",sDark:"มืด",sBg:"สีพื้นหลัง",bgs:{white:"ขาว",yellow:"เหลืองอ่อน",blue:"ฟ้าอ่อน",green:"เขียวอ่อน",grey:"เทา"},sInv:"กลับสี",sCb:"สีสำหรับผู้ที่ตาบอดสี",sCbH:"ใช้สีน้ำเงิน เหลืองอำพัน และม่วง แทนสีเขียว ส้ม และแดง แถบสถานะมีลวดลายกำกับเสมอ",sPhotos:"แสดงรูปภาพ",sPhotosH:"ปิดไว้เป็นค่าเริ่มต้นสำหรับผู้มีปัญหาการมองเห็นที่ใช้แอปเอง",sRate:"ความเร็วในการอ่าน",slow:"ช้า",normal:"ปกติ",fast:"เร็ว",sProfile:"เปลี่ยนวิธีการเดินทาง",done:"เสร็จ",reset:"คืนค่าการแสดงผล",
 readHome:"StepFree Bangkok สำรวจแล้ว {n} สถานที่",stageW:"ช่วงที่ {i} {t}: {s}",speaking:"กำลังอ่านออกเสียง",stopped:"หยุดอ่านแล้ว",noVoice:"อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง",pathOpen:"เปิดในแท็บใหม่"}
 };
 
@@ -585,7 +590,7 @@ function creditsHTML(){return `<details class="credits"><summary>${esc(t("credH"
 const $=s=>document.querySelector(s);
 const main=$("#main"),root=document.documentElement;
 const SIZES=[.9,1,1.15,1.3,1.5,1.75];
-const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,cat:null,sub:null,autoRead:false,open:{}};
+const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,cb:false,cat:null,sub:null,autoRead:false,open:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("sfb2")||"{}"));const o=JSON.parse(localStorage.getItem("sfb")||"null");if(o&&!S.profile&&PI[o.profile]!=null){S.profile=o.profile;S.comp=!!o.comp}}catch(e){}
 if(PI[S.profile]==null)S.profile=null;S.open={};
 const save=()=>{try{const {open,...rest}=S;localStorage.setItem("sfb2",JSON.stringify(rest))}catch(e){}};
@@ -604,7 +609,7 @@ function applyDisplay(){
  root.style.setProperty("--scale",SIZES[S.size]??1);
  if(S.mode==="auto")root.removeAttribute("data-mode");else root.setAttribute("data-mode",S.mode);
  if(S.bg==="white")root.removeAttribute("data-bg");else root.setAttribute("data-bg",S.bg);
- root.classList.toggle("inv",!!S.inv);
+ root.classList.toggle("inv",!!S.inv);root.classList.toggle("cb",!!S.cb);
  root.classList.toggle("textmode",!showPhotos());
  root.lang=S.lang;
  $("#skip").textContent=t("skip");$("#disp-l").textContent=t("display");$("#cards-l").textContent=t("cardsTab");$("#cards-btn").setAttribute("aria-label",t("cardsH"));$("#cards-btn").setAttribute("aria-current",location.hash==="#cards"?"page":"false");$("#disp-btn").setAttribute("aria-label",t("dispFull"));
@@ -1062,6 +1067,7 @@ function drawSettings(){
   <fieldset><legend>${esc(t("sTheme"))}</legend>${seg("mode",[["auto",t("sAuto")],["light",t("sLight")],["dark",t("sDark")]],S.mode)}</fieldset>
   <fieldset><legend>${esc(t("sBg"))}</legend>${seg("bg",Object.keys(swc).map(k=>[k,t("bgs")[k],`<i class="sw" style="background:${swc[k]}"></i>`]),S.bg)}</fieldset>
   <label class="tog"><input type="checkbox" name="inv" ${S.inv?"checked":""}> ${esc(t("sInv"))}</label>
+  <div><label class="tog"><input type="checkbox" name="cb" ${S.cb?"checked":""}> ${esc(t("sCb"))}</label><p class="hint">${esc(t("sCbH"))}</p></div>
   <label class="tog"><input type="checkbox" name="autoRead" ${S.autoRead?"checked":""}> ${esc(t("sAutoRead"))}</label>
   <div><label class="tog"><input type="checkbox" name="photos" ${showPhotos()?"checked":""}> ${esc(t("sPhotos"))}</label><p class="hint">${esc(t("sPhotosH"))}</p></div>
   <fieldset><legend>${esc(t("sRate"))}</legend>${seg("rate",[[.8,t("slow")],[1,t("normal")],[1.25,t("fast")]],S.rate)}</fieldset>
@@ -1070,12 +1076,12 @@ function drawSettings(){
  </form>`;
 }
 sd.addEventListener("change",e=>{const f=e.target;
- if(f.name==="lang")S.lang=f.value;if(f.name==="mode")S.mode=f.value;if(f.name==="bg")S.bg=f.value;if(f.name==="inv")S.inv=f.checked;if(f.name==="autoRead")S.autoRead=f.checked;if(f.name==="photos")S.photos=f.checked;if(f.name==="rate")S.rate=+f.value;if(f.name==="pol")S.pol=f.value;
+ if(f.name==="lang")S.lang=f.value;if(f.name==="mode")S.mode=f.value;if(f.name==="bg")S.bg=f.value;if(f.name==="inv")S.inv=f.checked;if(f.name==="cb")S.cb=f.checked;if(f.name==="autoRead")S.autoRead=f.checked;if(f.name==="photos")S.photos=f.checked;if(f.name==="rate")S.rate=+f.value;if(f.name==="pol")S.pol=f.value;
  save();applyDisplay();rerender();if(f.name==="lang"){drawSettings();sd.querySelector("[name=lang]:checked")?.focus()}});
 sd.addEventListener("click",e=>{const b=e.target.closest("[data-size],#s-prof,#s-reset");if(!b)return;
  if(b.dataset.size){S.size=Math.max(0,Math.min(SIZES.length-1,S.size+ +b.dataset.size));$("#szo").textContent=Math.round(SIZES[S.size]*100)+"%";save();applyDisplay()}
  if(b.id==="s-prof"){sd.close();W={step:"role",cat:null,opts:null};location.hash="setup";if(location.hash==="#setup")route()}
- if(b.id==="s-reset"){Object.assign(S,{size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,pol:""});save();applyDisplay();rerender();drawSettings()}});
+ if(b.id==="s-reset"){Object.assign(S,{size:1,mode:"auto",bg:"white",inv:false,cb:false,photos:null,rate:1,pol:""});save();applyDisplay();rerender();drawSettings()}});
 
 // ===== lightbox =====
 let LB={items:[],i:0};

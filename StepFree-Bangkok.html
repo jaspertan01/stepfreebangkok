@@ -891,6 +891,10 @@ function fab(p){
 }
 
 // ===== read aloud =====
+// Emergency numbers are spoken digit by digit ("one one five five"), not as a single large number. The screen still shows 1155.
+const DIG={th:["ศูนย์","หนึ่ง","สอง","สาม","สี่","ห้า","หก","เจ็ด","แปด","เก้า"],en:["zero","one","two","three","four","five","six","seven","eight","nine"]};
+const sayNums=(x,lang)=>x.replace(/\b(1669|1155)\b/g,m=>" "+m.split("").map(d=>DIG[lang==="th"?"th":"en"][+d]).join(" ")+" ");
+const CARD_RATE=.85; // Thai phrase cards play a little slower than the reading speed setting
 let TTS=null,speaking=false;
 function readBtn(){return `<button class="btn ghost sm" type="button" data-read aria-pressed="${speaking}">${speaking?"■ "+esc(t("stop")):"▶ "+esc(t("read"))}</button>`}
 function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAttribute("aria-pressed",speaking);b.textContent=speaking?"■ "+t("stop"):"▶ "+t("read")})}
@@ -908,7 +912,7 @@ function speechLines(){
 }
 async function toggleRead(){
  if(speaking){speaking=false;syncRead();try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}announce(t("stopped"));return}
- const lines=speechLines().filter(Boolean),lang=S.lang==="th"?"th":"en",rate=S.rate;
+ const lang=S.lang==="th"?"th":"en",lines=speechLines().filter(Boolean).map(x=>sayNums(x,lang)),rate=S.rate;
  speaking=true;syncRead();announce(t("speaking"));
  if(TTS){try{await TTS.speak(lines.map(x=>({text:x.slice(0,1900),language:lang,rate})))}catch(e){}speaking=false;syncRead();return}
  if("speechSynthesis" in window){try{speechSynthesis.cancel();lines.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=lang==="th"?"th-TH":"en-GB";u.rate=rate;if(i===lines.length-1)u.onend=u.onerror=()=>{speaking=false;syncRead()};speechSynthesis.speak(u)});return}catch(e){}}
@@ -1019,7 +1023,7 @@ function drawCard(){
 }
 async function sayTh(lines){
  if(speaking)toggleRead();
- const rate=S.rate;
+ lines=lines.map(x=>sayNums(x,"th"));const rate=Math.round(S.rate*CARD_RATE*100)/100;
  if(TTS){try{await TTS.speak(lines.map(x=>({text:x.slice(0,1900),language:"th",rate})))}catch(e){}return}
  if("speechSynthesis" in window){try{speechSynthesis.cancel();lines.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="th-TH";u.rate=rate;speechSynthesis.speak(u)});return}catch(e){}}
  announce(t("noVoice"));

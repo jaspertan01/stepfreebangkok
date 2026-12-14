@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StepFree Bangkok</title>
-<meta name="claude:search" content="A mobile-first accessibility guide to Bangkok sights such as Yaowarat Road, Songwat Road, Chatuchak market and CentralWorld, in English and Thai. Pick how you get around and whether you're the traveller or a helper; each place lists challenges and what they mean for wheelchair, walking-aid or low-vision users, with dated field photos, read-aloud, text size, theme, background and invert settings. Visitors and venues can report barriers with photos and location.">
+<meta name="claude:search" content="A mobile-first accessibility guide to Bangkok sights such as Yaowarat Road, Songwat Road, Chatuchak market and CentralWorld, in English and Thai. Pick how you get around and whether you're the traveller or a helper; each place lists challenges and what they mean for wheelchair, walking-aid or low-vision users, with dated field photos, read-aloud, text size, theme, background and invert settings. Visitors and venues can report barriers with photos and location. It also has Thai phrase cards to show drivers and staff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Noto+Sans+Thai:wght@400;600;800&display=swap">
 <style>
@@ -53,13 +53,14 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .tb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--yink);background:transparent;cursor:pointer;font-weight:700;font-size:.95rem;color:var(--yink)}
 .tb.solid{background:var(--yink);color:var(--y)}
 .tb small{font-weight:400;opacity:.8}
-@media (max-width:560px){.tb small,.brand .bt{display:none}#disp-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tb{padding:6px 11px}}
+@media (max-width:560px){.tb small,.brand .bt{display:none}#disp-l,#cards-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tb{padding:6px 11px}}
 </style>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" id="home-link"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bt">StepFree Bangkok</span></a>
     <button class="tb" id="lang-btn" type="button" lang="th">ไทย</button>
     <button class="tb solid" id="disp-btn" type="button"><span aria-hidden="true">Aa</span><span id="disp-l">Display</span></button>
+    <button class="tb" id="cards-btn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="cards-l">Cards</span></button>
     <button class="tb" id="pchip" type="button"><small id="pfor">For</small><b id="pname">Set up</b></button>
     <claude-share></claude-share>
   </div>
@@ -279,7 +280,29 @@ textarea{min-height:6rem;resize:vertical}
 .lb .btn.ghost{border-color:#fff;color:#fff}
 </style>
 
+<style>
+.tb[aria-current=page]{background:var(--yink);color:var(--y)}
+.pol{margin-top:1rem}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;margin-top:1rem}
+.picks label{display:flex;flex-direction:column;gap:6px;font-weight:800}
+.dcard{margin-top:1rem;border:2.5px solid var(--ink);border-radius:18px;padding:18px 20px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.th{font-family:"Noto Sans Thai",var(--f);font-weight:700;font-size:1.45rem;line-height:1.5;margin:0}
+.en{color:var(--mute);font-size:.95rem;margin:0}
+.dcard .ln{display:flex;flex-direction:column;gap:2px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:10px;margin-top:.8rem}
+.phr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:44px;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.phr:hover{border-color:var(--ink)}
+.phr .th{font-size:1.25rem}
+.grp{margin-top:1.6rem;font-size:1.2rem;font-weight:800}
+.cdlg{max-width:min(980px,100vw)}
+.cbig{padding:22px 22px 8px;display:flex;flex-direction:column;gap:18px}
+.cbig .th{font-size:clamp(1.9rem,6.5vw,3.4rem);line-height:1.4;color:var(--ink)}
+.cbig.many .th{font-size:clamp(1.5rem,4.6vw,2.4rem)}
+.cbig .en{font-size:1rem}
+.cnav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 22px 22px}
+</style>
 <div class="fab" id="fab"></div>
+<dialog id="cd" class="cdlg" aria-labelledby="cdt"></dialog>
 <dialog id="rd" aria-labelledby="rdt"></dialog>
 <dialog id="sd" aria-labelledby="sdt"></dialog>
 <dialog id="lb" class="lb" aria-labelledby="lbt">
@@ -359,7 +382,7 @@ fDoneH:"Thank you! Your report is being reviewed.",fDoneP:"So other visitors can
 eNeed:"Add a photo or a short description so others know what you found.",eSending:"Sending…",eUp:"Uploading photo {i} of {n}…",eNoDb:"Reports can't be sent from this view. Open the shared link signed in with Contributor access to send one.",eNoDbOpen:"Sending reports isn't available in this view. You can still fill this in to see how it works.",ePerm:"You don't have permission to send reports on this page. Ask the owner for Contributor access.",eFull:"The report store is full. Please tell the StepFree team.",eGen:"Couldn't send. Check your connection and try again.",ePhoto:"One photo couldn't be read. Use a JPEG or PNG.",eNoUp:"Photos can't be uploaded from this view, so we'll send the text only.",gps:"Location tagged from your photo:",
 types:["High kerb or step","Broken or uneven surface","Path blocked or narrow","Drain grate or gap","Missing or steep ramp","Lift out of order","No accessible toilet","Tactile paving blocked","Other"],
 genStages:["Arrival and drop-off","Entrance","Moving around inside","Toilets","Seating or viewing"],
-close:"Close",of:"{i} of {n}",prev:"Previous",next:"Next",photo:"Photo",
+close:"Close",of:"{i} of {n}",cardsTab:"Cards",cardsH:"Phrase cards",cardsP:"Big Thai text to show a Grab or Bolt driver, or staff at a venue. Tap a card to fill the screen, or play it aloud in Thai.",cardsDraft:"Thai wording drafted by our team. It still needs checking by a native Thai speaker.",polH:"End phrases with",polM:"ครับ (men)",polF:"ค่ะ (women)",polN:"Neither",drvH:"Show your driver",drvP:"Pick where you're going and what you need. The card uses what we found at each drop-off point.",drvWhere:"Going to",drvElse:"Somewhere else",drvNeed:"Card for",drvNoScout:"We haven't scouted this drop-off yet, so the card only covers your needs.",drvTip:"Tip: paste it into the app chat while the driver is on the way, so they can plan where to stop.",copyTh:"Copy Thai for the Grab or Bolt chat",copied:"Copied. Paste it into the chat.",copyFail:"Couldn't copy. Open the card and copy the text yourself.",showBig:"Show full screen",playTh:"Play in Thai",cardBtn:"Show your driver",onH:"On site",onP:"Tap a phrase to show it full screen. Phrases for your needs come first.",moreP:"More phrases ({n})",gIn:"Getting in",gWc:"Toilets",gHelp:"Asking for help",gSos:"Emergency",sosNote:"Thailand emergency numbers: medical emergency 1669, tourist police (English-speaking) 1155.",prev:"Previous",next:"Next",photo:"Photo",
 sTitle:"Display and reading",sLang:"Language",sSize:"Text size",sSmaller:"Smaller text",sLarger:"Larger text",sTheme:"Theme",sAuto:"Match device",sLight:"Light",sDark:"Dark",sBg:"Background colour",bgs:{white:"White",yellow:"Soft yellow",blue:"Soft blue",green:"Soft green",grey:"Grey"},sInv:"Invert colours",sPhotos:"Show photos",sPhotosH:"Off by default if you have low vision and use the app yourself.",sRate:"Reading speed",slow:"Slow",normal:"Normal",fast:"Fast",sProfile:"Change how you get around",done:"Done",reset:"Reset display",
 readHome:"StepFree Bangkok. {n} places scouted.",stageW:"Stage {i}, {t}: {s}.",yourItems:"",speaking:"Reading aloud",stopped:"Stopped reading",noVoice:"Read-aloud isn't available on this device.",
 pathOpen:"Opens in a new tab"},
@@ -427,7 +450,7 @@ fDoneH:"ขอบคุณ! รายงานของคุณอยู่ร�
 eNeed:"เพิ่มรูปหรือคำอธิบายสั้น ๆ เพื่อให้คนอื่นรู้ว่าคุณพบอะไร",eSending:"กำลังส่ง…",eUp:"กำลังอัปโหลดรูป {i} จาก {n}…",eNoDb:"ส่งรายงานจากหน้านี้ไม่ได้ เปิดลิงก์ที่แชร์โดยเข้าสู่ระบบด้วยสิทธิ์ผู้ร่วมแก้ไขเพื่อส่งรายงาน",eNoDbOpen:"การส่งรายงานใช้ไม่ได้ในหน้านี้ แต่คุณยังลองกรอกเพื่อดูการทำงานได้",ePerm:"คุณไม่มีสิทธิ์ส่งรายงานในหน้านี้ โปรดขอสิทธิ์ผู้ร่วมแก้ไขจากเจ้าของ",eFull:"พื้นที่เก็บรายงานเต็ม โปรดแจ้งทีม StepFree",eGen:"ส่งไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",ePhoto:"อ่านรูปไม่ได้ โปรดใช้ไฟล์ JPEG หรือ PNG",eNoUp:"อัปโหลดรูปจากหน้านี้ไม่ได้ จะส่งเฉพาะข้อความ",gps:"ปักหมุดตำแหน่งจากรูปแล้ว:",
 types:["ขอบทางสูงหรือขั้นบันได","พื้นแตกหรือไม่เรียบ","ทางถูกกีดขวางหรือแคบ","ตะแกรงระบายน้ำหรือร่อง","ไม่มีทางลาดหรือทางลาดชัน","ลิฟต์เสีย","ไม่มีห้องน้ำสำหรับผู้พิการ","ทางเดินสำหรับคนตาบอดถูกกีดขวาง","อื่น ๆ"],
 genStages:["การมาถึงและจุดจอดส่ง","ทางเข้า","การเคลื่อนที่ภายใน","ห้องน้ำ","ที่นั่งหรือจุดชม"],
-close:"ปิด",of:"{i} จาก {n}",prev:"ก่อนหน้า",next:"ถัดไป",photo:"รูป",
+close:"ปิด",of:"{i} จาก {n}",cardsTab:"การ์ด",cardsH:"การ์ดข้อความ",cardsP:"ข้อความภาษาไทยตัวใหญ่ สำหรับยื่นให้คนขับ Grab หรือ Bolt หรือพนักงานที่สถานที่ดู แตะการ์ดเพื่อขยายเต็มจอ หรือเปิดเสียงภาษาไทย",cardsDraft:"ข้อความภาษาไทยร่างโดยทีมของเรา ยังต้องให้เจ้าของภาษาตรวจทาน",polH:"ลงท้ายประโยคด้วย",polM:"ครับ (ผู้ชาย)",polF:"ค่ะ (ผู้หญิง)",polN:"ไม่ใส่",drvH:"ยื่นให้คนขับดู",drvP:"เลือกจุดหมายและความต้องการของคุณ การ์ดจะใช้สิ่งที่เราพบที่จุดจอดส่งของแต่ละที่",drvWhere:"ไปที่",drvElse:"ที่อื่น",drvNeed:"การ์ดสำหรับ",drvNoScout:"เรายังไม่ได้สำรวจจุดจอดส่งที่นี่ การ์ดจึงมีเฉพาะความต้องการของคุณ",drvTip:"เคล็ดลับ: วางข้อความในแชทของแอประหว่างที่คนขับกำลังมา เพื่อให้คนขับวางแผนจุดจอดได้",copyTh:"คัดลอกข้อความไทยไปวางในแชท Grab หรือ Bolt",copied:"คัดลอกแล้ว นำไปวางในแชทได้เลย",copyFail:"คัดลอกไม่ได้ กรุณาเปิดการ์ดแล้วคัดลอกข้อความเอง",showBig:"แสดงเต็มจอ",playTh:"เล่นเสียงภาษาไทย",cardBtn:"การ์ดให้คนขับ",onH:"ใช้ที่สถานที่",onP:"แตะวลีเพื่อแสดงเต็มจอ วลีที่ตรงกับความต้องการของคุณอยู่ด้านบน",moreP:"วลีอื่น ({n})",gIn:"การเข้าสถานที่",gWc:"ห้องน้ำ",gHelp:"ขอความช่วยเหลือ",gSos:"เหตุฉุกเฉิน",sosNote:"เบอร์ฉุกเฉินในไทย: เจ็บป่วยฉุกเฉิน 1669 ตำรวจท่องเที่ยว (พูดภาษาอังกฤษได้) 1155",prev:"ก่อนหน้า",next:"ถัดไป",photo:"รูป",
 sTitle:"การแสดงผลและการอ่าน",sLang:"ภาษา",sSize:"ขนาดตัวอักษร",sSmaller:"ตัวอักษรเล็กลง",sLarger:"ตัวอักษรใหญ่ขึ้น",sTheme:"ธีม",sAuto:"ตามอุปกรณ์",sLight:"สว่าง",sDark:"มืด",sBg:"สีพื้นหลัง",bgs:{white:"ขาว",yellow:"เหลืองอ่อน",blue:"ฟ้าอ่อน",green:"เขียวอ่อน",grey:"เทา"},sInv:"กลับสี",sPhotos:"แสดงรูปภาพ",sPhotosH:"ปิดไว้เป็นค่าเริ่มต้นสำหรับผู้มีปัญหาการมองเห็นที่ใช้แอปเอง",sRate:"ความเร็วในการอ่าน",slow:"ช้า",normal:"ปกติ",fast:"เร็ว",sProfile:"เปลี่ยนวิธีการเดินทาง",done:"เสร็จ",reset:"คืนค่าการแสดงผล",
 readHome:"StepFree Bangkok สำรวจแล้ว {n} สถานที่",stageW:"ช่วงที่ {i} {t}: {s}",speaking:"กำลังอ่านออกเสียง",stopped:"หยุดอ่านแล้ว",noVoice:"อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง",pathOpen:"เปิดในแท็บใหม่"}
 };
@@ -585,7 +608,7 @@ function applyDisplay(){
  root.classList.toggle("inv",!!S.inv);
  root.classList.toggle("textmode",!showPhotos());
  root.lang=S.lang;
- $("#skip").textContent=t("skip");$("#disp-l").textContent=t("display");$("#disp-btn").setAttribute("aria-label",t("dispFull"));
+ $("#skip").textContent=t("skip");$("#disp-l").textContent=t("display");$("#cards-l").textContent=t("cardsTab");$("#cards-btn").setAttribute("aria-label",t("cardsH"));$("#cards-btn").setAttribute("aria-current",location.hash==="#cards"?"page":"false");$("#disp-btn").setAttribute("aria-label",t("dispFull"));
  $("#lang-btn").textContent=S.lang==="th"?"English":"ไทย";$("#lang-btn").lang=S.lang==="th"?"en":"th";
  $("#lang-btn").setAttribute("aria-label",S.lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย");
  $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?(S.sub&&S.cat!=="wheel"&&T.en[S.sub]?t(S.sub):tx(prof().s)):t("setup");
@@ -784,7 +807,7 @@ function shotHTML(p,k,i){const isClip=!!CLIP[k];const cap=isClip?tx(CLIP[k]):tx(
 const mediaKeys=p=>[...new Set(p.it.flatMap(x=>x.m)),...(p.clip?[p.clip]:[])];
 
 function place(p){
- document.title=tx(p.n)+" · StepFree Bangkok";
+ document.title=tx(p.n)+" · StepFree Bangkok";CP=p.id;
  const reps=repsFor(p.id),ph=showPhotos(),vis=S.profile==="vision"&&S.role==="self";
  const roots=reps.filter(r=>!r.obstacle),attachedN=reps.length-roots.length;
  const repHTML=(roots.length?roots.map(repCard).join(""):`<div class="empty">${esc(t("noRep"))}</div>`)+(attachedN?`<p class="hint">${esc(t("attachedNote",{n:attachedN}))}</p>`:"");
@@ -797,7 +820,7 @@ function place(p){
   <h1 tabindex="-1" id="h1">${esc(tx(p.n))}</h1>${S.lang==="en"?`<div class="thn" lang="th">${esc(p.n.th)}</div>`:""}
   <div class="when"><span>${esc(tx(p.k))} · ${esc(tx(p.a))}</span>${p.date?`<span>${esc(t("scoutedOn"))} ${esc(fmtDate(p.date))} · ${esc(tx(p.c))}</span>`:`<span>${esc(t("planned"))}</span>`}</div>${extra}</div></div></section>`;
  if(!p.it){
-  main.innerHTML=head(`<div class="verdict">${pill("U",t("noRating"))}<p>${esc(t("soonV"))}</p><div class="row">${readBtn()}</div></div>`)+
+  main.innerHTML=head(`<div class="verdict">${pill("U",t("noRating"))}<p>${esc(t("soonV"))}</p><div class="row">${readBtn()}<a class="btn y sm" href="#cards">${esc(t("cardBtn"))}</a></div></div>`)+
   `<section class="sec" style="padding-top:.6rem"><div class="wrap"><div class="two">
    <div class="box"><h2 style="font-size:1.2rem">${esc(t("checks"))}</h2><ul>${p.ch.map(c=>`<li>${esc(tx(c))}</li>`).join("")}</ul></div>
    <div class="box"><h2 style="font-size:1.2rem">${esc(t("offH2"))}</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">${offHTML}</div></div></div>
@@ -808,8 +831,8 @@ function place(p){
  }
  const v=verdict(p),keys=mediaKeys(p);
  const works=p.it.filter(x=>x.p&&sev(x)==="G"),watch=p.it.filter(x=>!x.p&&(sev(x)==="B"||sev(x)==="H")).sort((a,b)=>(sev(a)==="B"?0:1)-(sev(b)==="B"?0:1));
- const vbox=isC()?`<div class="verdict">${pill(v[0],v[1])}<h2 style="font-size:1.05rem">${esc(t("byNeedH"))}</h2><ul class="byneed">${PROFILES.map((x,k)=>{const vk=verdict(p,k);return `<li><span>${esc(tx(x.n))}</span>${pill(vk[0],vk[1])}</li>`}).join("")}</ul><div class="for">${esc(t("contribView"))} <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}</div></div>`
-  :`<div class="verdict">${pill(v[0],v[1])}<p>${esc(tx(p.sum[S.profile||"manual"]))}</p><div class="for">${esc(forLine)}. <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}</div></div>`;
+ const vbox=isC()?`<div class="verdict">${pill(v[0],v[1])}<h2 style="font-size:1.05rem">${esc(t("byNeedH"))}</h2><ul class="byneed">${PROFILES.map((x,k)=>{const vk=verdict(p,k);return `<li><span>${esc(tx(x.n))}</span>${pill(vk[0],vk[1])}</li>`}).join("")}</ul><div class="for">${esc(t("contribView"))} <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}<a class="btn y sm" href="#cards">${esc(t("cardBtn"))}</a></div></div>`
+  :`<div class="verdict">${pill(v[0],v[1])}<p>${esc(tx(p.sum[S.profile||"manual"]))}</p><div class="for">${esc(forLine)}. <span class="src s-team">${esc(t("team"))}</span></div><div class="row">${readBtn()}<a class="btn y sm" href="#cards">${esc(t("cardBtn"))}</a></div></div>`;
  const gl=isC()?gapList(p.id):[],cl=isC()&&db?confirmList(p.id):[];
  const helpBox=isC()&&(gl.length||cl.length)?`<div class="box" style="margin-bottom:16px;border-color:var(--ink)"><h2 style="font-size:1.15rem">${esc(t("helpHereH"))}</h2><ul class="mlist2">${gl.map(m=>missionCard(m,"gap")).join("")}${cl.map(m=>missionCard(m,"conf")).join("")}</ul></div>`:"";
  main.innerHTML=head(vbox)+
@@ -876,6 +899,7 @@ function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAt
 function speechLines(){
  const h=location.hash.slice(1),p=byId(h),L=[];
  if(h==="setup"||!ready())return wizLines();
+ if(h==="cards"){L.push(t("cardsH"),t("cardsP"),t("drvH")+":");drvLines().forEach(x=>L.push(S.lang==="th"?x.th:x.en));L.push(t("onH")+":");PHR.filter(x=>forMe(x.f,myNeed())).forEach(x=>L.push(S.lang==="th"?thx(x.th,x.q):x.en));return L}
  if(!p){L.push(isC()?t("heroC"):t("heroH"),isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
  L.push(tx(p.n)+". "+(p.it?verdict(p)[1]:t("noRating"))+".");
  if(!p.it){L.push(t("soonV"),t("checks")+": "+p.ch.map(tx).join(". ")+".",t("disc"));return L}
@@ -894,6 +918,120 @@ async function toggleRead(){
 }
 function announce(s){const a=$("#announce");a.textContent="";setTimeout(()=>{a.textContent=s},50)}
 
+// ===== phrase cards =====
+// Thai is written without pronouns or end particles where possible; {I} is the speaker's pronoun and the polite particle is added per the user's choice (questions take คะ, statements ค่ะ).
+const DRV={
+ yaowarat:[{f:["wheel","walk","vision"],en:"Motorbikes often park along the kerb here. Please stop at a gap, so I can get out at the kerb and not in the road.",th:"แถวนี้มักมีมอเตอร์ไซค์จอดชิดขอบทาง ช่วยจอดตรงช่องว่าง เพื่อลงรถที่ขอบทางเท้าได้ ไม่ต้องลงกลางถนน"},
+  {f:["power"],en:"If it's easier, stopping in a quieter side street is fine.",th:"ถ้าสะดวกกว่า จอดในซอยข้าง ๆ ที่รถน้อยกว่าก็ได้"}],
+ songwat:[{f:["wheel","walk"],en:"Please stop next to a corner with a kerb ramp.",th:"ช่วยจอดใกล้หัวมุมที่มีทางลาดขึ้นทางเท้า"},
+  {f:["vision"],en:"Please stop where there are no puddles.",th:"ช่วยจอดตรงที่ไม่มีแอ่งน้ำ"}],
+ chatuchak:[{f:["wheel","walk"],en:"I'd rather not get out at Gate 18: the kerb there is high and there's no ramp. Another gate is better.",th:"ขอไม่ลงที่ประตู 18 เพราะขอบทางสูงและไม่มีทางลาด ขอลงที่ประตูอื่นแทน"},
+  {f:["manual","vision"],en:"Please stop before the old rail tracks, so I don't have to cross them.",th:"ขอลงก่อนถึงรางรถไฟเก่า จะได้ไม่ต้องข้ามราง"}]
+};
+const DEST_TH={joddfairs:"จ๊อดแฟร์ พระราม 9"};
+const NEED={
+ manual:[L("I use a folding wheelchair. Please help me put it in the boot.","ใช้รถเข็นวีลแชร์แบบพับได้ รบกวนช่วยยกใส่ท้ายรถด้วย"),L("Please stop where the kerb is low or there's a ramp.","ช่วยจอดตรงที่ขอบทางต่ำหรือมีทางลาด")],
+ power:[L("I use a heavy electric wheelchair that doesn't fold.","ใช้วีลแชร์ไฟฟ้าที่หนักและพับไม่ได้"),L("Please stop on level ground, with space beside the car.","ช่วยจอดบนพื้นเรียบ ที่มีที่ว่างข้างรถ")],
+ stick:[L("I walk with a stick and can't manage high steps.","เดินใช้ไม้เท้า ขึ้นขั้นสูง ๆ ไม่ได้"),L("Please stop close to the entrance, near something I can hold on to.","ช่วยจอดใกล้ทางเข้า ตรงที่มีที่ให้จับ")],
+ walker:[L("I use a walker. Please help me put it in the boot.","ใช้วอล์กเกอร์ รบกวนช่วยใส่ท้ายรถด้วย"),L("Please stop on level ground, close to the entrance.","ช่วยจอดบนพื้นเรียบใกล้ทางเข้า")],
+ short:[L("I can only walk a short distance.","เดินได้ไม่ไกล"),L("Please stop as close to the entrance as you can.","ช่วยจอดให้ใกล้ทางเข้าที่สุด")],
+ cane:[L("I'm blind and use a white cane.","{I}ตาบอด ใช้ไม้เท้าขาว")],
+ dog:[L("I'm blind and travel with a guide dog. It's a trained working dog and will lie quietly on the floor.","{I}ตาบอด และเดินทางกับสุนัขนำทาง เป็นสุนัขที่ผ่านการฝึก จะหมอบเงียบ ๆ ที่พื้นรถ")],
+ guide:[L("I'm blind and travelling with a guide.","{I}ตาบอด และมีผู้นำทางมาด้วย")],
+ sight:[L("I have low vision.","{I}สายตาเลือนราง")]
+};
+const NEED_END={walk:L("Please give me a moment to get out.","ขอเวลาลงรถสักครู่"),vision:L("When we arrive, please tell me which side the kerb is on, and when it's safe to open the door.","ถึงแล้วช่วยบอกด้วยว่าขอบทางเท้าอยู่ด้านไหน และเปิดประตูได้ตอนไหน")};
+const CATOF={manual:"wheel",power:"wheel",stick:"walk",walker:"walk",short:"walk",cane:"vision",dog:"vision",guide:"vision",sight:"vision"};
+// f: who it's for (sub ids, profile ids, or groups wheel/walk/vision); q: a question.
+const PHR=[
+ {g:"gIn",f:["wheel","walk"],q:1,en:"Is there a lift?",th:"มีลิฟต์ไหม"},
+ {g:"gIn",f:["wheel","walk"],q:1,en:"Is there an entrance without steps?",th:"มีทางเข้าที่ไม่มีขั้นบันไดไหม"},
+ {g:"gIn",f:["wheel","walk"],q:1,en:"Is there a ramp?",th:"มีทางลาดไหม"},
+ {g:"gIn",f:["wheel"],q:1,en:"Could you open the side gate or another door for me?",th:"ช่วยเปิดประตูข้างหรือประตูอื่นให้หน่อยได้ไหม"},
+ {g:"gIn",f:["walk","wheel"],q:1,en:"How many steps are there?",th:"มีบันไดกี่ขั้น"},
+ {g:"gIn",f:["vision"],q:1,en:"Where is the entrance?",th:"ทางเข้าอยู่ที่ไหน"},
+ {g:"gWc",f:["wheel","walk"],q:1,en:"Where is the accessible toilet?",th:"ห้องน้ำสำหรับผู้พิการอยู่ที่ไหน"},
+ {g:"gWc",f:["wheel"],q:1,en:"Is the toilet door wide enough for a wheelchair?",th:"ประตูห้องน้ำกว้างพอให้รถเข็นผ่านไหม"},
+ {g:"gWc",f:["vision"],q:1,en:"Could you take me to the toilet?",th:"ช่วยพาไปห้องน้ำหน่อยได้ไหม"},
+ {g:"gHelp",f:["manual"],q:1,en:"Could you help lift my wheelchair up this step?",th:"ช่วยยกรถเข็นขึ้นขั้นนี้หน่อยได้ไหม"},
+ {g:"gHelp",f:["wheel"],q:0,en:"Please ask before touching my wheelchair.",th:"กรุณาถามก่อนจับรถเข็น"},
+ {g:"gHelp",f:["wheel"],q:1,en:"My wheelchair is broken. Is there a repair shop nearby?",th:"รถเข็นเสีย แถวนี้มีร้านซ่อมไหม"},
+ {g:"gHelp",f:["walk"],q:1,en:"Is there somewhere I can sit and rest?",th:"มีที่นั่งพักไหม"},
+ {g:"gHelp",f:["walk"],q:1,en:"Could you steady me going down these steps?",th:"ช่วยพยุงตอนลงบันไดหน่อยได้ไหม"},
+ {g:"gHelp",f:["vision"],q:1,en:"May I hold your elbow while we walk?",th:"ขอจับข้อศอกเดินไปด้วยกันได้ไหม"},
+ {g:"gHelp",f:["vision"],q:1,en:"Could you read this to me?",th:"ช่วยอ่านให้ฟังหน่อยได้ไหม"},
+ {g:"gHelp",f:["dog"],q:0,en:"Please don't pet my guide dog. It's working.",th:"กรุณาอย่าลูบสุนัขนำทาง เพราะกำลังทำงานอยู่"},
+ {g:"gSos",f:["*"],q:0,en:"I need help.",th:"ต้องการความช่วยเหลือ"},
+ {g:"gSos",f:["*"],q:0,en:"Please call an ambulance on 1669.",th:"ช่วยโทรเรียกรถพยาบาลที่เบอร์ 1669 ให้หน่อย"},
+ {g:"gSos",f:["*"],q:0,en:"Please call the tourist police on 1155.",th:"ช่วยโทรหาตำรวจท่องเที่ยวที่เบอร์ 1155 ให้หน่อย"}
+];
+PHR.forEach((x,i)=>x.id="p"+i);
+let CP=null,CN=null;
+const myNeed=()=>CN||S.sub||({manual:"manual",power:"power",aid:"short",vision:"cane"})[S.profile]||"manual";
+const forMe=(f,need)=>f.includes("*")||f.includes(need)||f.includes(CATOF[need])||f.includes(PROFILES[PI[S.profile]]?.id||"");
+const thx=(s,q)=>{const m=S.pol==="m",w=S.pol==="f";return s.split("{I}").join(m?"ผม":w?"ฉัน":"")+(m?"ครับ":w?(q?"คะ":"ค่ะ"):"")};
+function drvLines(){
+ const need=myNeed(),cat=CATOF[need],p=CP&&CP!=="else"?byId(CP):null,L2=[];
+ if(p)L2.push({en:"Please take me to "+p.n.en+".",th:"ช่วยไปส่งที่"+(DEST_TH[p.id]||p.n.th)});
+ if(p)(DRV[p.id]||[]).forEach(x=>{if(x.f.includes(need)||x.f.includes(cat))L2.push(x)});
+ (NEED[need]||[]).forEach(x=>L2.push(x));
+ if(NEED_END[cat])L2.push(NEED_END[cat]);
+ if(S.comp)L2.push({en:"Someone is travelling with me to help.",th:"มีคนมาด้วยเพื่อช่วยดูแล"});
+ L2.push({en:"Thank you.",th:"ขอบคุณ"});
+ return L2.map(x=>({en:x.en,th:thx(x.th,false)}));
+}
+function phrBtn(x){return `<button class="phr" type="button" data-phr="${x.id}"><span class="th" lang="th">${esc(thx(x.th,x.q))}</span><span class="en">${esc(x.en)}</span></button>`}
+function cards(){
+ document.title=t("cardsH")+" · StepFree Bangkok";
+ if(!CP)CP=PLACES[0].id;
+ const need=myNeed(),lines=drvLines(),p=CP!=="else"?byId(CP):null,scouted=p&&DRV[p.id];
+ const opts=SUBS.wheel.concat(SUBS.walk,SUBS.vision).map(([id])=>`<option value="${id}" ${id===need?"selected":""}>${esc(CATOF[id]==="wheel"?tx(PROFILES[PI[id]].n):t(id))}</option>`).join("");
+ const pol=[["m",t("polM")],["f",t("polF")],["",t("polN")]].map(([v,l])=>`<label><input type="radio" name="pol" value="${v}" ${(S.pol||"")===v?"checked":""}><span>${esc(l)}</span></label>`).join("");
+ const mine=PHR.filter(x=>forMe(x.f,need)),rest=PHR.filter(x=>!forMe(x.f,need));
+ const groups=list=>["gIn","gWc","gHelp","gSos"].map(g=>{const xs=list.filter(x=>x.g===g);return xs.length?`<h3 class="grp">${esc(t(g))}</h3><div class="pgrid">${xs.map(phrBtn).join("")}</div>${g==="gSos"?`<p class="hint" style="margin-top:.6rem">${esc(t("sosNote"))}</p>`:""}`:""}).join("");
+ main.innerHTML=`<section class="sec" style="padding-bottom:.6rem"><div class="wrap">
+  <a class="back" href="#">← ${esc(t("back"))}</a>
+  <h1 tabindex="-1" id="h1" style="font-size:clamp(2.1rem,5.4vw,3.2rem);font-weight:800">${esc(t("cardsH"))}</h1>
+  <p class="lede">${esc(t("cardsP"))}</p><p class="hint" style="margin-top:.4rem">${esc(t("cardsDraft"))}</p>
+  <fieldset class="pol"><legend>${esc(t("polH"))}</legend><div class="seg">${pol}</div></fieldset>
+  <div class="row" style="margin-top:1rem">${readBtn()}</div>
+ </div></section>
+ <section class="sec" style="padding-top:1rem"><div class="wrap">
+  <h2>${esc(t("drvH"))}</h2><p class="lede">${esc(t("drvP"))}</p>
+  <div class="picks"><label for="cplace">${esc(t("drvWhere"))}<select id="cplace">${ALL.map(x=>`<option value="${x.id}" ${x.id===CP?"selected":""}>${esc(tx(x.n))}</option>`).join("")}<option value="else" ${CP==="else"?"selected":""}>${esc(t("drvElse"))}</option></select></label>
+  <label for="cneed">${esc(t("drvNeed"))}<select id="cneed">${opts}</select></label></div>
+  <div class="dcard" id="dcard">${lines.map(x=>`<div class="ln"><p class="th" lang="th">${esc(x.th)}</p><p class="en">${esc(x.en)}</p></div>`).join("")}</div>
+  ${p&&!scouted?`<p class="hint" style="margin-top:.6rem">${esc(t("drvNoScout"))}</p>`:""}
+  <div class="row" style="margin-top:1rem"><button class="btn y" type="button" data-big="drv">${esc(t("showBig"))}</button><button class="btn ghost sm" type="button" data-say="drv">▶ ${esc(t("playTh"))}</button><button class="btn ghost sm" type="button" data-copy>${esc(t("copyTh"))}</button></div>
+  <p class="hint" style="margin-top:.6rem">${esc(t("drvTip"))}</p>
+ </div></section>
+ <section class="sec" style="padding-top:1rem"><div class="wrap">
+  <h2>${esc(t("onH"))}</h2><p class="lede">${esc(t("onP"))}</p>
+  ${groups(mine)}
+  ${rest.length?`<details class="other" style="margin-top:1.4rem"><summary>${esc(t("moreP",{n:rest.length}))}</summary><div style="padding-bottom:12px">${groups(rest)}</div></details>`:""}
+ </div></section><div class="pad-dock"></div>`;
+}
+function openCard(lines){
+ const cd=$("#cd");
+ cd.innerHTML=`<div class="dh"><h2 id="cdt">${esc(lines.length>1?t("drvH"):t("cardsH"))}</h2><button class="x" type="button" data-close aria-label="${esc(t("close"))}">×</button></div>
+ <div class="cbig${lines.length>2?" many":""}">${lines.map(x=>`<div><p class="th" lang="th">${esc(x.th)}</p><p class="en">${esc(x.en)}</p></div>`).join("")}</div>
+ <div class="cnav"><button class="btn y" type="button" data-say="big">▶ ${esc(t("playTh"))}</button><button class="btn ghost sm" type="button" data-close>${esc(t("close"))}</button></div>`;
+ cd._lines=lines;cd.showModal();
+}
+async function sayTh(lines){
+ if(speaking)toggleRead();
+ const rate=S.rate;
+ if(TTS){try{await TTS.speak(lines.map(x=>({text:x.slice(0,1900),language:"th",rate})))}catch(e){}return}
+ if("speechSynthesis" in window){try{speechSynthesis.cancel();lines.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang="th-TH";u.rate=rate;speechSynthesis.speak(u)});return}catch(e){}}
+ announce(t("noVoice"));
+}
+async function copyTh(){
+ const text=drvLines().map(x=>x.th).join("\n");
+ try{await navigator.clipboard.writeText(text);announce(t("copied"));return true}catch(e){}
+ try{const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();if(ok){announce(t("copied"));return true}}catch(e){}
+ announce(t("copyFail"));return false;
+}
+
 // ===== routing =====
 let first=true;
 function route(){
@@ -901,11 +1039,12 @@ function route(){
  if(speaking)toggleRead();
  const h=location.hash.slice(1);
  if(h==="setup"||!ready()){setup();$("#fab").innerHTML=""}
+ else if(h==="cards"){cards();fab(null)}
  else{const p=byId(h);if(p){place(p);fab(p)}else{home();fab(null)}}
  window.scrollTo(0,0);
  if(!first){const h1=$("#h1");h1&&h1.focus({preventScroll:true});if(S.autoRead&&ready()&&h!=="setup")setTimeout(()=>{if(!speaking)toggleRead()},250)}first=false;
 }
-function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const p=byId(h);if(p)place(p);else home();window.scrollTo(0,y)}
+function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const p=byId(h);if(h==="cards")cards();else if(p)place(p);else home();window.scrollTo(0,y)}
 
 // ===== settings =====
 const sd=$("#sd");
@@ -1035,7 +1174,12 @@ async function onSubmit(e){
 
 // ===== events =====
 document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-wz],[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-go],[data-pc],[data-mod],[data-close],[data-read],#go,#pchip,#disp-btn,#lang-btn,#show-ph");if(!b)return;
+ const b=e.target.closest("[data-wz],[data-pick],[data-role],[data-report],[data-lb],[data-rp],[data-ob],[data-vote],[data-go],[data-pc],[data-mod],[data-close],[data-read],[data-phr],[data-big],[data-say],[data-copy],#go,#pchip,#disp-btn,#lang-btn,#show-ph,#cards-btn");if(!b)return;
+ if(b.id==="cards-btn"){if(location.hash==="#cards")route();else location.hash="cards";return}
+ if(b.dataset.phr){const x=PHR.find(y=>y.id===b.dataset.phr);if(x)openCard([{th:thx(x.th,x.q),en:x.en}]);return}
+ if(b.dataset.big){openCard(drvLines());return}
+ if(b.dataset.say){sayTh(b.dataset.say==="big"?($("#cd")._lines||[]).map(x=>x.th):drvLines().map(x=>x.th));return}
+ if(b.matches("[data-copy]")){const ok=await copyTh();const o=b.textContent;b.textContent=ok?t("copied"):t("copyFail");setTimeout(()=>{b.textContent=o},2500);return}
  if(b.matches("[data-close]")){b.closest("dialog").close();return}
  if(b.id==="pchip"){W={step:"role",cat:null,opts:null};location.hash="setup";if(location.hash==="#setup")route();return}
  if(b.id==="disp-btn"){drawSettings();sd.showModal();return}
@@ -1058,6 +1202,7 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.step"))S.open[location.hash.slice(1)+d.dataset.st]=d.open},true);
 window.addEventListener("hashchange",route);
+main.addEventListener("change",e=>{const el=e.target;if(el.id==="cplace"){CP=el.value;rerender();$("#cplace")&&$("#cplace").focus()}else if(el.id==="cneed"){CN=el.value;rerender();$("#cneed")&&$("#cneed").focus()}else if(el.name==="pol"){S.pol=el.value;save();rerender();const r=document.querySelector(`input[name=pol][value="${el.value}"]`);r&&r.focus()}});
 rd.addEventListener("close",()=>{if($("#rdone")&&!$("#rdone").hidden)rerender()});
 route();
 

@@ -661,7 +661,7 @@ function applyDisplay(){
  $("#lang-btn").setAttribute("aria-label",S.lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย");
  $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?(S.sub&&S.cat!=="wheel"&&T.en[S.sub]?t(S.sub):tx(prof().s)):t("setup");
  $("#pchip").setAttribute("aria-label",t("sProfile")+(S.profile?": "+tx(prof().n):""));
- {const c=curCity(),hl=$("#home-link");hl.querySelector(".bt").textContent=brandName();hl.setAttribute("href",c?cityHref(c):"#cities");hl.setAttribute("aria-label",brandName()+", "+(c?t("cyHome"):t("cyAll")))}
+ {const c=brandCity(),hl=$("#home-link");hl.querySelector(".bt").textContent=brandName();hl.setAttribute("href",c?cityHref(c):"#cities");hl.setAttribute("aria-label",brandName()+", "+(c?t("cyHome"):t("cyAll")))}
 }
 
 // ===== ratings =====
@@ -1140,7 +1140,10 @@ const CITIES=[
 const cityById=id=>CITIES.find(c=>c.id===id);
 const curCity=()=>cityById(S.city);
 const cityShort=c=>c.sh||c.n.en;
-const brandName=()=>{const c=curCity();return "StepFree"+(c?" "+cityShort(c):"")};
+// The header names a city only inside that city's guide: its home, places and attractions (Cards follow the last city).
+// The city picker, the "What to expect" overview and setup say just "StepFree".
+const brandCity=()=>{const h=location.hash.slice(1);if(h==="setup"||!ready())return null;const r=parseH(h);return r.k==="city"||r.k==="att"||r.k==="place"?r.c:r.k==="cards"?curCity():null};
+const brandName=()=>{const c=brandCity();return "StepFree"+(c?" "+cityShort(c):"")};
 const cityHref=c=>"#city/"+c.id;
 // Topics every city guide covers. For placeholder cities these show only what we'll check, never an answer.
 const OVT=[

@@ -112,6 +112,31 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--mute);margin-top:.9rem}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:1.6rem;height:.7rem;border-radius:3px;display:inline-block}
+/* Regional: city picker, city overview, placeholder cities */
+.crumbs{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:.2rem}
+.phero.solo .wrap{grid-template-columns:minmax(0,1fr)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border:2px solid var(--ink);border-radius:18px;overflow:hidden;text-decoration:none;margin-top:1rem;background:var(--bg);transition:transform .15s,box-shadow .15s}
+.feat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.08)}
+.feat .ph{position:relative;min-height:13rem}.feat .ph .ill{position:absolute;inset:0;border:0;border-radius:0;height:100%}
+.feat .bd{padding:18px 20px;display:flex;flex-direction:column;gap:8px}.feat h3{font-size:1.6rem;font-weight:800}
+.textmode .feat{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{min-height:0;aspect-ratio:16/9}}
+.find{max-width:26rem;margin-top:1rem}
+.cgrp{margin-top:1.4rem}.cgrp h3{font-size:1.15rem;font-weight:800;margin-bottom:.5rem}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:12px}
+.ccard{display:flex;flex-direction:column;gap:4px;border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;background:var(--bg);min-height:44px}
+.ccard:hover,.ccard[aria-current="true"]{border-color:var(--ink);border-style:solid}
+.ccard b{font-size:1.12rem}.ccard .row{gap:6px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px;margin-top:1rem}
+.topic{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.topic h3{font-size:1.12rem;font-weight:800}.topic p{margin:0}
+.topic .you{background:var(--card);border-radius:12px;padding:9px 12px}
+.topic .you b{display:block;font-size:.85rem;color:var(--mute);margin-bottom:2px}
+.topic.ph{border-style:dashed}
+.byneed2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}
+.byneed2 li{display:flex;align-items:center;gap:6px}
+.srcs{margin:.6rem 0 0;padding-left:1.4rem}.srcs li{margin:4px 0}
+
 .soon-tag{position:absolute;left:10px;bottom:10px;background:var(--bg);color:var(--ink);font-weight:800;font-size:.85rem;padding:4px 10px;border-radius:999px;border:2px solid var(--yink)}
 </style>
 <main id="main" tabindex="-1"></main>
@@ -370,7 +395,12 @@ bmeH:"The Be My Eyes community keeps this current",bmeP:"Volunteers check incomi
 promH:"Ratings can't be bought.",prom:["Ratings come from what's on the ground, backed by dated photos. Partnerships and funding never change them.","Venues can add official information and reply to reports, but they can't remove or overrule community evidence.","When a venue's information and recent community photos disagree, we show both side by side with their dates, and flag the conflict.","Sponsorship, if we ever take it, is labelled and never placed inside a rating."],
 foot:"Prototype by an SMU student team for a UN ESCAP project. Ratings and measurements are our estimates from field photos, not a professional access audit. Challenge photos are from our team's visits in December 2026. Place photos are from Wikimedia Commons (credits below); Jodd Fairs still shows an illustration.",
 credH:"Place photo credits",credP:"Freely licensed photos from Wikimedia Commons, resized for this app. Tap a link to see the original and its licence.",credBy:"Photo: {a}",credLine:"{f}, by {a}",credNone:"Jodd Fairs (Rama 9): no freely licensed photo found yet, so we show an illustration.",
-back:"All places",ratedFor:"Rated for {p}",ratedHelp:"Rated for the person you're helping: {p}",withHelp:", travelling with help",
+back:"All places",cyQ:"Where are you going?",cyP:"StepFree is growing across ASEAN. Bangkok is our live guide. The other cities are placeholders that show where the guide could go next: nothing in them has been researched or scouted yet.",cyLiveH:"Live now",cySoonH:"Coming soon",cySoonP:"Placeholder cities and places, to show how StepFree could work across the region. No facts or ratings yet.",cyFind:"Find a city or country",cyNone:"No city matches that yet.",cyLive:"Live guide",cyPh:"Placeholder",cyStat:"{s} places scouted · {o} on the way",cyListed:"{n} places listed, none scouted yet",cyLast:"Last viewed",cyAll:"All cities",cyHome:"city home",cyOpen:"Open the city overview",
+ovH:"What to expect in {c}",ovFor:"Written for {p}",ovForHelp:"Written for the person you're helping: {p}",ovAllNeeds:"How each need fares",ovSrc:"From public sources",ovNote:"Our team's summary of public sources, checked December 2026. Not field-tested by us, and not a rating of any single station or street. Things change, so check before you travel.",ovYou:"For you",ovGo:"Explore StepFree {c}",ovTopics:"The city at a glance",ovSrcH:"Sources",ovSrcN:"Sources: {n}",ovPhNote:"Placeholder: this city guide hasn't been researched yet. It shows the topics the guide will cover. Nothing on this page is a fact or a rating.",ovPhLead:"Coming soon. Once it's researched, this page will be written for your needs.",ovCheck:"We'll check",
+chP:"Placeholder places: none has been scouted yet. They show what a StepFree {c} guide would cover.",chPlacesH:"Places on the list",chListed:"places listed",
+atV:"Placeholder: not scouted yet. When our team or a local partner visits, this page will rate each step of the visit for your needs.",
+cardsNoteTh:"Driver cards are for Bangkok places for now. The Thai phrase cards work anywhere in Thailand.",cardsNoteX:"These cards are in Thai, for Bangkok. Cards for {c} are coming.",
+ratedFor:"Rated for {p}",ratedHelp:"Rated for the person you're helping: {p}",withHelp:", travelling with help",
 read:"Read aloud",stop:"Stop reading",tripH:"Your trip, step by step",tripP:"Open a stage to see what matters for you, with photos of each challenge.",tripPt:"Open a stage to see what matters for you.",
 worksH:"What works for you",watchH:"Watch out for",none:"Nothing noted.",otherNeeds:"Notes for other needs ({n})",
 notChecked:"Nobody has checked this stage yet. If you've been, your report helps everyone.",nothingYou:"Nothing we saw in this stage affects you.",
@@ -438,7 +468,12 @@ bmeH:"ชุมชน Be My Eyes ช่วยให้ข้อมูลเป�
 promH:"การประเมินซื้อไม่ได้",prom:["การประเมินมาจากสภาพจริง มีรูปถ่ายพร้อมวันที่ยืนยัน ความร่วมมือหรือเงินทุนไม่มีผลต่อการประเมิน","สถานที่เพิ่มข้อมูลทางการและตอบรายงานได้ แต่ลบหรือลบล้างหลักฐานจากชุมชนไม่ได้","เมื่อข้อมูลจากสถานที่ขัดกับรูปล่าสุดจากชุมชน เราแสดงทั้งสองอย่างพร้อมวันที่ และแจ้งว่าข้อมูลไม่ตรงกัน","หากมีผู้สนับสนุน จะระบุชัดเจน และไม่ปรากฏในการประเมิน"],
 foot:"ต้นแบบโดยทีมนักศึกษา SMU สำหรับโครงการกับ UN ESCAP การประเมินและขนาดต่าง ๆ เป็นการประมาณจากรูปถ่ายภาคสนาม ไม่ใช่การตรวจประเมินโดยผู้เชี่ยวชาญ รูปถ่ายอุปสรรคมาจากการสำรวจของทีมในเดือนธันวาคม 2569 รูปสถานที่มาจาก Wikimedia Commons (ดูเครดิตด้านล่าง) ส่วนจ๊อดแฟร์ยังเป็นภาพประกอบ",
 credH:"เครดิตรูปสถานที่",credP:"รูปถ่ายที่ใช้สัญญาอนุญาตแบบเสรีจาก Wikimedia Commons ปรับขนาดสำหรับแอปนี้ แตะลิงก์เพื่อดูต้นฉบับและสัญญาอนุญาต",credBy:"ภาพ: {a}",credLine:"{f} โดย {a}",credNone:"จ๊อดแฟร์ (พระราม 9): ยังไม่พบรูปที่ใช้สัญญาอนุญาตแบบเสรี จึงแสดงภาพประกอบแทน",
-back:"สถานที่ทั้งหมด",ratedFor:"ประเมินสำหรับ{p}",ratedHelp:"ประเมินสำหรับผู้ที่คุณช่วยดูแล: {p}",withHelp:" เดินทางพร้อมผู้ช่วย",
+back:"สถานที่ทั้งหมด",cyQ:"คุณจะไปที่ไหน",cyP:"StepFree กำลังขยายไปทั่วอาเซียน ตอนนี้คู่มือกรุงเทพฯ ใช้งานได้จริง ส่วนเมืองอื่นเป็นข้อมูลตัวอย่างที่แสดงว่าคู่มือจะไปที่ไหนต่อ ยังไม่มีข้อมูลใดในเมืองเหล่านั้นที่ผ่านการค้นคว้าหรือสำรวจ",cyLiveH:"ใช้งานได้แล้ว",cySoonH:"เร็วๆ นี้",cySoonP:"เมืองและสถานที่ตัวอย่าง เพื่อแสดงว่า StepFree จะใช้ได้ทั่วภูมิภาคอย่างไร ยังไม่มีข้อเท็จจริงหรือการให้คะแนน",cyFind:"ค้นหาเมืองหรือประเทศ",cyNone:"ยังไม่มีเมืองที่ตรงกับคำค้นนี้",cyLive:"คู่มือใช้งานได้จริง",cyPh:"ข้อมูลตัวอย่าง",cyStat:"สำรวจแล้ว {s} แห่ง · กำลังจะสำรวจ {o} แห่ง",cyListed:"มี {n} สถานที่ในรายการ ยังไม่ได้สำรวจ",cyLast:"ดูล่าสุด",cyAll:"ทุกเมือง",cyHome:"หน้าหลักของเมือง",cyOpen:"เปิดดูภาพรวมของเมือง",
+ovH:"สิ่งที่ควรรู้ก่อนไป{c}",ovFor:"เขียนสำหรับ{p}",ovForHelp:"เขียนสำหรับผู้ที่คุณช่วยดูแล: {p}",ovAllNeeds:"แต่ละความต้องการเป็นอย่างไร",ovSrc:"จากแหล่งข้อมูลสาธารณะ",ovNote:"ทีมของเราสรุปจากแหล่งข้อมูลสาธารณะ ตรวจสอบเมื่อธันวาคม 2569 เรายังไม่ได้ทดสอบในพื้นที่จริง และไม่ใช่การให้คะแนนสถานีหรือถนนใดถนนหนึ่ง ข้อมูลอาจเปลี่ยนแปลง โปรดตรวจสอบก่อนเดินทาง",ovYou:"สำหรับคุณ",ovGo:"ดู StepFree {c}",ovTopics:"ภาพรวมของเมือง",ovSrcH:"แหล่งข้อมูล",ovSrcN:"แหล่งข้อมูล: {n}",ovPhNote:"ข้อมูลตัวอย่าง: ยังไม่ได้ค้นคว้าคู่มือเมืองนี้ หน้านี้แสดงหัวข้อที่คู่มือจะครอบคลุม ยังไม่มีข้อเท็จจริงหรือการให้คะแนนใดในหน้านี้",ovPhLead:"เร็วๆ นี้ เมื่อค้นคว้าแล้ว หน้านี้จะเขียนให้ตรงกับความต้องการของคุณ",ovCheck:"สิ่งที่เราจะตรวจสอบ",
+chP:"สถานที่ตัวอย่าง ยังไม่มีแห่งใดได้รับการสำรวจ ใช้แสดงว่าคู่มือ StepFree {c} จะครอบคลุมอะไรบ้าง",chPlacesH:"สถานที่ในรายการ",chListed:"สถานที่ในรายการ",
+atV:"ข้อมูลตัวอย่าง: ยังไม่ได้สำรวจ เมื่อทีมของเราหรือพาร์ทเนอร์ในพื้นที่ไปสำรวจ หน้านี้จะประเมินแต่ละขั้นของการเยี่ยมชมตามความต้องการของคุณ",
+cardsNoteTh:"ตอนนี้การ์ดสำหรับคนขับมีเฉพาะสถานที่ในกรุงเทพฯ ส่วนการ์ดวลีภาษาไทยใช้ได้ทุกที่ในประเทศไทย",cardsNoteX:"การ์ดเหล่านี้เป็นภาษาไทยสำหรับกรุงเทพฯ การ์ดสำหรับ{c}กำลังจะมา",
+ratedFor:"ประเมินสำหรับ{p}",ratedHelp:"ประเมินสำหรับผู้ที่คุณช่วยดูแล: {p}",withHelp:" เดินทางพร้อมผู้ช่วย",
 read:"อ่านออกเสียง",stop:"หยุดอ่าน",tripH:"การเดินทางของคุณ ทีละขั้น",tripP:"เปิดแต่ละช่วงเพื่อดูสิ่งที่สำคัญสำหรับคุณ พร้อมรูปของแต่ละอุปสรรค",tripPt:"เปิดแต่ละช่วงเพื่อดูสิ่งที่สำคัญสำหรับคุณ",
 worksH:"สิ่งที่ใช้ได้สำหรับคุณ",watchH:"สิ่งที่ต้องระวัง",none:"ไม่มีบันทึก",otherNeeds:"ข้อมูลสำหรับความต้องการอื่น ({n})",
 notChecked:"ยังไม่มีใครตรวจช่วงนี้ หากคุณเคยไป รายงานของคุณจะช่วยทุกคน",nothingYou:"จากที่เราสำรวจ ไม่มีสิ่งใดในช่วงนี้ที่ส่งผลต่อคุณ",
@@ -599,7 +634,7 @@ function creditsHTML(){return `<details class="credits"><summary>${esc(t("credH"
 const $=s=>document.querySelector(s);
 const main=$("#main"),root=document.documentElement;
 const SIZES=[.9,1,1.15,1.3,1.5,1.75];
-const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,cb:false,cat:null,sub:null,autoRead:false,open:{}};
+const S={profile:null,role:"self",comp:false,lang:"en",size:1,mode:"auto",bg:"white",inv:false,photos:null,rate:1,cb:false,cat:null,sub:null,autoRead:false,open:{},city:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem("sfb2")||"{}"));const o=JSON.parse(localStorage.getItem("sfb")||"null");if(o&&!S.profile&&PI[o.profile]!=null){S.profile=o.profile;S.comp=!!o.comp}}catch(e){}
 if(PI[S.profile]==null)S.profile=null;S.open={};
 const save=()=>{try{const {open,...rest}=S;localStorage.setItem("sfb2",JSON.stringify(rest))}catch(e){}};
@@ -626,7 +661,7 @@ function applyDisplay(){
  $("#lang-btn").setAttribute("aria-label",S.lang==="th"?"Switch to English":"เปลี่ยนเป็นภาษาไทย");
  $("#pfor").textContent=t("for");$("#pname").textContent=isC()?t("contrib"):S.profile?(S.sub&&S.cat!=="wheel"&&T.en[S.sub]?t(S.sub):tx(prof().s)):t("setup");
  $("#pchip").setAttribute("aria-label",t("sProfile")+(S.profile?": "+tx(prof().n):""));
- $("#home-link").setAttribute("aria-label","StepFree Bangkok, "+t("back"));
+ {const c=curCity(),hl=$("#home-link");hl.querySelector(".bt").textContent=brandName();hl.setAttribute("href",c?cityHref(c):"#cities");hl.setAttribute("aria-label",brandName()+", "+(c?t("cyHome"):t("cyAll")))}
 }
 
 // ===== ratings =====
@@ -723,7 +758,7 @@ function setup(){
 function wizLines(){const st=wizStep();return [st.q,...(st.hint?[st.hint]:[]),...st.opts.map((x,j)=>t("optionN",{i:j+1,t:x.title+(x.desc?". "+x.desc:"")}))]}
 function wizGo(step){W.step=step;setup();const h1=$("#h1");h1&&h1.focus({preventScroll:true});window.scrollTo(0,0);if(W.cat==="vision"||S.autoRead){if(speaking)toggleRead();setTimeout(()=>{if(!speaking)toggleRead()},150)}}
 function wizDone(){if(W.opts){S.autoRead=!!W.opts.auto;if(W.opts.big)S.size=Math.max(S.size,4);S.photos=W.opts.noph?false:true}else S.photos=null;
- W={step:"role",cat:null,opts:null};save();location.hash="";route()}
+ W={step:"role",cat:null,opts:null};save();if(location.hash==="#cities")route();else location.hash="cities"}
 function wizClick(b){const [k,v]=b.dataset.wz.split(":"),P=wizPath(),next=()=>P[P.indexOf(W.step)+1];
  if(k==="back"){const prev=P[P.indexOf(W.step)-1];if(prev)wizGo(prev);return}
  if(k==="role"){S.role=v;save();if(v==="contrib"){wizDone();return}W.cat=S.cat||catOf(S.profile);wizGo("cat");return}
@@ -739,7 +774,7 @@ function home(){
  document.title="StepFree Bangkok";
  const nRep=REPORTS.filter(r=>(VER[r.id]||{}).status!=="hidden").length,ph=showPhotos();
  main.innerHTML=`<section class="hero"><div class="wrap">
-  <div><h1 tabindex="-1" id="h1">${esc(isC()?t("heroC"):t("heroH"))}</h1>
+  <div><div class="crumbs"><a class="back" href="#cities">← ${esc(t("cyAll"))}</a><a class="back" href="#about/bangkok">${esc(t("ovH",{c:tx(cityById("bangkok").n)}))} →</a></div><h1 tabindex="-1" id="h1">${esc(isC()?t("heroC"):t("heroH"))}</h1>
   <p>${esc(isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}))}</p>
   <div class="stats"><div><b>${PLACES.length}</b>${esc(t("stScouted"))}</div><div><b>${SOON.length}</b>${esc(t("stSoon"))}</div><div><b>${netState==="ok"?nRep:"–"}</b>${esc(t("stReps"))}</div></div>
   <div class="row" style="margin-top:1.2rem">${readBtn()}</div></div>
@@ -829,7 +864,7 @@ function place(p){
  const live=`<div class="live"><div><h3>${esc(vis?t("liveHv"):t("liveH"))}</h3><p>${esc(t("liveP"))}</p></div><a class="btn y" href="https://www.bemyeyes.com/" target="_blank" rel="noopener">${esc(t("liveBtn"))}<span class="sr"> (${esc(t("pathOpen"))})</span></a></div>`;
  const forLine=(S.role==="helper"?t("ratedHelp",{p:tx(prof().n).toLowerCase()}):t("ratedFor",{p:tx(prof().n).toLowerCase()}))+(S.comp?t("withHelp"):"");
  const head=(extra)=>`<section class="phero"><div class="wrap">${ph?art(p.id,true):""}<div>
-  <a class="back" href="#">← ${esc(t("back"))}</a>
+  <a class="back" href="#city/bangkok">← ${esc(t("back"))}</a>
   <h1 tabindex="-1" id="h1">${esc(tx(p.n))}</h1>${S.lang==="en"?`<div class="thn" lang="th">${esc(p.n.th)}</div>`:""}
   <div class="when"><span>${esc(tx(p.k))} · ${esc(tx(p.a))}</span>${p.date?`<span>${esc(t("scoutedOn"))} ${esc(fmtDate(p.date))} · ${esc(tx(p.c))}</span>`:`<span>${esc(t("planned"))}</span>`}</div>${extra}</div></div></section>`;
  if(!p.it){
@@ -916,8 +951,13 @@ let TTS=null,speaking=false;
 function readBtn(){return `<button class="btn ghost sm" type="button" data-read aria-pressed="${speaking}">${speaking?"■ "+esc(t("stop")):"▶ "+esc(t("read"))}</button>`}
 function syncRead(){document.querySelectorAll("[data-read]").forEach(b=>{b.setAttribute("aria-pressed",speaking);b.textContent=speaking?"■ "+t("stop"):"▶ "+t("read")})}
 function speechLines(){
- const h=location.hash.slice(1),p=byId(h),L=[];
+ const h=location.hash.slice(1),L=[];
  if(h==="setup"||!ready())return wizLines();
+ const r=parseH(h),p=r.k==="place"?r.p:null;
+ if(r.k==="cities")return [t("cyQ"),t("cyP"),t("cyLiveH")+": "+tx(cityById("bangkok").n)+". "+t("cyStat",{s:PLACES.length,o:SOON.length})+".",t("cySoonH")+". "+t("cySoonP"),...cityLinesShort()];
+ if(r.k==="about")return ovLines(r.c);
+ if(r.k==="city"&&!r.c.live)return cityLines(r.c);
+ if(r.k==="att")return attLines(r.c,r.a);
  if(h==="cards"){L.push(t("cardsH"),t("cardsP"),t("drvH")+":");drvLines().forEach(x=>L.push(S.lang==="th"?x.th:x.en));L.push(t("onH")+":");PHR.filter(x=>forMe(x.f,myNeed())).forEach(x=>L.push(S.lang==="th"?thx(x.th,x.q):x.en));return L}
  if(!p){L.push(isC()?t("heroC"):t("heroH"),isC()?t("heroCP"):t("heroP",{p:tx(prof().n).toLowerCase()}));PLACES.forEach(x=>{L.push(tx(x.n)+". "+verdict(x)[1]+".")});L.push(t("soonH")+": "+SOON.map(x=>tx(x.n)).join(", ")+".",t("disc"));return L}
  L.push(tx(p.n)+". "+(p.it?verdict(p)[1]:t("noRating"))+".");
@@ -1010,8 +1050,8 @@ function cards(){
  const mine=PHR.filter(x=>forMe(x.f,need)),rest=PHR.filter(x=>!forMe(x.f,need));
  const groups=list=>["gIn","gWc","gHelp","gSos"].map(g=>{const xs=list.filter(x=>x.g===g);return xs.length?`<h3 class="grp">${esc(t(g))}</h3><div class="pgrid">${xs.map(phrBtn).join("")}</div>${g==="gSos"?`<p class="hint" style="margin-top:.6rem">${esc(t("sosNote"))}</p>`:""}`:""}).join("");
  main.innerHTML=`<section class="sec" style="padding-bottom:.6rem"><div class="wrap">
-  <a class="back" href="#">← ${esc(t("back"))}</a>
-  <h1 tabindex="-1" id="h1" style="font-size:clamp(2.1rem,5.4vw,3.2rem);font-weight:800">${esc(t("cardsH"))}</h1>
+  <a class="back" href="${curCity()?cityHref(curCity()):"#city/bangkok"}">← ${esc(curCity()&&!curCity().live?tx(curCity().n):t("back"))}</a>
+  <h1 tabindex="-1" id="h1" style="font-size:clamp(2.1rem,5.4vw,3.2rem);font-weight:800">${esc(t("cardsH"))}</h1>${curCity()&&!curCity().live?`<p class="rec" style="margin-top:.6rem">${esc(curCity().c==="th"?t("cardsNoteTh"):t("cardsNoteX",{c:tx(curCity().n)}))}</p>`:""}
   <p class="lede">${esc(t("cardsP"))}</p><p class="hint" style="margin-top:.4rem">${esc(t("cardsDraft"))}</p>
   <p class="hint" style="margin-top:.4rem">${esc(t("polCards"))} <button type="button" class="lnk" id="pol-open">${esc(t("display"))}</button></p>
   <div class="row" style="margin-top:1rem">${readBtn()}</div>
@@ -1061,12 +1101,250 @@ function route(){
  if(speaking)toggleRead();
  const h=location.hash.slice(1);
  if(h==="setup"||!ready()){setup();$("#fab").innerHTML=""}
- else if(h==="cards"){cards();fab(null)}
- else{const p=byId(h);if(p){place(p);fab(p)}else{home();fab(null)}}
+ else view(h);
  window.scrollTo(0,0);
  if(!first){const h1=$("#h1");h1&&h1.focus({preventScroll:true});if(S.autoRead&&ready()&&h!=="setup")setTimeout(()=>{if(!speaking)toggleRead()},250)}first=false;
 }
-function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const p=byId(h);if(h==="cards")cards();else if(p)place(p);else home();window.scrollTo(0,y)}
+function rerender(){const y=window.scrollY,h=location.hash.slice(1);if(!ready()||h==="setup")return;const f=$("#cfind"),q=f&&f.value;view(h);if(q){const g=$("#cfind");g.value=q;g.dispatchEvent(new Event("input"))}window.scrollTo(0,y)}
+
+
+// ===== cities (regional) =====
+// Bangkok is the only live guide. Every other city and place in CITIES is a placeholder that shows where StepFree could go next:
+// real place names, but no researched facts and no ratings. Thai names are a team draft.
+const COUNTRY={th:L("Thailand","ไทย"),sg:L("Singapore","สิงคโปร์"),my:L("Malaysia","มาเลเซีย"),id:L("Indonesia","อินโดนีเซีย"),ph:L("Philippines","ฟิลิปปินส์"),vn:L("Vietnam","เวียดนาม"),kh:L("Cambodia","กัมพูชา"),la:L("Laos","ลาว"),mm:L("Myanmar","เมียนมา"),bn:L("Brunei","บรูไน"),tl:L("Timor-Leste","ติมอร์-เลสเต")};
+const KIND={temple:L("Temple","วัดและโบราณสถาน"),market:L("Market","ตลาด"),museum:L("Museum","พิพิธภัณฑ์"),park:L("Park and garden","สวนสาธารณะ"),landmark:L("Landmark","สถานที่สำคัญ"),beach:L("Beach","ชายหาด"),street:L("Street and old town","ถนนและย่านเก่า"),view:L("Viewpoint","จุดชมวิว"),island:L("Island","เกาะ"),nature:L("Nature","ธรรมชาติ"),worship:L("Place of worship","ศาสนสถาน")};
+const AT=(id,en,th,k)=>({id,n:L(en,th),k});
+const CITIES=[
+ {id:"bangkok",c:"th",n:L("Bangkok","กรุงเทพฯ"),live:1},
+ {id:"chiangmai",c:"th",n:L("Chiang Mai","เชียงใหม่"),at:[AT("doisuthep","Wat Phra That Doi Suthep","วัดพระธาตุดอยสุเทพ","temple"),AT("oldcity","Old City and Tha Phae Gate","เมืองเก่าและประตูท่าแพ","street"),AT("sundaywalk","Sunday Walking Street","ถนนคนเดินวันอาทิตย์","market"),AT("nimman","Nimmanhaemin Road","ถนนนิมมานเหมินท์","street")]},
+ {id:"phuket",c:"th",n:L("Phuket","ภูเก็ต"),at:[AT("oldtown","Phuket Old Town","ย่านเมืองเก่าภูเก็ต","street"),AT("patong","Patong Beach","หาดป่าตอง","beach"),AT("bigbuddha","Big Buddha","พระใหญ่ภูเก็ต","temple"),AT("promthep","Promthep Cape","แหลมพรหมเทพ","view")]},
+ {id:"singapore",c:"sg",n:L("Singapore","สิงคโปร์"),at:[AT("gardens","Gardens by the Bay","การ์เดนส์บายเดอะเบย์","park"),AT("marinabay","Marina Bay waterfront","ริมอ่าวมารีนา","landmark"),AT("chinatown","Chinatown","ไชนาทาวน์","street"),AT("sentosa","Sentosa","เกาะเซ็นโตซ่า","island")]},
+ {id:"kualalumpur",c:"my",n:L("Kuala Lumpur","กัวลาลัมเปอร์"),at:[AT("petronas","Petronas Twin Towers","ตึกแฝดปิโตรนาส","landmark"),AT("batu","Batu Caves","ถ้ำบาตู","temple"),AT("central","Central Market","เซ็นทรัลมาร์เก็ต","market"),AT("merdeka","Merdeka Square","จัตุรัสเมอร์เดกา","landmark")]},
+ {id:"penang",c:"my",n:L("George Town, Penang","จอร์จทาวน์ ปีนัง"),sh:"Penang",at:[AT("streetart","Street art lanes","ตรอกสตรีทอาร์ต","street"),AT("penanghill","Penang Hill","ปีนังฮิลล์","view"),AT("keklok","Kek Lok Si Temple","วัดเก็กลกซี","temple"),AT("jetties","Clan Jetties","หมู่บ้านริมน้ำแคลนเจ็ตตี้","street")]},
+ {id:"jakarta",c:"id",n:L("Jakarta","จาการ์ตา"),at:[AT("kotatua","Kota Tua (Old Town)","โกตาตัว (เมืองเก่า)","street"),AT("monas","National Monument (Monas)","อนุสาวรีย์แห่งชาติ (โมนัส)","landmark"),AT("istiqlal","Istiqlal Mosque","มัสยิดอิสติกลาล","worship"),AT("tmii","Taman Mini Indonesia Indah","สวนตามันมินีอินโดนีเซียอินดะห์","park")]},
+ {id:"bali",c:"id",n:L("Bali","บาหลี"),at:[AT("monkeyforest","Ubud Monkey Forest","ป่าลิงอูบุด","nature"),AT("tanahlot","Tanah Lot","วัดทานาห์ล็อต","temple"),AT("tegallalang","Tegallalang Rice Terraces","นาขั้นบันไดเตกัลลาลัง","nature"),AT("uluwatu","Uluwatu Temple","วัดอูลูวาตู","temple")]},
+ {id:"yogyakarta",c:"id",n:L("Yogyakarta","ยอกยาการ์ตา"),at:[AT("borobudur","Borobudur","บุโรพุทโธ","temple"),AT("prambanan","Prambanan","ปรัมบานัน","temple"),AT("kraton","Kraton (Sultan's Palace)","พระราชวังสุลต่าน (กราตน)","landmark"),AT("malioboro","Malioboro Street","ถนนมาลีโอโบโร","street")]},
+ {id:"manila",c:"ph",n:L("Manila","มะนิลา"),at:[AT("intramuros","Intramuros","อินทรามูรอส","street"),AT("rizal","Rizal Park","สวนรีซัล","park"),AT("finearts","National Museum of Fine Arts","พิพิธภัณฑ์ศิลปะแห่งชาติ","museum"),AT("binondo","Binondo","บินอนโด","street")]},
+ {id:"cebu",c:"ph",n:L("Cebu City","เมืองเซบู"),sh:"Cebu",at:[AT("magellan","Magellan's Cross","ไม้กางเขนมาเจลลัน","landmark"),AT("santonino","Basilica del Santo Niño","มหาวิหารซานโตนิโญ","worship"),AT("sanpedro","Fort San Pedro","ป้อมซานเปโดร","landmark"),AT("leah","Temple of Leah","วิหารลีอาห์","landmark")]},
+ {id:"hanoi",c:"vn",n:L("Hanoi","ฮานอย"),at:[AT("hoankiem","Hoan Kiem Lake","ทะเลสาบคืนดาบ","park"),AT("oldquarter","Old Quarter","ย่านเมืองเก่า 36 ถนน","street"),AT("literature","Temple of Literature","วิหารวรรณกรรม","landmark"),AT("mausoleum","Ho Chi Minh Mausoleum","สุสานโฮจิมินห์","landmark")]},
+ {id:"hcmc",c:"vn",n:L("Ho Chi Minh City","นครโฮจิมินห์"),sh:"Ho Chi Minh City",at:[AT("benthanh","Ben Thanh Market","ตลาดเบนถัน","market"),AT("warremnants","War Remnants Museum","พิพิธภัณฑ์สงคราม","museum"),AT("postoffice","Saigon Central Post Office","ที่ทำการไปรษณีย์กลางไซ่ง่อน","landmark"),AT("nguyenhue","Nguyen Hue Walking Street","ถนนคนเดินเหงียนเว้","street")]},
+ {id:"danang",c:"vn",n:L("Da Nang and Hoi An","ดานังและฮอยอัน"),sh:"Da Nang",at:[AT("dragon","Dragon Bridge","สะพานมังกร","landmark"),AT("marble","Marble Mountains","ภูเขาหินอ่อน","nature"),AT("mykhe","My Khe Beach","หาดหมีเค","beach"),AT("hoian","Hoi An Ancient Town","เมืองโบราณฮอยอัน","street")]},
+ {id:"phnompenh",c:"kh",n:L("Phnom Penh","พนมเปญ"),at:[AT("royalpalace","Royal Palace","พระราชวังหลวงพนมเปญ","landmark"),AT("natmuseum","National Museum of Cambodia","พิพิธภัณฑ์แห่งชาติกัมพูชา","museum"),AT("phsarthmei","Central Market (Phsar Thmei)","ตลาดกลาง (ผซาร์ทไม)","market"),AT("riverside","Sisowath Quay riverside","ริมน้ำศรีสวัสดิ์","street")]},
+ {id:"siemreap",c:"kh",n:L("Siem Reap","เสียมราฐ"),at:[AT("angkorwat","Angkor Wat","นครวัด","temple"),AT("bayon","Angkor Thom and Bayon","นครธมและปราสาทบายน","temple"),AT("taprohm","Ta Prohm","ปราสาทตาพรหม","temple"),AT("pubstreet","Pub Street and Old Market","ผับสตรีทและตลาดเก่า","market")]},
+ {id:"vientiane",c:"la",n:L("Vientiane","เวียงจันทน์"),at:[AT("thatluang","Pha That Luang","พระธาตุหลวง","temple"),AT("patuxai","Patuxai","ประตูชัย","landmark"),AT("cope","COPE Visitor Centre","ศูนย์ผู้เยี่ยมชม COPE","museum"),AT("mekong","Mekong riverside","ริมแม่น้ำโขง","street")]},
+ {id:"luangprabang",c:"la",n:L("Luang Prabang","หลวงพระบาง"),at:[AT("xiengthong","Wat Xieng Thong","วัดเชียงทอง","temple"),AT("kuangsi","Kuang Si Falls","น้ำตกตาดกวางสี","nature"),AT("phousi","Mount Phousi","พูสี","view"),AT("nightmarket","Night Market","ตลาดกลางคืนหลวงพระบาง","market")]},
+ {id:"yangon",c:"mm",n:L("Yangon","ย่างกุ้ง"),at:[AT("shwedagon","Shwedagon Pagoda","พระมหาเจดีย์ชเวดากอง","temple"),AT("sule","Sule Pagoda","เจดีย์สุเล","temple"),AT("bogyoke","Bogyoke Aung San Market","ตลาดโบโจ๊กอองซาน","market"),AT("kandawgyi","Kandawgyi Lake","ทะเลสาบกันดอว์จี","park")]},
+ {id:"bsb",c:"bn",n:L("Bandar Seri Begawan","บันดาร์เสรีเบกาวัน"),at:[AT("omarali","Sultan Omar Ali Saifuddien Mosque","มัสยิดสุลต่านโอมาร์อาลีไซฟุดดีน","worship"),AT("kampongayer","Kampong Ayer water village","หมู่บ้านกลางน้ำกัมปงไอเยอร์","street"),AT("regalia","Royal Regalia Museum","พิพิธภัณฑ์เครื่องราชกกุธภัณฑ์","museum"),AT("gadong","Gadong Night Market","ตลาดกลางคืนกาดง","market")]},
+ {id:"dili",c:"tl",n:L("Dili","ดิลี"),at:[AT("cristorei","Cristo Rei of Dili","รูปปั้นพระคริสต์กริสตูเรย์","landmark"),AT("resistance","Timorese Resistance Archive and Museum","พิพิธภัณฑ์และหอจดหมายเหตุการต่อสู้ของติมอร์","museum"),AT("waterfront","Dili waterfront","ริมทะเลดิลี","street"),AT("cathedral","Immaculate Conception Cathedral","อาสนวิหารอิมมาคูเลตคอนเซปชัน","worship")]}
+];
+const cityById=id=>CITIES.find(c=>c.id===id);
+const curCity=()=>cityById(S.city);
+const cityShort=c=>c.sh||c.n.en;
+const brandName=()=>{const c=curCity();return "StepFree"+(c?" "+cityShort(c):"")};
+const cityHref=c=>"#city/"+c.id;
+// Topics every city guide covers. For placeholder cities these show only what we'll check, never an answer.
+const OVT=[
+ {h:L("Trains and buses","รถไฟฟ้าและรถเมล์"),ck:L("Lifts at stations, step-free boarding, staff help, low-floor buses","ลิฟต์ที่สถานี การขึ้นรถแบบไม่มีขั้น ความช่วยเหลือจากเจ้าหน้าที่ รถเมล์ชานต่ำ")},
+ {h:L("Taxis and ride-hailing","แท็กซี่และแอปเรียกรถ"),ck:L("Cars that take a folding or power wheelchair, assisted rides, booking ahead","รถที่รับวีลแชร์แบบพับได้หรือวีลแชร์ไฟฟ้า บริการรับส่งแบบมีผู้ช่วย การจองล่วงหน้า")},
+ {h:L("Pavements and crossings","ทางเท้าและการข้ามถนน"),ck:L("Kerb ramps, surfaces, tactile paving, crossings with sound signals","ทางลาดขอบทาง พื้นผิว เบรลล์บล็อก ทางข้ามที่มีสัญญาณเสียง")},
+ {h:L("Heat and rain","อากาศร้อนและฝน"),ck:L("Seasons, flooding, shade","ฤดูกาล น้ำท่วม ร่มเงา")},
+ {h:L("Toilets","ห้องน้ำ"),ck:L("Where to find accessible toilets","จุดที่มีห้องน้ำสำหรับผู้พิการ")},
+ {h:L("Getting help","การขอความช่วยเหลือ"),ck:L("Emergency numbers, tourist police, local disability groups","เบอร์ฉุกเฉิน ตำรวจท่องเที่ยว กลุ่มคนพิการในพื้นที่")}
+];
+// What we'll check at a placeholder place: the same journey stages the scouted Bangkok places use.
+const ATCK=[L("Arrival and drop-off point","จุดมาถึงและจุดส่งผู้โดยสาร"),L("Entrance and tickets","ทางเข้าและจุดขายตั๋ว"),L("Paths, slopes and steps","ทางเดิน ทางลาด และขั้นบันได"),L("Toilets","ห้องน้ำ"),L("Shade, seating and rest","ร่มเงา ที่นั่ง และจุดพัก"),L("Getting help on site","การขอความช่วยเหลือในพื้นที่")];
+
+// Bangkok overview: our team's summary of public sources (checked Dec 2026), not field-tested. Ratings use the same four words as places.
+// sev: per need, or null where a rating would not mean much (weather, help). src: numbers into BKK_SRC.
+const BKK_SRC=[
+ ["Tourism Authority of Thailand: Facilities for disabled travellers","https://tourismthailand.org/Accessibility/Articles/plan-your-trip-facilities-for-disabled-travellers"],
+ ["WheelchairTravel.org: Wheelchair accessible public transportation in Bangkok","https://wheelchairtravel.org/bangkok-public-transportation/"],
+ ["Bangkok Post (2018): Ministry to address access for disabled","https://www.bangkokpost.com/news/general/1432054/ministry-to-address-access-for-disabled"],
+ ["Grab Thailand (2018): Grab launches GrabAssist in Thailand","https://www.grab.com/th/en/press/consumers-drivers/grab-launches-grabassist-in-thailand/"],
+ ["WheelchairTravel.org: Bangkok travel guide (wheelchair taxis)","https://wheelchairtravel.org/bangkok/"],
+ ["Bangkok Post: Tha Tien pier to reopen","https://www.bangkokpost.com/thailand/general/2751274/tha-tien-pier-to-reopen-this-month"],
+ ["WheelchairTravel.org: Roll-ability of Bangkok sidewalks","https://wheelchairtravel.org/bangkok/sidewalks"],
+ ["Nation Thailand (Aug 2025): BMA improves over 1,100 km of sidewalks","https://www.nationthailand.com/news/general/40054635"],
+ ["Pattaya Mail (Feb 2025): New bus shelters blocking tactile paving adjusted","https://pattayamail.com/?p=490713"],
+ ["Bangkok Post (opinion): Will city's pavement madness ever end?","https://www.bangkokpost.com/opinion/opinion/2086683/will-citys-pavement-madness-ever-end-"]
+];
+const BKK_OV={
+ lead:{
+  manual:L("Bangkok works in a manual wheelchair if you mix the MRT with door-to-door rides. The streets in between are the hard part.","กรุงเทพฯ เที่ยวด้วยวีลแชร์แบบเข็นเองได้ ถ้าใช้รถไฟฟ้า MRT ร่วมกับรถรับส่งถึงหน้าประตู ส่วนที่ยากคือทางเท้าระหว่างจุดต่างๆ"),
+  power:L("Doable with planning. The MRT is your best option, and most cars can't take a power chair, so book an accessible van ahead.","เที่ยวได้ถ้าวางแผนก่อน รถไฟฟ้า MRT เป็นตัวเลือกที่ดีที่สุด และรถยนต์ส่วนใหญ่ใส่วีลแชร์ไฟฟ้าไม่ได้ จึงควรจองรถตู้สำหรับวีลแชร์ล่วงหน้า"),
+  aid:L("Very doable, but tiring. Expect uneven pavements, high kerbs, steps and heat. Plan short walks with rest stops.","เที่ยวได้ดี แต่จะเหนื่อย ทางเท้าไม่เรียบ ขอบทางสูง มีขั้นบันได และอากาศร้อน ควรแบ่งการเดินเป็นช่วงสั้นๆ และวางจุดพักไว้"),
+  vision:L("Doable with a guide or good preparation. Trains are the easiest part; busy, cluttered pavements and traffic are the hardest.","เที่ยวได้ถ้ามีผู้นำทางหรือเตรียมตัวดี รถไฟฟ้าเป็นส่วนที่ง่ายที่สุด ส่วนทางเท้าที่แออัด มีสิ่งกีดขวาง และการจราจรเป็นส่วนที่ยากที่สุด"),
+  all:L("Bangkok's trains have improved a lot; its streets less so. Here's what each traveller should expect.","รถไฟฟ้าในกรุงเทพฯ พัฒนาขึ้นมาก แต่ทางเท้ายังตามไม่ทัน นี่คือสิ่งที่ผู้เดินทางแต่ละกลุ่มควรรู้")
+ },
+ topics:[
+  {h:L("Trains: MRT, BTS and Airport Rail Link","รถไฟฟ้า: MRT, BTS และแอร์พอร์ต เรล ลิงก์"),sev:{manual:"H",power:"H",aid:"G",vision:"H"},src:[1,2,3],
+   g:L("Every MRT station has lifts, staff will help if you ask, and trains have wheelchair spaces. BTS Skytrain lifts vary by station and exit: some only reach the platform from one side of the road, and Saphan Taksin and Sala Daeng were reported without street-level lifts. Airport Rail Link stations are accessible, but how easy varies by station.","สถานี MRT ทุกแห่งมีลิฟต์ ขอความช่วยเหลือจากเจ้าหน้าที่ได้ และบนรถมีที่สำหรับวีลแชร์ ส่วนลิฟต์ของ BTS ต่างกันไปตามสถานีและทางออก บางสถานีมีลิฟต์ขึ้นชานชาลาแค่ฝั่งเดียวของถนน และมีรายงานว่าสถานีสะพานตากสินและศาลาแดงไม่มีลิฟต์จากระดับถนน สถานีแอร์พอร์ต เรล ลิงก์ ใช้ได้ แต่ความสะดวกต่างกันในแต่ละสถานี"),
+   p:{manual:L("Use the MRT where you can. For the BTS, check your exact station and exit before you go, and ask staff to help you over the gap when boarding.","ใช้ MRT เมื่อทำได้ ถ้าใช้ BTS ให้ตรวจสอบสถานีและทางออกก่อนเดินทาง และขอให้เจ้าหน้าที่ช่วยข้ามช่องว่างตอนขึ้นรถ"),
+      power:L("The MRT is the safest choice. WheelchairTravel.org advises power chair users not to use the Airport Rail Link to or from Phaya Thai. Check BTS lifts station by station.","MRT เป็นตัวเลือกที่ปลอดภัยที่สุด WheelchairTravel.org แนะนำว่าผู้ใช้วีลแชร์ไฟฟ้าไม่ควรใช้แอร์พอร์ต เรล ลิงก์ ไปหรือกลับจากสถานีพญาไท และควรตรวจสอบลิฟต์ BTS ทีละสถานี"),
+      aid:L("Lifts and escalators are common. Rush hours are very crowded, so travel outside them if you can, and ask for a priority seat.","ส่วนใหญ่มีลิฟต์และบันไดเลื่อน ชั่วโมงเร่งด่วนคนแน่นมาก ถ้าเป็นไปได้ให้เดินทางนอกช่วงนั้น และขอที่นั่งสำรอง"),
+      vision:L("Stations are the most predictable part of a trip. Ask staff at the gates to walk you to the platform and onto the train; not every platform has screen doors.","สถานีเป็นส่วนที่คาดเดาได้มากที่สุดของการเดินทาง ขอให้เจ้าหน้าที่ที่ประตูกั้นพาไปที่ชานชาลาและขึ้นรถ เพราะไม่ใช่ทุกชานชาลาที่มีประตูกั้นชานชาลา")}},
+  {h:L("City buses","รถเมล์"),sev:{manual:"B",power:"B",aid:"H",vision:"H"},src:[1,2],
+   g:L("Sources agree that city buses are not accessible to wheelchair users. Ride-hailing is usually the easier choice.","แหล่งข้อมูลระบุตรงกันว่ารถเมล์ในเมืองยังไม่รองรับผู้ใช้วีลแชร์ การเรียกรถผ่านแอปมักง่ายกว่า"),
+   p:{manual:L("Plan around trains and cars instead.","วางแผนเดินทางด้วยรถไฟฟ้าและรถยนต์แทน"),power:L("Plan around trains and cars instead.","วางแผนเดินทางด้วยรถไฟฟ้าและรถยนต์แทน"),
+      aid:L("Expect steps at the door and crowding. Hold on before the bus moves off.","ประตูรถมีขั้นและคนแน่น จับราวให้มั่นก่อนรถออก"),
+      vision:L("Stops and route numbers are hard to identify without help. Ask someone at the stop, or use ride-hailing.","ป้ายรถเมล์และเลขสายดูยากถ้าไม่มีคนช่วย ถามคนที่ป้าย หรือใช้แอปเรียกรถ")}},
+  {h:L("Taxis and ride-hailing (Grab, Bolt)","แท็กซี่และแอปเรียกรถ (Grab, Bolt)"),sev:{manual:"G",power:"B",aid:"G",vision:"G"},src:[4,5],
+   g:L("Door-to-door rides avoid most street barriers. Grab launched GrabAssist in Bangkok in 2018, with trained drivers and room for foldable wheelchairs, walkers and collapsible scooters; check the app to see if it's offered when you travel. Show your driver a card from the Cards tab.","รถรับส่งถึงหน้าประตูช่วยเลี่ยงอุปสรรคบนถนนได้เกือบทั้งหมด Grab เปิดบริการ GrabAssist ในกรุงเทพฯ เมื่อปี 2561 คนขับผ่านการอบรม และรับวีลแชร์แบบพับได้ วอล์กเกอร์ และสกู๊ตเตอร์แบบพับได้ ตรวจสอบในแอปว่ายังมีบริการในช่วงที่คุณเดินทางหรือไม่ และแสดงการ์ดในแท็บการ์ดให้คนขับดู"),
+   p:{manual:L("Book a car with a big boot, and ask the driver to fold and lift the chair.","จองรถที่มีท้ายรถกว้าง และขอให้คนขับช่วยพับและยกวีลแชร์"),
+      power:L("Standard taxis and ride-hailing cars can't take most power chairs. Book a wheelchair-accessible van with a lift or ramp before you travel.","แท็กซี่และรถจากแอปทั่วไปใส่วีลแชร์ไฟฟ้าส่วนใหญ่ไม่ได้ ควรจองรถตู้ที่มีลิฟต์หรือทางลาดสำหรับวีลแชร์ก่อนเดินทาง"),
+      aid:L("Ask to be picked up right at the entrance. A folded walker fits in most boots.","ขอให้มารับตรงหน้าทางเข้า วอล์กเกอร์ที่พับแล้วใส่ท้ายรถได้เกือบทุกคัน"),
+      vision:L("The app shows the car's number plate; ask the driver to confirm your name. If you travel with a guide dog, message the driver before pick-up.","แอปแสดงทะเบียนรถ ขอให้คนขับยืนยันชื่อของคุณ ถ้าเดินทางกับสุนัขนำทาง ให้ส่งข้อความบอกคนขับก่อนมารับ")}},
+  {h:L("River boats","เรือในแม่น้ำเจ้าพระยา"),sev:{manual:"B",power:"B",aid:"H",vision:"H"},src:[6],
+   g:L("Nine Chao Phraya piers, including Tha Tien, Rajinee, Tha Chang and Sathorn, have been renovated, and Tha Tien now has wheelchair ramps. Boarding most boats still means a step down onto a moving deck.","ท่าเรือเจ้าพระยา 9 แห่ง รวมถึงท่าเตียน ท่าราชินี ท่าช้าง และสาทร ได้รับการปรับปรุงแล้ว และท่าเตียนมีทางลาดสำหรับวีลแชร์ แต่การขึ้นเรือส่วนใหญ่ยังต้องก้าวลงบนเรือที่โคลงอยู่"),
+   p:{manual:L("Treat boats as optional. If you go, use a renovated pier and ask the crew to help with the step.","ถือว่าเรือเป็นทางเลือกเสริม ถ้าจะใช้ ให้ขึ้นที่ท่าเรือที่ปรับปรุงแล้ว และขอให้ลูกเรือช่วยเรื่องขั้น"),
+      power:L("Not recommended with a power chair: there is no level boarding.","ไม่แนะนำสำหรับวีลแชร์ไฟฟ้า เพราะขึ้นเรือแบบระดับเดียวกันไม่ได้"),
+      aid:L("The step and the rocking deck are the risk. Hold the rail, let the crew steady you, and avoid rush hour.","ขั้นและพื้นเรือที่โคลงคือความเสี่ยง จับราว ให้ลูกเรือช่วยประคอง และหลีกเลี่ยงชั่วโมงเร่งด่วน"),
+      vision:L("Piers are noisy and the gap moves. Ask the crew to guide you on and off, and tell them your stop.","ท่าเรือเสียงดังและช่องว่างขยับตลอด ขอให้ลูกเรือพาขึ้นลง และบอกท่าที่จะลง")}},
+  {h:L("Pavements and crossings","ทางเท้าและการข้ามถนน"),sev:{manual:"B",power:"B",aid:"H",vision:"B"},src:[7,8,9,10],
+   g:L("Many pavements are uneven, with missing kerb ramps, potholes, stalls and parked motorbikes. The city says it has rebuilt over 1,100 km of footpaths to a new standard with ramps and tactile paving, so main roads are improving; side streets (sois) and old town lanes still vary. Many crossings are footbridges with stairs.","ทางเท้าหลายแห่งไม่เรียบ ไม่มีทางลาดขอบทาง มีหลุมบ่อ แผงลอย และรถจักรยานยนต์จอดขวาง กรุงเทพมหานครระบุว่าได้ปรับปรุงทางเท้ากว่า 1,100 กม. ตามมาตรฐานใหม่ที่มีทางลาดและเบรลล์บล็อก ถนนสายหลักจึงดีขึ้น แต่ตามซอยและย่านเก่ายังแตกต่างกันมาก จุดข้ามถนนหลายแห่งเป็นสะพานลอยที่มีแต่บันได"),
+   p:{manual:L("Expect to need help over kerbs, and to ride on the road edge in places. Get dropped at the door when you can.","อาจต้องมีคนช่วยยกข้ามขอบทาง และบางช่วงต้องเข็นบนไหล่ถนน ให้รถส่งถึงหน้าประตูเมื่อทำได้"),
+      power:L("A kerb without a ramp can stop you completely. Stick to rebuilt main roads, and get dropped at the door.","ขอบทางที่ไม่มีทางลาดอาจทำให้ไปต่อไม่ได้เลย ใช้ถนนสายหลักที่ปรับปรุงแล้ว และให้รถส่งถึงหน้าประตู"),
+      aid:L("Watch for broken slabs, high kerbs and footbridge stairs. Use crossings with traffic lights where you can.","ระวังแผ่นทางเท้าแตก ขอบทางสูง และบันไดสะพานลอย ข้ามถนนตรงที่มีสัญญาณไฟเมื่อทำได้"),
+      vision:L("Tactile paving is being added on rebuilt footpaths, but stalls, poles or shelters often block it. Don't assume traffic will stop at zebra crossings: cross with lights or a sighted guide.","มีการติดตั้งเบรลล์บล็อกบนทางเท้าที่ปรับปรุงใหม่ แต่มักถูกแผงลอย เสา หรือศาลาที่พักผู้โดยสารขวาง อย่าคาดว่ารถจะหยุดที่ทางม้าลาย ให้ข้ามตรงที่มีสัญญาณไฟหรือไปกับผู้นำทาง")}},
+  {h:L("Heat and rain","อากาศร้อนและฝน"),sev:null,src:[],
+   g:L("Hot and humid all year. In the rainy season (roughly May to October), heavy showers can flood streets within minutes.","อากาศร้อนชื้นตลอดปี ช่วงฤดูฝน (ประมาณพฤษภาคมถึงตุลาคม) ฝนตกหนักทำให้ถนนน้ำท่วมได้ภายในไม่กี่นาที"),
+   p:{manual:L("Wet tiles and ramps get slippery, and push rims get hot in the sun. Gloves help.","พื้นกระเบื้องและทางลาดที่เปียกจะลื่น ขอบล้อเข็นร้อนเมื่อโดนแดด สวมถุงมือช่วยได้"),
+      power:L("Carry a rain cover for the controller, and avoid flooded streets: you can't see how deep they are.","เตรียมผ้าคลุมกันฝนสำหรับคันบังคับ และหลีกเลี่ยงถนนที่น้ำท่วม เพราะมองไม่เห็นว่าลึกแค่ไหน"),
+      aid:L("Heat tires you faster than you expect. Plan shaded rest stops, and take care on wet tiles.","อากาศร้อนทำให้เหนื่อยเร็วกว่าที่คิด วางแผนจุดพักในที่ร่ม และระวังพื้นกระเบื้องที่เปียก"),
+      vision:L("Heavy rain drowns out traffic sounds, and puddles hide holes. Wait it out under cover if you can.","ฝนตกหนักกลบเสียงรถ และแอ่งน้ำซ่อนหลุม ถ้าทำได้ให้รอใต้หลังคาจนฝนหยุด")}},
+  {h:L("Toilets","ห้องน้ำ"),sev:{manual:"H",power:"H",aid:"H",vision:null},src:[],
+   g:L("Accessible toilets are easiest to find in big malls and hotels. Markets and old town streets rarely have them, and squat toilets are still common in older places.","ห้องน้ำสำหรับผู้พิการหาได้ง่ายที่สุดในห้างใหญ่และโรงแรม ตลาดและย่านเมืองเก่ามักไม่มี และสถานที่เก่ายังมีส้วมนั่งยองอยู่มาก"),
+   p:{manual:L("Plan toilet stops at malls or hotels before you head into markets or old streets.","วางแผนเข้าห้องน้ำที่ห้างหรือโรงแรมก่อนไปตลาดหรือย่านเก่า"),
+      power:L("Plan toilet stops at malls or hotels before you head into markets or old streets.","วางแผนเข้าห้องน้ำที่ห้างหรือโรงแรมก่อนไปตลาดหรือย่านเก่า"),
+      aid:L("Grab bars are rare outside malls and hotels, and a squat toilet may be the only option in older places.","นอกห้างและโรงแรมไม่ค่อยมีราวจับ และในสถานที่เก่าอาจมีแค่ส้วมนั่งยอง"),
+      vision:L("Ask staff to describe the layout: locks and flush buttons differ from place to place.","ขอให้เจ้าหน้าที่อธิบายผังห้องน้ำ เพราะกลอนประตูและปุ่มกดชักโครกแต่ละที่ไม่เหมือนกัน")}},
+  {h:L("Getting help","การขอความช่วยเหลือ"),sev:null,src:[],
+   g:L("Medical emergency: 1669. Tourist Police: 1155. Be My Eyes connects you to a sighted volunteer by video call. A Thai card from the Cards tab makes asking for help easier.","เหตุฉุกเฉินทางการแพทย์: 1669 ตำรวจท่องเที่ยว: 1155 แอป Be My Eyes เชื่อมต่อคุณกับอาสาสมัครที่มองเห็นผ่านวิดีโอคอล การ์ดภาษาไทยในแท็บการ์ดช่วยให้ขอความช่วยเหลือได้ง่ายขึ้น"),p:{}}
+ ]
+};
+const needKey=()=>isC()?"all":(S.profile||"manual");
+const forLineOv=()=>S.role==="helper"?t("ovForHelp",{p:tx(prof().n).toLowerCase()}):t("ovFor",{p:tx(prof().n).toLowerCase()});
+const phChip=()=>`<span class="src s-illus">${esc(t("cyPh"))}</span>`;
+const sevPill=s=>s?pill(s,t(s)):"";
+
+function cities(){
+ document.title="StepFree · "+t("cyQ");
+ const bk=cityById("bangkok"),ph=showPhotos(),cur=S.city;
+ const groups=Object.keys(COUNTRY).map(cc=>{const cs=CITIES.filter(c=>c.c===cc&&!c.live);if(!cs.length)return "";
+  return `<div class="cgrp" data-cc="${cc}"><h3>${esc(tx(COUNTRY[cc]))}</h3><div class="cgrid">${cs.map(c=>`<a class="ccard" href="#about/${c.id}" data-find="${esc((c.n.en+" "+c.n.th+" "+COUNTRY[cc].en+" "+COUNTRY[cc].th).toLowerCase())}"${c.id===cur?` aria-current="true"`:""}><b>${esc(tx(c.n))}</b>${S.lang==="en"?`<span class="thn" lang="th">${esc(c.n.th)}</span>`:""}<div class="row">${phChip()}${c.id===cur?`<span class="src s-team">${esc(t("cyLast"))}</span>`:""}</div><span class="meta">${esc(t("cyListed",{n:c.at.length}))}</span></a>`).join("")}</div></div>`}).join("");
+ main.innerHTML=`<section class="sec"><div class="wrap">
+  <h1 tabindex="-1" id="h1" style="font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em">${esc(t("cyQ"))}</h1>
+  <p class="lede" style="font-size:1.1rem">${esc(t("cyP"))}</p>
+  <div class="row" style="margin-top:1rem">${readBtn()}</div>
+  <h2 style="margin-top:2rem">${esc(t("cyLiveH"))}</h2>
+  <a class="feat" href="#about/bangkok"${cur==="bangkok"?` aria-current="true"`:""}>${ph?`<div class="ph">${art("yaowarat")}</div>`:""}<div class="bd"><h3>${esc(tx(bk.n))}</h3>${S.lang==="en"?`<div class="thn" lang="th">${esc(bk.n.th)}</div>`:""}<div class="meta">${esc(tx(COUNTRY.th))}</div>
+   <div class="row"><span class="src s-team">${esc(t("cyLive"))}</span>${cur==="bangkok"?`<span class="src s-off">${esc(t("cyLast"))}</span>`:""}</div>
+   <p style="margin:0">${esc(t("cyStat",{s:PLACES.length,o:SOON.length}))}</p><span class="btn y sm" style="width:fit-content">${esc(t("ovH",{c:tx(bk.n)}))} →</span></div></a>
+  <h2 style="margin-top:2.2rem">${esc(t("cySoonH"))}</h2><p class="lede">${esc(t("cySoonP"))}</p>
+  <label class="find" style="display:block"><span class="sr">${esc(t("cyFind"))}</span><input type="text" id="cfind" placeholder="${esc(t("cyFind"))}" autocomplete="off"></label>
+  <p class="hint" id="cnone" hidden style="margin-top:.8rem">${esc(t("cyNone"))}</p>
+  ${groups}
+ </div></section>${discHTML()}`;
+ const inp=$("#cfind");
+ inp.addEventListener("input",()=>{const q=inp.value.trim().toLowerCase();let any=0;
+  document.querySelectorAll(".cgrp").forEach(g=>{let n=0;g.querySelectorAll(".ccard").forEach(c=>{const ok=!q||c.dataset.find.includes(q);c.hidden=!ok;if(ok)n++});g.hidden=!n;any+=n});
+  $("#cnone").hidden=!!any});
+}
+function cityLinesShort(){return Object.keys(COUNTRY).map(cc=>{const cs=CITIES.filter(c=>c.c===cc&&!c.live);return cs.length?tx(COUNTRY[cc])+": "+cs.map(c=>tx(c.n)).join(", ")+".":""}).filter(Boolean)}
+
+function overview(c){
+ document.title=t("ovH",{c:tx(c.n)})+" · StepFree";
+ const k=needKey(),ph=showPhotos(),cn=tx(c.n);
+ const crumbs=`<div class="crumbs"><a class="back" href="#cities">← ${esc(t("cyAll"))}</a></div>`;
+ if(!c.live){
+  main.innerHTML=`<section class="phero solo"><div class="wrap"><div>${crumbs}
+   <h1 tabindex="-1" id="h1">${esc(t("ovH",{c:cn}))}</h1>${S.lang==="en"?`<div class="thn" lang="th">${esc(c.n.th)}</div>`:""}
+   <div class="when"><span>${esc(tx(COUNTRY[c.c]))}</span></div>
+   <div class="verdict">${pill("U",t("noRating"))}<p>${esc(t("ovPhNote"))}</p><div class="for">${esc(t("ovPhLead"))} ${phChip()}</div>
+   <div class="row">${readBtn()}<a class="btn y sm" href="${cityHref(c)}">${esc(t("ovGo",{c:cityShort(c)}))} →</a></div></div></div></div></section>
+  <section class="sec" style="padding-top:.4rem"><div class="wrap"><h2>${esc(t("ovTopics"))}</h2>
+   <div class="topics">${OVT.map(o=>`<div class="topic ph"><div class="row" style="justify-content:space-between"><h3>${esc(tx(o.h))}</h3>${pill("U",t("U"))}</div><p><b>${esc(t("ovCheck"))}:</b> ${esc(tx(o.ck))}</p></div>`).join("")}</div>
+   <div class="row" style="margin-top:1.6rem"><a class="btn y" href="${cityHref(c)}">${esc(t("ovGo",{c:cityShort(c)}))} →</a></div>
+  </div></section>${discHTML()}`;
+  return;
+ }
+ const O=BKK_OV;
+ const topic=o=>{const sv=o.sev?(k==="all"?null:o.sev[k]):null,you=k!=="all"&&o.p[k];
+  return `<div class="topic"><div class="row" style="justify-content:space-between;align-items:flex-start"><h3>${esc(tx(o.h))}</h3>${sevPill(sv)}</div>
+   <p>${esc(tx(o.g))}</p>${you?`<div class="you"><b>${esc(t("ovYou"))}</b>${esc(tx(you))}</div>`:""}
+   ${k==="all"&&o.sev?`<ul class="byneed2">${PROFILES.map(x=>o.sev[x.id]?`<li><span>${esc(tx(x.n))}</span>${pill(o.sev[x.id],t(o.sev[x.id]))}</li>`:"").join("")}</ul>`:""}
+   ${o.src.length?`<p class="hint">${esc(t("ovSrcN",{n:o.src.join(", ")}))}</p>`:""}</div>`};
+ main.innerHTML=`<section class="phero"><div class="wrap">${ph?art("watarun",true):""}<div>${crumbs}
+  <h1 tabindex="-1" id="h1">${esc(t("ovH",{c:cn}))}</h1>${S.lang==="en"?`<div class="thn" lang="th">${esc(c.n.th)}</div>`:""}
+  <div class="when"><span>${esc(tx(COUNTRY[c.c]))}</span></div>
+  <div class="verdict"><p>${esc(tx(O.lead[k]))}</p><div class="for">${esc(k==="all"?t("ovAllNeeds"):forLineOv())}. <span class="src s-off">${esc(t("ovSrc"))}</span></div>
+  <p class="hint" style="margin:0">${esc(t("ovNote"))}</p>
+  <div class="row">${readBtn()}<a class="btn y sm" href="${cityHref(c)}">${esc(t("ovGo",{c:cityShort(c)}))} →</a></div></div></div></div></section>
+ <section class="sec" style="padding-top:.4rem"><div class="wrap"><h2>${esc(t("ovTopics"))}</h2>
+  ${k!=="all"?`<div class="legend" aria-hidden="true">${["G","H","B"].map(s=>`<span><i class="c${s}"></i>${esc(t(s))}</span>`).join("")}</div>`:""}
+  <div class="topics">${O.topics.map(topic).join("")}</div>
+  <div class="row" style="margin-top:1.6rem"><a class="btn y" href="${cityHref(c)}">${esc(t("ovGo",{c:cityShort(c)}))} →</a><a class="btn ghost" href="#cards">${esc(t("cardsH"))}</a></div>
+  <h2 style="margin-top:2.2rem;font-size:1.3rem">${esc(t("ovSrcH"))}</h2>
+  <ol class="srcs">${BKK_SRC.map(([ti,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(ti)}</a></li>`).join("")}</ol>
+ </div></section>${discHTML()}`;
+}
+function ovLines(c){const k=needKey(),L2=[t("ovH",{c:tx(c.n)})];
+ if(!c.live){L2.push(t("ovPhNote"));OVT.forEach(o=>L2.push(tx(o.h)+". "+t("U")+". "+t("ovCheck")+": "+tx(o.ck)+"."));return L2}
+ L2.push(tx(BKK_OV.lead[k]),t("ovNote"));
+ BKK_OV.topics.forEach(o=>{const sv=o.sev&&k!=="all"?o.sev[k]:null,you=k!=="all"&&o.p[k];L2.push(tx(o.h)+(sv?". "+t(sv):"")+". "+tx(o.g)+(you?" "+t("ovYou")+": "+tx(you):""))});
+ return L2}
+
+function cityHome(c){
+ document.title="StepFree "+cityShort(c);
+ const cn=tx(c.n);
+ main.innerHTML=`<section class="sec"><div class="wrap">
+  <div class="crumbs"><a class="back" href="#cities">← ${esc(t("cyAll"))}</a><a class="back" href="#about/${c.id}">${esc(t("ovH",{c:cn}))} →</a></div>
+  <h1 tabindex="-1" id="h1" style="font-size:clamp(2.1rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em">StepFree ${esc(cityShort(c))}</h1>
+  <div class="row" style="margin-top:.4rem">${phChip()}<span class="meta">${esc(cn)} · ${esc(tx(COUNTRY[c.c]))}</span></div>
+  <p class="lede" style="font-size:1.1rem">${esc(t("chP",{c:cn}))}</p>
+  <div class="stats"><div><b>0</b>${esc(t("stScouted"))}</div><div><b>${c.at.length}</b>${esc(t("chListed"))}</div></div>
+  <div class="row" style="margin-top:1.2rem">${readBtn()}</div>
+  <h2 style="margin-top:2rem">${esc(t("chPlacesH"))}</h2>
+  <div class="grid">${c.at.map(a=>`<a class="pcard" href="${cityHref(c)}/${a.id}"><div class="bd"><h3>${esc(tx(a.n))}</h3>${S.lang==="en"?`<div class="thn" lang="th">${esc(a.n.th)}</div>`:""}<div class="meta">${esc(tx(KIND[a.k]))} · ${esc(cn)}</div><div class="row">${pill("U",t("noRating"))}${phChip()}</div></div></a>`).join("")}</div>
+ </div></section>${discHTML()}`;
+}
+function cityLines(c){return ["StepFree "+cityShort(c)+". "+tx(c.n)+", "+tx(COUNTRY[c.c])+".",t("ovPhNote"),t("chP",{c:tx(c.n)}),t("chPlacesH")+": "+c.at.map(a=>tx(a.n)).join(", ")+"."]}
+
+function attraction(c,a){
+ document.title=tx(a.n)+" · StepFree "+cityShort(c);
+ const cn=tx(c.n);
+ main.innerHTML=`<section class="phero solo"><div class="wrap"><div>
+  <a class="back" href="${cityHref(c)}">← ${esc(cn)}</a>
+  <h1 tabindex="-1" id="h1">${esc(tx(a.n))}</h1>${S.lang==="en"?`<div class="thn" lang="th">${esc(a.n.th)}</div>`:""}
+  <div class="when"><span>${esc(tx(KIND[a.k]))} · ${esc(cn)}, ${esc(tx(COUNTRY[c.c]))}</span></div>
+  <div class="verdict">${pill("U",t("noRating"))}<p>${esc(t("atV"))}</p><div class="for">${phChip()}</div><div class="row">${readBtn()}</div></div></div></div></section>
+ <section class="sec" style="padding-top:.6rem"><div class="wrap"><div class="two">
+  <div class="box"><h2 style="font-size:1.2rem">${esc(t("ovCheck"))}</h2><ul>${ATCK.map(x=>`<li>${esc(tx(x))}</li>`).join("")}</ul></div>
+  <div class="box"><h2 style="font-size:1.2rem">${esc(t("ovH",{c:cn}))}</h2><p style="margin:.3rem 0 .8rem">${esc(t("ovPhNote"))}</p><a class="btn ghost sm" href="#about/${c.id}">${esc(t("cyOpen"))} →</a></div>
+ </div></div></section>${discHTML()}`;
+}
+function attLines(c,a){return [tx(a.n)+". "+t("noRating")+".",t("atV"),t("ovCheck")+": "+ATCK.map(tx).join(". ")+"."]}
+
+// Hash → view. "" opens the last city's home, or the city picker.
+function parseH(h){
+ if(h==="cities")return {k:"cities"};
+ if(h==="cards")return {k:"cards"};
+ let m=h.match(/^about\/([a-z]+)$/);if(m&&cityById(m[1]))return {k:"about",c:cityById(m[1])};
+ m=h.match(/^city\/([a-z]+)(?:\/([a-z]+))?$/);
+ if(m&&cityById(m[1])){const c=cityById(m[1]);if(m[2]){const a=(c.at||[]).find(x=>x.id===m[2]);if(a)return {k:"att",c,a}}return {k:"city",c}}
+ const p=byId(h);if(p)return {k:"place",p,c:cityById("bangkok")};
+ const c=curCity();return c?{k:"city",c}:{k:"cities"};
+}
+function view(h){
+ const r=parseH(h);
+ if(r.c&&S.city!==r.c.id){S.city=r.c.id;save();applyDisplay()}
+ if(r.k==="cities"){cities();fab(null)}
+ else if(r.k==="cards"){cards();fab(null)}
+ else if(r.k==="about"){overview(r.c);fab(null)}
+ else if(r.k==="city"){if(r.c.live)home();else cityHome(r.c);fab(null)}
+ else if(r.k==="att"){attraction(r.c,r.a);fab({n:r.a.n,dest:r.a.n.en+", "+cityShort(r.c)+", "+COUNTRY[r.c.c].en})}
+ else {place(r.p);fab(r.p)}
+}
 
 // ===== settings =====
 const sd=$("#sd");
